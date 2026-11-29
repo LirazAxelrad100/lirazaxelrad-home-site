@@ -18,6 +18,7 @@ Original high-fidelity design prototype (static `.dc.html` files + handoff READM
 Repo: https://github.com/LirazAxelrad100/lirazaxelrad-home-site
 
 ## Status: LIVE at https://lirazaxelrad.com — hosting, DNS, email, registrar and search all set up and verified
+- **A full Hebrew redesign + blog is DESIGNED but NOT BUILT — 2026-11-28.** Structure, palette and copy rules all settled in a Design canvas (https://claude.ai/artifact/GyK5ZExr6yeeHdpWJR8Era); the live site is untouched. See "Hebrew redesign + blog" below before doing any work on the Hebrew site.
 - **Every old WordPress post URL now 301s to its Substack equivalent — 2026-09-20.** Came out of a Search Console "not indexed" email. All 44 posts are covered, not just the five Google had reported, plus the old mindfulness category archive. Verified against production: all 48 redirect entries resolve correctly. See "Old WordPress posts → Substack" under Key decisions.
 - **Old WordPress URLs redirected, a real 404 page added, and the homepage's Google snippet fixed — 2026-09-10, live in commit `5094e6d`.** Triggered by Liraz searching her own name: the two sitelinks under her result ("אודותי", "קורס מיינדפולנס בשיטת MBSR") both 404'd, and the homepage snippet was scraped menu text rather than her description. Three separate fixes, all verified live — see "Old URLs, 404s and search snippets" under Key decisions for the reasoning.
 - **Analytics and SEO shipped 2026-09-03 — see "Analytics and SEO" under Key decisions.** Vercel Web Analytics added; Open Graph/Twitter card tags, schema.org JSON-LD, real per-page meta descriptions, and generated social-share images (`public/og-en.png`, `public/og-he.png`) added across both locales. Both dashboard halves are now done too: Web Analytics is switched on in Vercel, and Google Search Console is verified with the sitemap submitted (2026-09-03). Deployed and verified live in commit `b246132`.
@@ -256,7 +257,114 @@ Consulting session, no code written. Liraz's goal: **paid work as a meditation /
 - She plans to post on LinkedIn and needs this page as the link target. The shorter LinkedIn-surface variant discussed was: *"Meditation for people who ship — taught by someone who did."*
 - The booking feature built the same day is exactly the right CTA for this page — "book a free 30-minute call" is the natural next step for a corporate buyer.
 
+## Hebrew redesign + blog — DESIGN ONLY, decided 2026-11-28 (not built)
+
+**Nothing is implemented. The live site is unchanged.** The whole redesign lives in a Design canvas artifact: https://claude.ai/artifact/GyK5ZExr6yeeHdpWJR8Era — ~20 artboards, laid out in rows (1-2 two structural directions, 3 inner pages, 4-7 palette explorations, 8-9 the chosen design on every page). The only repo change this session was `src/content/menu/he/pm.md` (see below).
+
+**Two separate goals, deliberately kept apart** (Liraz insisted on this early): (1) add a blog, (2) change the palette. Hebrew only for now; English waits, she wants to think about it.
+
+### The blog — why, and the shape
+- **Her posts are her only marketing.** She promotes on Facebook and Instagram with direct links to a post, so **the post page is the site's real landing page, not the homepage**. Every design decision below follows from that. She is NOT closing Substack, but will stop publishing there once this exists; ~30 posts get imported.
+- **Homepage** leads with the newest post: photo + title + first paragraph + "להמשך הקריאה" (which goes to the full post, never to the archive), then three more post cards, then the offerings, then the closing invitation.
+- **Posts page = an archive, not a second homepage.** First version repeated the homepage hero; Liraz spotted it. Now: six recent posts as cards with photos, then **every** post listed by year as compact date+title rows, **no pagination**. One scannable page beats five pages of six, and it puts all 30 posts one click from anywhere (also good for Google).
+- **Post page ends in a funnel**, in escalating order: email signup right after the article (small ask, best moment), then the שיחת היכרות invitation. Byline with her name, photo and date sits under the title, because social traffic arrives cold and doesn't know who wrote it.
+- **No related-posts block on inner pages** — removed after Liraz questioned it. Automatic relevance needs per-post tagging (manual, which she rejected), newest-three is irrelevant, keyword matching is silently wrong. It also competed with the offer. Link posts from inside a paragraph instead.
+- **Post typography settled:** h2 subheadings, bulleted lists, and three distinct text treatments that were previously muddled — subtitle (grey, under the title), **quote** (someone else's words: orange/navy rule down the start edge, attribution on its own `<cite>` line, no quotation marks), and **pull-quote** (her own words, centred, large, accent, no rule). ⚠️ `font-style: normal` on the `cite` on purpose: **Hebrew has no real italic** and browsers fake it by slanting. Nothing Hebrew on this site should ever be italic.
+- **Every photo in a post is the width of the white card — including the cover. No full-bleed.** Decided 2026-11-29 after seeing both (`Y-Post-Bleed*` on the canvas). The cover used to sit in its own 1120px block above the card, and an intermediate width — wider than the text, narrower than the screen — reads as an accident; that is exactly what she noticed ("brings some discomfort to the eye"). It now sits inside the card at the top, bleeding to the card's edges, so one rule covers the cover and the body photos. Full-bleed was rejected because her photos are 4:3 phone shots: across 1280px a 460px-tall crop loses roughly the top and bottom third, and she photographs what she sees rather than composing wide headers. ⚠️ **At 390px the two options nearly converge**, because the card already spans the screen — so this is a desktop-only question, and "but mobile" is not an argument either way.
+- **Images in a post bleed to the edges of the white reading card** (`margin-inline: -40px`, square corners); captions stay inside the padding, aligned with the text. An inset photo reads as an attachment, a bleeding one as part of the article — and it's 744px of photo instead of 664.
+
+### The palette — "navy in layers"
+Final values, all hex, no tokens yet:
+
+| role | value | notes |
+|---|---|---|
+| page ground | `#EEF2F7` | pale navy, lifted from her own diary app |
+| white surfaces | `#FFFFFF` | nav bar, cards, the reading column, footer |
+| panel | `#DCE5EF` | a deeper blue step, for offer panels |
+| hairline | `#D4DEE9` | |
+| accent (navy) | `#1F3A5C` | links, buttons, the closing band |
+| accent hover | `#16293F` | |
+| ink | `#2E2822` | **warm** near-black, also from the diary app |
+| body | `#3B4653` | |
+| muted | `#5A6878` | |
+| warm brown | `#84573F` | labels only (see the rule below) |
+| on-band text | `#CBD8E6` | |
+
+**How we got there, because the rejected options matter:**
+- The existing cream (`#FFFBEB` + `#FEF3C7` + `#BB4D00`) reads **childish** to her, and cream-plus-terracotta is the single most overused palette on the web right now. That was the brief.
+- Tried **stone** (desaturated cream + a dark band): "lifeless". Correct diagnosis — desaturating a colour doesn't make it grown-up, it makes it grey-brown.
+- Tried **olive/wine, blue-grey/amber, dark ink**: all rejected, "no light in it". ⚠️ **Adding character by going darker and more muted is the wrong instinct for this site.**
+- Tried **off-white with teal / raspberry**: "looks like ice cream". Pale pink and pale green tints are inherently sweet; **a pale blue tint is the one hue that stays serious when you make it light**.
+- Landed on the blue from **https://liraz-diary.vercel.app** — her own app. The thing that makes it work is **warm ink on a cool ground**: blue-grey text on a blue-grey page is a hospital corridor; `#2E2822` on `#EEF2F7` is a notebook. She had already solved this herself.
+- ⚠️ **The dark closing band was removed.** It was the most "grown-up" element and it killed the light. The invitation sits on the navy itself instead.
+
+⚠️ **The ground was NOT settled on 2026-11-28 — she is sleeping on it.** Three candidates exist on the canvas, identical in every other respect (navy accent, white cards, warm ink, brown labels); only the page ground differs:
+
+| option | ground | where |
+|---|---|---|
+| blue (from her diary app) | `#EEF2F7` | rows 8-9, all 11 pages |
+| off-white | `#F0EEE8` | row 10, three pages (`OW-*`) |
+| **warm paper** | `#F4EFE1` | **row 11, all 11 pages (`Y-*`), clickable as a prototype** — "i love it", her favourite at the end of the session; she is deciding in the morning |
+
+On warm paper the matching values are panel `#EAE3D2`, hairline `#E2DAC7`, panel divider `#DED4BE`, muted text `#5F5A4E`; navy, ink, body and the brown are unchanged. The warm-paper one works because everything on the page is then warm — paper, ink, brown labels — **except the navy, which is the single cold element**. One cold mark on warm paper. ⚠️ Do **not** use option 1's `#FFFCF4` from the earlier "בהיר" board: it is so close to white that the white card stops reading as a layer, which throws away the whole point. Whatever ground wins must stay a visible step below `#FFFFFF`. The risk on warm paper is the opposite one — it sits on the same axis as the cream she rejected, and only its lower chroma and darker value keep it from reading as panna cotta again.
+
+**Layering is what fixes "too monochrome", not more hues.** On text pages the reading column is a **white card on the coloured ground**: the page is coloured, the place you read is calm. Four surfaces (white → pale blue → deeper blue → navy) in one hue family reads layered, not flat, *because* of the lightness steps. Body text on a bare coloured ground was the thing that felt monotone.
+
+### Two late fixes, both hers
+- **Every photo has a 1px hairline** (under a card-top teaser image, a frame on thumbnails and the round portraits, top and bottom on the photos that bleed in a post). The reason is durable: her archive is mostly **Berlin** (cool grey), with Israel once a year and India coming — so **photo separation must not depend on tonal contrast with the ground**, or a grey Berlin street will dissolve into a blue page and a bright Indian one into a pale page.
+- **The footer is one line**: links at the start, copyright small and grey at the end. It had the copyright on its own centred line for a while — "the bottom line only my rights, which does not seem that important". Giving the least important thing a whole line makes it the most prominent thing down there.
+
+### Copy and label rules (settled with her, word by word)
+- **Buttons and tabs say the action: `לקביעת שיחה`** (sibling tab `לשליחת הודעה`). A noun on a button names a thing and leaves you guessing. We tried `שיחת היכרות` on buttons and she talked me out of it, correctly.
+- **The offer is named once per page, in the sentence beside the button:** `שיחת היכרות - בלי התחייבות, חצי שעה שיחה, נבדוק אם יש התאמה ורצון להמשיך`. Buttons do actions, prose names things.
+- ⚠️ **Plain hyphen, never an em-dash, in Hebrew copy.** She went through the pages replacing `—` with `-` by hand.
+- **`חינם` is not on any button.** The calendar says it; shouting "free" on a button cheapens the invitation.
+- **Spelling: `היכרות` with the yod**, not `הכרות` — she confirmed.
+- **Brown labels what a thing is; navy is for things you click.** The brown (`#84573F`) appears in exactly three places per page: `הפוסט האחרון` on the homepage, the byline date on a post, and nothing else since the eyebrows were dropped. ⚠️ It was briefly deleted everywhere when she asked to remove the "orange background" — she meant the sand *panel*, not the lettering, and the brown is the only thing keeping the page from reading cold.
+- **Contact page has no closing invitation band**, deliberately: the page is what the band points at.
+
+### Hero rules (this took many rounds — don't re-litigate)
+- Photo **360px is a floor, not a stretch target**; the **text column sets the card's height** and the photo fills its column by absolute positioning (`position: absolute; inset: 0`). ⚠️ `height: 100%` on that image resolves against nothing and falls back to the image's natural height (~800px) — it ballooned the hero twice.
+- **Title and opening line are each clamped to two lines**; the subtitle is optional. So a two-word title ("מה עוד?") and a long list-style title both work. Roughly 40 Hebrew characters per title line, 55 per body line, at ~450px.
+- **The email signup lives inside the hero card**, under "להמשך הקריאה", with a rule above it. Moving it out to its own row was wrong — "standing as a row alone it has no context".
+- Liraz's own framing, worth keeping: **limits are good, they sharpen the writing.**
+
+### Inner pages
+- **Title and text only** — no eyebrow line above the heading, and the first paragraph is the same size as the rest.
+- **Text is verbatim from `src/content/menu/he/*.md`**, with her own bold subtitles (`יחידים`, `קבוצות`, `קצת פרטים יבשים`, the seven on the updates page). ⚠️ She spent real time on that copy: **never paraphrase, condense or invent subheadings.** The first drafts did all three and she caught every one.
+- **Panels match the text column exactly (744px)** — the wrapper is `max-width: 808px` with `padding: 0 32px`, because 744 + its own padding came out 64px too narrow.
+- **A photo stays only where the photo is the content**: her portrait on אודותי (round, centred, after the text, as the live site has it) and the city on ברלין. תרגול, ניהול מוצר and הגירה have none — there a photo only pushes the offer further down. Not "all pages" and not "none".
+- Every page ends with the same invitation block; the page-specific offer panels lost their own buttons so each page has exactly one ask.
+
+### Repo changes this session
+`pm.md` and `migration.md` (plus this file). **Both still uncommitted.**
+
+**`migration.md`** — Liraz added three subtitles herself, after noticing the page was an unbroken eleven-paragraph block: `**עייפות, ולא פיזית**`, `**זהות**`, `**חיים בלי קבוצת התייחסות**`. A pull-quote of that last sentence had been added first and was then dropped — her subtitle uses the same words, and a heading does the job better than a repeated quote. Her remaining plan for that page: two or three photos, which don't exist yet.
+
+### `pm.md` was edited this session
+Liraz rewrote the PM page in the canvas and asked for it to go back into the file. Now in `src/content/menu/he/pm.md`:
+- The AI paragraph rewritten ("אני בונה לעצמי דברים עם AI…", now mentioning the diary and the expense tracker).
+- Mentoring intro reworded, and the bullets replaced with two groups, **על מה מדברים** and **ואיך זה עובד**.
+- **New concrete commitment: "בהתאם לצורך. לרוב פגישה דו שבועית, 8 פגישות"** — the first statement anywhere on the site about how mentoring actually works.
+- Line reworded with her: `אסטרטגיית מוצר, למה ואיך` (singular construct; the earlier "אסטרטגיות מוצר, איך הן עוזרות ואיך לבנות" was hers but didn't read well).
+- One typo fixed: `כל למעקב` → `כלי למעקב`.
+
+### Working in the Design canvas — two traps
+- ⚠️ **Her page saves can silently revert a publish.** The PM strategy line was changed, then her save pushed the old wording back because her open page still held it. **Always `read_file` the live version immediately before changing a page, and prefer `edit_version` (in-place string replacement) over republishing a generated file.**
+- ⚠️ **Canvas text edits do not flow back to the `.md` files**, and the real site is built from the files. Anything she perfects in an artboard must be copied into the `.md` or it is lost at build time.
+
+### Substack API changed since the September redirect work
+`GET /api/v1/archive?sort=new&limit=12` now returns `{"posts": [...], "nextCursor": "..."}`, not a bare array, and **`limit=50` is rejected** — 12 works. Page with `cursor=<nextCursor>`, not `offset`. The old `scripts/make-post-redirects.mjs` paging logic will need updating when the import is built.
+
+### Fonts
+**Rubik** (name, headings, menu) + **Heebo** (body, forms) — unchanged from the live site, identical on every artboard. ⚠️ **`global.css` imports `@fontsource/david-libre` in three weights and nothing uses it** — every visitor downloads three font files for nothing. Delete when building.
+
 ## What's next
+- **Next on the Hebrew redesign, in order:** (1) decide what sends the newsletter — Substack kept alive purely as the sender, or a service (her **Resend** account already exists for the contact form and may cover it); (2) build the design into Astro — palette into `global.css`, the nav bar and white reading card into the layouts, the homepage's new strings into `site.he.ts`; (3) import the ~30 Substack posts into a `writingHe` content collection; (4) per-post Open Graph images, since Facebook and Instagram are the traffic. **She wants to run it locally and click around before it goes anywhere near production** — "things always break down".
+- ⚠️ **Mobile has not been looked at for the new design.** Given that the traffic arrives from Facebook and Instagram, phone width on the post page matters more than any desktop layout. Nothing has been checked below `md`.
+- **The homepage's new copy exists only in the canvas artboard** — the four offer one-liners and their small print, "עוד מהכתיבה", the signup label, the closing line. Liraz edited it there and **removed the tagline from the homepage**. Read the live artboard when building; don't rebuild the homepage from anything else.
+- **Old WordPress posts currently redirect to Substack.** If she stops publishing there, those 44 redirects in `astro.config.mjs` should eventually point at the new on-site posts instead. Not urgent, easy to forget.
+- **English is parked** — she wants to think about it. The repositioning work from 2026-09-07 is still the plan of record there.
 - **Registrar transfer WordPress.com → Cloudflare: COMPLETED 2026-09-03**, same day it was started. Registry now reads `Registrar: Cloudflare, Inc.`, expiry extended to **2027-12-12**. Verified immediately after: site `200`, nameservers still Cloudflare, Email Routing MX intact, Google verification TXT intact — the transfer touched none of them, as expected. **Only follow-up: confirm auto-renew is ON in Cloudflare** (the one setting that doesn't carry across from WordPress).
 - **Screen-by-screen, one instruction at a time is what works with Liraz on dashboard tasks** — proven across the DNS move (2026-09-01), Google Search Console and the registrar transfer (both 2026-09-03). She screenshots each screen and asks; answer that screen only, don't hand her a checklist. When two dashboards are in play at once she loses the thread — the fix is "you're done in X, everything left is in Y."
 - **Mobile polish: DONE as of 2026-09-01, nothing outstanding.** Fixed and verified live: footer wrapping, homepage-menu tap behaviour, header/menu/footer spacing symmetry, favicon, back button (all in Key decisions). Liraz then reviewed the remaining pages (item pages, Writing, contact form) at phone width herself and was happy with them. If mobile work resumes, two testing notes: (1) the Browser pane's screenshots can *look* like the page overflows horizontally when it doesn't — the pane renders at its own width and the capture crops to the emulated width, so measure `document.documentElement.scrollWidth - window.innerWidth` before believing a screenshot; (2) `window.innerWidth` sometimes reports the pane's width rather than the emulated one right after a `resize_window` call — set an explicit width/height and re-measure rather than trusting the first reading.
