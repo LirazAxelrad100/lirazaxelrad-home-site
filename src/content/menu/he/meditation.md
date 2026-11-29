@@ -33,7 +33,7 @@ href: "/meditation"
 - [לשכב על דשא כלשהו, מתחת לעץ כלשהו, להסתכל על חתיכה שמים](https://substack.com/home/post/p-207658065)
 - [ביחד, על המחצלות](https://substack.com/home/post/p-207658081)
 - [״לא במקרה ההווה נקרא The present״](https://substack.com/home/post/p-207658085)
-- [למה לתרגל?](https://substack.com/home/post/p-207658085)
+- [למה לתרגל?](https://lirazaxelrad.substack.com/p/why_to_practice_meditation)
 - [״לראות עולם נברא״](https://substack.com/home/post/p-207658103)
 - [ריטריט, בית. ריטריט בבית](https://substack.com/home/post/p-207658104)
 - [אופקה, תירגול, פקספקטיבה רחבה וכרטיס טיסה שאין מה לעשות בו](https://substack.com/home/post/p-207658107)

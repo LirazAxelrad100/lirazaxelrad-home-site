@@ -18,7 +18,7 @@ Original high-fidelity design prototype (static `.dc.html` files + handoff READM
 Repo: https://github.com/LirazAxelrad100/lirazaxelrad-home-site
 
 ## Status: LIVE at https://lirazaxelrad.com — hosting, DNS, email, registrar and search all set up and verified
-- **A full Hebrew redesign + blog is DESIGNED but NOT BUILT — 2026-11-28.** Structure, palette and copy rules all settled in a Design canvas (https://claude.ai/artifact/GyK5ZExr6yeeHdpWJR8Era); the live site is untouched. See "Hebrew redesign + blog" below before doing any work on the Hebrew site.
+- **A full Hebrew redesign + blog is DESIGNED, the 48 posts are IMPORTED, and NOTHING IS BUILT — 2026-11-28/29.** Structure, palette and copy rules all settled in a Design canvas (https://claude.ai/artifact/GyK5ZExr6yeeHdpWJR8Era, slug `8155df50-7c31-4068-a545-7fb204581907`); the posts now live in `src/content/writing/he/`; **no page renders any of it and the live site is untouched.** Read **"⛳ START HERE"** under What's next before doing any work on the Hebrew site.
 - **Every old WordPress post URL now 301s to its Substack equivalent — 2026-09-20.** Came out of a Search Console "not indexed" email. All 44 posts are covered, not just the five Google had reported, plus the old mindfulness category archive. Verified against production: all 48 redirect entries resolve correctly. See "Old WordPress posts → Substack" under Key decisions.
 - **Old WordPress URLs redirected, a real 404 page added, and the homepage's Google snippet fixed — 2026-09-10, live in commit `5094e6d`.** Triggered by Liraz searching her own name: the two sitelinks under her result ("אודותי", "קורס מיינדפולנס בשיטת MBSR") both 404'd, and the homepage snippet was scraped menu text rather than her description. Three separate fixes, all verified live — see "Old URLs, 404s and search snippets" under Key decisions for the reasoning.
 - **Analytics and SEO shipped 2026-09-03 — see "Analytics and SEO" under Key decisions.** Vercel Web Analytics added; Open Graph/Twitter card tags, schema.org JSON-LD, real per-page meta descriptions, and generated social-share images (`public/og-en.png`, `public/og-he.png`) added across both locales. Both dashboard halves are now done too: Web Analytics is switched on in Vercel, and Google Search Console is verified with the sitemap submitted (2026-09-03). Deployed and verified live in commit `b246132`.
@@ -336,8 +336,66 @@ On warm paper the matching values are panel `#EAE3D2`, hairline `#E2DAC7`, panel
 - **A photo stays only where the photo is the content**: her portrait on אודותי (round, centred, after the text, as the live site has it) and the city on ברלין. תרגול, ניהול מוצר and הגירה have none — there a photo only pushes the offer further down. Not "all pages" and not "none".
 - Every page ends with the same invitation block; the page-specific offer panels lost their own buttons so each page has exactly one ask.
 
-### Repo changes this session
-`pm.md` and `migration.md` (plus this file). **Both still uncommitted.**
+### Newsletter / Resend — dashboard done 2026-11-29, NOTHING BUILT
+
+Her posts are her only marketing, so the mailing list ships with the blog. **The plan she approved**, and the reasoning, since the details were her calls:
+
+- **The email carries 2–3 paragraphs and a link to the full post, not the whole post.** Her choice. The point of the move is to get readers onto the site where the offerings are; mailing the whole thing defeats it.
+- **Automated from the start** — not hand-assembled per post.
+- **A subscribe button sits mid-post on every post**, as well as after the article. Mid-post catches the reader while they are still reading.
+- **She wants open rate and traffic source** (did they come from the email). Click tracking needs Resend's tracking on a custom subdomain.
+- **Existing subscribers were NOT told about the move.** Deliberate — the next post simply arrives from the new sender.
+
+**Where it stands in Resend:**
+- **Domain `lirazaxelrad.com` verified 2026-11-29** (DNS 08:24, domain 08:30).
+- **Segment** (Resend renamed Audiences → Segments) holds **36 contacts**, imported from the Substack export's `email_list.lirazaxelrad.csv`. ⚠️ **Record the segment id as `RESEND_SEGMENT_ID` in `.env` and in Vercel** — last seen as `ac58ce92-6c70-43b9-aeef-f1c94613f85a`, but re-read it from the dashboard rather than trusting this line. Vercel env changes only apply to the *next* deployment.
+- **The export had 43 rows, not the 44 she expected, and 7 were dropped** as obvious bot signups (`info@viralimages.pw`, `seoclassga@gmail.com` and similar, 27 of the rows were bulk-added on 19 July with identical millisecond timestamps). Worth doing: the domain's sending reputation is shared with her contact form and booking confirmations, so junk addresses put real mail at risk.
+- ⚠️ **Resend Forge was offered and declined.** Click tracking is not supported on Forge, a tracked domain stays on the legacy stack anyway, and the switch is irreversible. No benefit at her volume.
+
+**What is NOT built — all of it:**
+1. `src/pages/api/subscribe.ts` + `api/confirm.ts` — double opt-in with **no database**, same trick the booking system uses: sign the address with `BOOKING_SECRET` and carry it in the confirm link, so nothing needs remembering between the two requests.
+2. The subscribe form itself — in the homepage hero card, mid-post, after the article, and on the archive page. **Hide it when `?utm_source=newsletter`**: a subscriber who arrived from the email should not be asked to subscribe.
+3. `scripts/send-broadcast.mjs` — newest post → subject, teaser, cover image, UTM-tagged link, `{{{RESEND_UNSUBSCRIBE_URL}}}` → create the broadcast **as a draft** for her to read and send by hand. Never auto-send.
+
+**Still open:** whether she keeps publishing to Substack in parallel. She is **not** closing the account either way.
+
+### Substack import — DONE 2026-11-29 (content only, nothing renders it yet)
+
+**All 48 posts are in the repo**, as `src/content/writing/he/<slug>.md` + 348 images in `public/assets/posts/<slug>/`. Collection `writingHe` in `src/content.config.ts`. `astro sync` + `astro check` clean, all 302 image references resolve. **No page renders any of it yet** — the templates are the next job.
+
+- **48, not the ~30 she expected**, going back to 2020-09-07. Two of the oldest are service descriptions rather than posts (`product-management-consultancy`, 79 words, duplicates `/pm`) — worth dropping when the archive page is built.
+- **Source was her Substack export** (`~/Downloads/.../posts/*.html` + `posts.csv`), not the API — it has the bodies offline. The API's `archive.json` was still used for cover images and post ids. Converter kept at `scratchpad/substack/convert.py` (scratch, not committed).
+- ⚠️ **Slugs: the 10 newest posts had meaningless Substack slugs** (`275`, `d24`, `ai`, `854`…) and were renamed to English slugs built on their titles (`what-else`, `noble-silence-and-elections`, `what-to-do-with-thoughts`…). **Liraz ruled out Hebrew slugs** — "sharing them creates endless and ugly url", correct, they percent-encode. The other 38 kept their readable Substack slugs. Every post keeps its original URL in `substackUrl` frontmatter.
+- **53 cross-links between her own posts were pointing back out to Substack** — a reader deep in a post was being sent off the site, the exact opposite of the point. Rewritten to `/posts/…`. (5 are real in-body links she wrote; the rest were each post's own canonical.)
+- **Her overheard-on-the-street lines were italic on Substack → now quote blocks**, since Hebrew has no real italic and browsers fake-slant it. Inline italic mid-sentence stays as emphasis and must be styled **non-italic** when the post template is built.
+- **Substack's "Thanks for reading! Subscribe for free…" appeared 20 times.** Stripped.
+- ⚠️ **All 256 figcaptions are empty** — she never captions on Substack, so alt text is empty too. Captions can be typed into the `.md` later; don't invent them.
+- **Images: 46MB, ~110KB each.** Pulled through Substack's CDN resizer at `w_1456,f_webp,q_auto:eco` rather than the 2–4MB phone originals; `q_auto:good` was 74MB for no visible gain at the 744px reading width. Covers also get a `thumb.webp` (700px) for the homepage/archive cards.
+- **Live-site bug found and fixed in passing:** `meditation.md`'s "למה לתרגל?" bullet linked to *the-present*, not `why_to_practice_meditation`. Two bullets had been pasted with the same URL.
+
+### Relinking Substack → the local posts (NOT DONE — do it with the blog)
+
+**54 links on this site still point at Substack posts.** They are correct *today* and wrong the moment `/posts/*` exists. Run **`node scripts/relink-to-local-posts.mjs`** (there is a `--check` dry run; it is idempotent) **in the same commit that ships the post pages.**
+
+⚠️ **The timing is the whole point, and it cuts both ways.** Repointing them *before* the pages exist turns live, indexed URLs into 404s — including the 44 old-WordPress redirects that Search Console took two passes to get clean. Leaving them *after* the blog ships means the new posts sit there unread while every path into them still hands the reader, and the ranking, to Substack — which is the one thing this whole move exists to stop.
+
+What the script rewrites, and why each one matters:
+
+| where | how many | what it is |
+|---|---|---|
+| `astro.config.mjs` | 44 | the old WordPress post redirects, currently → Substack |
+| `src/content/menu/he/meditation.md` | 9 | the reading list at the foot of the תרגול page |
+| `src/content/menu/he/updates.md` | 1 | the "מחשבות" link |
+
+It deliberately does **not** touch her Substack **profile** links (footer, `about.md`, `seo.ts` `sameAs`). The account stays open; only post links move.
+
+- **The mapping is committed, not fetched** — `scripts/substack-slug-map.json`, built at import time, maps both the Substack slug and the numeric post id to the local slug. The Substack API has already changed shape once (see below), so this must never depend on it again.
+- **Two link forms exist in the wild** and both are handled: `lirazaxelrad.substack.com/p/<slug>` and `substack.com/home/post/p-<numeric-id>`. The second is what the "share" button produces, so expect it in anything she pastes in herself.
+- **Still manual, because the script cannot guess it:** `/page/2` and `/page/3` in `astro.config.mjs` currently go to Substack's `/archive`. Once the on-site archive page exists they should point at that instead.
+- **The reverse direction is not possible.** Substack will not 301 off-site while the publication is open, so the ~48 `substack.com/p/<slug>` URLs already shared on Facebook and Instagram keep serving the Substack copy forever. Nothing to do about it — which is exactly why the *canonical* link in every new post she shares has to be the one on her own site from now on.
+
+### Repo changes, 2026-11-28 session
+`pm.md` and `migration.md` (plus this file) — **committed since, in `f68c46f`.**
 
 **`migration.md`** — Liraz added three subtitles herself, after noticing the page was an unbroken eleven-paragraph block: `**עייפות, ולא פיזית**`, `**זהות**`, `**חיים בלי קבוצת התייחסות**`. A pull-quote of that last sentence had been added first and was then dropped — her subtitle uses the same words, and a heading does the job better than a repeated quote. Her remaining plan for that page: two or three photos, which don't exist yet.
 
@@ -360,10 +418,25 @@ Liraz rewrote the PM page in the canvas and asked for it to go back into the fil
 **Rubik** (name, headings, menu) + **Heebo** (body, forms) — unchanged from the live site, identical on every artboard. ⚠️ **`global.css` imports `@fontsource/david-libre` in three weights and nothing uses it** — every visitor downloads three font files for nothing. Delete when building.
 
 ## What's next
+
+### ⛳ START HERE (written 2026-11-29, end of session)
+
+**Everything below is uncommitted** — `git status` shows the import, the two new scripts and this file. Commit before anything else.
+
+The Hebrew redesign is **designed and the content is imported, but nothing renders it.** Order of work:
+
+1. **Build the design into Astro.** The warm-paper palette into `src/styles/global.css`, the nav bar and the white reading card into the layouts, the homepage's new strings into `src/data/site.he.ts`. ⚠️ **Read the live canvas artboards for the copy** (`Y-*`, row 11) — the homepage copy exists *only* there, and she removed the tagline. Canvas: https://claude.ai/artifact/GyK5ZExr6yeeHdpWJR8Era (slug `8155df50-7c31-4068-a545-7fb204581907`).
+2. **Build the post page, the archive page and the homepage post cards** against the `writingHe` collection. Post route is `/posts/<slug>`.
+3. **Run `node scripts/relink-to-local-posts.mjs` in that same commit** (see the section above — the timing matters both ways).
+4. **Then the newsletter** (see "Newsletter / Resend" above). None of it is built.
+
+⚠️ **She wants to run it locally and click through it before it goes anywhere near production** — "things always break down". Do not deploy without that.
+⚠️ **Mobile has not been looked at at all** for the new design. Her traffic arrives from Facebook and Instagram, so phone width on the post page matters more than any desktop layout.
+
 - **Next on the Hebrew redesign, in order:** (1) decide what sends the newsletter — Substack kept alive purely as the sender, or a service (her **Resend** account already exists for the contact form and may cover it); (2) build the design into Astro — palette into `global.css`, the nav bar and white reading card into the layouts, the homepage's new strings into `site.he.ts`; (3) import the ~30 Substack posts into a `writingHe` content collection; (4) per-post Open Graph images, since Facebook and Instagram are the traffic. **She wants to run it locally and click around before it goes anywhere near production** — "things always break down".
 - ⚠️ **Mobile has not been looked at for the new design.** Given that the traffic arrives from Facebook and Instagram, phone width on the post page matters more than any desktop layout. Nothing has been checked below `md`.
 - **The homepage's new copy exists only in the canvas artboard** — the four offer one-liners and their small print, "עוד מהכתיבה", the signup label, the closing line. Liraz edited it there and **removed the tagline from the homepage**. Read the live artboard when building; don't rebuild the homepage from anything else.
-- **Old WordPress posts currently redirect to Substack.** If she stops publishing there, those 44 redirects in `astro.config.mjs` should eventually point at the new on-site posts instead. Not urgent, easy to forget.
+- ⚠️ **54 links still point at Substack posts and MUST be switched over in the same commit that ships `/posts/*` — run `node scripts/relink-to-local-posts.mjs`.** See "Relinking Substack → the local posts" above. Doing it earlier 404s live URLs; doing it later leaves the new blog invisible and keeps handing readers to Substack.
 - **English is parked** — she wants to think about it. The repositioning work from 2026-09-07 is still the plan of record there.
 - **Registrar transfer WordPress.com → Cloudflare: COMPLETED 2026-09-03**, same day it was started. Registry now reads `Registrar: Cloudflare, Inc.`, expiry extended to **2027-12-12**. Verified immediately after: site `200`, nameservers still Cloudflare, Email Routing MX intact, Google verification TXT intact — the transfer touched none of them, as expected. **Only follow-up: confirm auto-renew is ON in Cloudflare** (the one setting that doesn't carry across from WordPress).
 - **Screen-by-screen, one instruction at a time is what works with Liraz on dashboard tasks** — proven across the DNS move (2026-09-01), Google Search Console and the registrar transfer (both 2026-09-03). She screenshots each screen and asks; answer that screen only, don't hand her a checklist. When two dashboards are in play at once she loses the thread — the fix is "you're done in X, everything left is in Y."
