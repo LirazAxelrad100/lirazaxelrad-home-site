@@ -20,9 +20,8 @@ const excerpt = toDescription(firstParagraph(latest?.body ?? ""), "");
 const oldestYear = posts.length
   ? posts[posts.length - 1].data.date.getFullYear()
   : new Date().getFullYear();
-const allPostsLabel = copy.allPostsLabel
-  .replace("{count}", String(posts.length))
-  .replace("{year}", String(oldestYear));
+const allPostsLabel = copy.allPostsLabel.replace("{count}", String(posts.length));
+const allPostsFrom = copy.allPostsFrom.replace("{year}", String(oldestYear));
 ---
 
 <SiteLayout
@@ -52,7 +51,8 @@ const allPostsLabel = copy.allPostsLabel
         <div class="head">
           <h2>{copy.moreHeading}</h2>
           <a href="/posts">
-            {allPostsLabel} <span aria-hidden="true">←</span>
+            {allPostsLabel}<span class="from-year">{allPostsFrom}</span>{" "}
+            <span aria-hidden="true">←</span>
           </a>
         </div>
         <div class="grid">
@@ -121,7 +121,11 @@ const allPostsLabel = copy.allPostsLabel
     }
   }
 
+  /* At phone width the row only has room for the count. */
   @media (max-width: 640px) {
+    .from-year {
+      display: none;
+    }
     .more {
       padding: 24px 0 28px;
     }

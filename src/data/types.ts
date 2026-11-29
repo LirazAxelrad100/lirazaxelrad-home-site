@@ -80,8 +80,10 @@ export interface HomeContent {
   latestLabel: string;
   readMoreLabel: string;
   moreHeading: string;
-  /** `{count}` and `{year}` are filled in from the collection. */
+  /** `{count}` is filled in from the collection. */
   allPostsLabel: string;
+  /** `{year}` — the oldest post's. Hidden below 640px. */
+  allPostsFrom: string;
   offeringsHeading: string;
   offeringsIntro: string;
   offerings: Offering[];

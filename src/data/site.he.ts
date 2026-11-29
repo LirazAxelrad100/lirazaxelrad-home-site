@@ -30,8 +30,10 @@ export const he: SiteData = {
   home: {
     latestLabel: "הפוסט האחרון",
     readMoreLabel: "להמשך הקריאה",
-    moreHeading: "עוד מהכתיבה",
-    allPostsLabel: "כל {count} הפוסטים, מ-{year}",
+    moreHeading: "עוד פוסטים",
+    allPostsLabel: "כל {count} הפוסטים",
+    // Dropped at phone width, where the row has no room for it.
+    allPostsFrom: ", מ-{year}",
     offeringsHeading: "בואו נעבוד ביחד",
     offeringsIntro:
       "אם משהו מזה מעניין אותכם, בואו נדבר. שיחה ראשונה, חצי שעה, בלי עלות ובלי התחייבות.",
@@ -70,7 +72,7 @@ export const he: SiteData = {
   },
   posts: {
     title: "פוסטים",
-    moreHeading: "פוסטים נוספים",
+    moreHeading: "עוד פוסטים",
     allLabel: "כל הפוסטים",
     allTitle: "כל הפוסטים",
     allNote: "הכל כאן, מהחדש לישן.",

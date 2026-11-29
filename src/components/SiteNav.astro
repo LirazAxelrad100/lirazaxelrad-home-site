@@ -9,19 +9,22 @@ interface Props {
   ctaHref: string;
   /** Astro.url.pathname of the page being rendered, for the current-item mark. */
   currentPath: string;
+  /** Screen-reader label for the phone-width menu button. */
+  menuLabel?: string;
 }
 
-const { name, homeHref, links, ctaLabel, ctaHref, currentPath } = Astro.props;
+const { name, homeHref, links, ctaLabel, ctaHref, currentPath, menuLabel = "תפריט" } = Astro.props;
 
 // Canonical paths on this site carry no trailing slash, but Astro hands us one
 // at build time — so compare both sides stripped.
 const here = currentPath.replace(/(.+?)\/$/, "$1");
 ---
 
-<div class="bar">
+<div class="bar" data-site-nav>
   <div class="inner">
     <a href={homeHref} class="name">{name}</a>
-    <nav class="links" aria-label="ניווט ראשי">
+
+    <nav class="links" id="site-menu" data-menu aria-label="ניווט ראשי">
       {
         links.map((link) => (
           <a
@@ -34,9 +37,42 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
         ))
       }
     </nav>
+
     <a href={ctaHref} class="cta">{ctaLabel}</a>
+
+    <button
+      type="button"
+      class="burger"
+      data-burger
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label={menuLabel}
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
   </div>
 </div>
+
+{/*
+  Progressive enhancement: the collapsed menu only switches on once this runs,
+  so without JavaScript every link is still on the page and reachable.
+*/}
+<script is:inline>
+  (() => {
+    const bar = document.querySelector("[data-site-nav]");
+    if (!bar) return;
+    const button = bar.querySelector("[data-burger]");
+    if (!button) return;
+    bar.setAttribute("data-js", "");
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!open));
+      bar.toggleAttribute("data-open", !open);
+    });
+  })();
+</script>
 
 <style>
   .bar {
@@ -44,12 +80,6 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     border-bottom: 1px solid var(--color-border);
   }
 
-  /*
-   * The name and the menu share a baseline rather than being centred on each
-   * other's boxes: at 22px against 15px, centring the boxes leaves the two
-   * sets of letters sitting at visibly different heights. The button is the
-   * exception — it is a box, not a line of text, so it centres.
-   */
   .inner {
     max-width: var(--page-max);
     margin: 0 auto;
@@ -60,8 +90,14 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     gap: 20px;
   }
 
-  /* Only while the bar is one row: once it wraps, the name sits on its own
-     line and baseline alignment just adds height. */
+  /*
+   * The name and the menu share a baseline rather than being centred on each
+   * other's boxes: at 22px against 15px, centring the boxes leaves the two
+   * sets of letters sitting at visibly different heights. The button is the
+   * exception — it is a box, not a line of text, so it centres.
+   *
+   * Only while the bar is one row; below this the menu collapses anyway.
+   */
   @media (min-width: 641px) {
     .inner {
       align-items: baseline;
@@ -70,8 +106,7 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
       align-self: center;
     }
     /* Balances the 2px padding + 2px border below, so a label's box is
-       symmetric and it does not ride 4px high against the name. Only needed
-       on the one-row bar, where the two sit side by side. */
+       symmetric and it does not ride 4px high against the name. */
     .link {
       padding-top: 4px;
     }
@@ -143,18 +178,106 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     color: var(--color-surface);
   }
 
+  /* Shown only at phone width, and only once the script has run. */
+  .burger {
+    display: none;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 13px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .burger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--color-accent);
+    border-radius: 2px;
+    transition:
+      transform 140ms ease,
+      opacity 140ms ease;
+  }
+
+  /*
+   * Seven labels plus a button filled most of a phone screen — 194px of header
+   * before any content. Below 640px the menu collapses behind the button and
+   * the bar becomes a single row.
+   */
   @media (max-width: 640px) {
     .inner {
-      padding: 14px 20px;
-      gap: 14px;
+      padding: 12px 20px;
+      gap: 12px;
+      flex-wrap: nowrap;
     }
-    .links {
-      gap: 14px 18px;
-      font-size: 14px;
+
+    .name {
+      font-size: 20px;
     }
+
+    .bar[data-js] .burger {
+      display: flex;
+    }
+
+    .bar[data-js] .links {
+      display: none;
+    }
+
+    .bar[data-js][data-open] .inner {
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+    }
+
+    .bar[data-js][data-open] .links {
+      display: flex;
+      order: 3;
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      margin-top: 2px;
+      padding-top: 8px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .bar[data-js][data-open] .link {
+      width: 100%;
+      padding: 11px 0 9px;
+      border-bottom: 0;
+      font-size: 16px;
+    }
+
+    .bar[data-js][data-open] .link[aria-current="page"] {
+      color: var(--color-accent);
+    }
+
+    /* The button becomes an × while the menu is open. */
+    .bar[data-open] .burger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .bar[data-open] .burger span:nth-child(2) {
+      opacity: 0;
+    }
+    .bar[data-open] .burger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
     .cta {
       min-height: 40px;
       padding: 0 14px;
+      font-size: 14px;
+    }
+
+    /* Without JavaScript nothing collapses, so keep the wrapping list. */
+    .bar:not([data-js]) .links {
+      flex-wrap: wrap;
+      gap: 14px 18px;
+      font-size: 14px;
     }
   }
 </style>
