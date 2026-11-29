@@ -3,6 +3,22 @@ import Analytics from "@vercel/analytics/astro";
 import "../styles/global.css";
 import type { Direction, Locale } from "../data/types";
 
+/*
+ * The four font files the site actually uses, imported for their built URLs so
+ * they can be preloaded. Without this the browser only discovers them after it
+ * has downloaded and parsed the CSS, which is ~50ms too late: the page paints
+ * in the system fallback and then reflows when the real font arrives — the
+ * visible jump on every page change. Preloaded, they start alongside the CSS
+ * and are ready before the first paint.
+ *
+ * Vite emits the same hashed file the CSS already points at, so this adds no
+ * extra download. Keep this list in step with the subsets the pages need.
+ */
+import rubikHebrew from "@fontsource-variable/rubik/files/rubik-hebrew-wght-normal.woff2?url";
+import rubikLatin from "@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url";
+import heeboHebrew from "@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url";
+import heeboLatin from "@fontsource-variable/heebo/files/heebo-latin-wght-normal.woff2?url";
+
 interface Props {
   lang: Locale;
   dir: Direction;
@@ -49,6 +65,11 @@ const alternateUrl = alternateHref ? absolute(alternateHref) : null;
 const defaultUrl = lang === "he" ? canonicalHref : alternateUrl;
 const ogImage = absolute(image ?? (lang === "he" ? "/og-he.png" : "/og-en.png"));
 const ogLocale = lang === "he" ? "he_IL" : "en_US";
+
+// Hebrew pages need both subsets (her posts quote the odd Latin word); the
+// English pages only ever render Latin.
+const preloadFonts =
+  lang === "he" ? [rubikHebrew, heeboHebrew, rubikLatin, heeboLatin] : [rubikLatin, heeboLatin];
 ---
 
 <!--
@@ -62,6 +83,12 @@ const ogLocale = lang === "he" ? "he_IL" : "en_US";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+
+    {
+      preloadFonts.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+      ))
+    }
     <meta name="author" content="Liraz Axelrad" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalHref} />
