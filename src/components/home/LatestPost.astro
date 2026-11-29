@@ -1,0 +1,188 @@
+---
+import { formatDate, isoDate, postHref, type Post } from "../../lib/posts";
+
+interface Props {
+  post: Post;
+  label: string;
+  readMoreLabel: string;
+  /** Plain text, markdown already stripped. */
+  excerpt: string;
+}
+
+const { post, label, readMoreLabel, excerpt } = Astro.props;
+const href = postHref(post);
+---
+
+<article class="hero">
+  {
+    post.data.cover && (
+      <a href={href} class="photo" tabindex="-1" aria-hidden="true">
+        <img src={post.data.cover} alt="" />
+      </a>
+    )
+  }
+
+  <div class="text">
+    <div class="label">
+      <span class="what">{label}</span>
+      <span aria-hidden="true" class="dot">·</span>
+      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+    </div>
+
+    <div>
+      <h1><a href={href}>{post.data.title}</a></h1>
+      {post.data.subtitle && <p class="subtitle">{post.data.subtitle}</p>}
+      <p class="excerpt">{excerpt}</p>
+    </div>
+
+    <div>
+      <a href={href} class="cta">{readMoreLabel}</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  .hero {
+    margin: 44px 0 40px;
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /*
+   * The text column sets the card's height; the photo fills whatever that comes
+   * to. 360px is a floor, not a target — and the image is positioned absolutely
+   * because `height: 100%` resolves against nothing here and falls back to the
+   * image's natural height, which balloons the whole hero.
+   */
+  .photo {
+    flex: 1 1 400px;
+    min-width: 0;
+    align-self: stretch;
+    position: relative;
+    min-height: 360px;
+    text-decoration: none;
+  }
+
+  .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-inline-end: 1px solid var(--color-border);
+  }
+
+  .text {
+    flex: 1 1 380px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 26px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  /* Brown says what this is; it is one of its three uses on the site. */
+  .what {
+    color: var(--color-label);
+    font-weight: 500;
+  }
+
+  .dot,
+  .label time {
+    color: var(--color-text-muted);
+  }
+
+  /*
+   * Title and opening line are each clamped to two lines, so a two-word title
+   * and a long list-style one both work without the card changing shape.
+   */
+  h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-rubik);
+    font-size: clamp(26px, 3.4vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  h1 a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  h1 a:hover {
+    color: var(--color-accent);
+  }
+
+  .subtitle {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+  }
+
+  .excerpt {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--color-text-body);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: var(--color-surface);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cta:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-surface);
+  }
+
+  @media (max-width: 860px) {
+    .photo {
+      flex-basis: 100%;
+      min-height: 240px;
+    }
+    .photo img {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      margin: 20px 0 32px;
+    }
+    .text {
+      padding: 20px;
+    }
+  }
+</style>

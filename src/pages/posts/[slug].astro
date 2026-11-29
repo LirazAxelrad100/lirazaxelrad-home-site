@@ -1,0 +1,76 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import PostContent from "../../components/pages/PostContent.astro";
+import MorePosts from "../../components/pages/MorePosts.astro";
+import { he } from "../../data/site.he";
+import { splitParagraphs } from "../../lib/menu";
+import { toDescription } from "../../lib/seo";
+import { postHref, sortByDateDesc, isoDate, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = sortByDateDesc(await getCollection("writingHe"));
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    // The three newest other posts, for the cards at the foot of the article.
+    props: { post, more: posts.filter((_, i) => i !== index).slice(0, 3) },
+  }));
+}
+
+interface Props {
+  post: Post;
+  more: Post[];
+}
+
+const { post, more } = Astro.props as Props;
+const paragraphs = splitParagraphs(post.body ?? "");
+const copy = he.posts!;
+
+const description = post.data.description ?? toDescription(paragraphs[0] ?? "", he.description);
+
+// Facebook and Instagram are where the readers come from, so the share card is
+// the post's own cover when it has one.
+const image = post.data.cover;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  datePublished: isoDate(post.data.date),
+  description,
+  inLanguage: "he",
+  author: { "@type": "Person", name: he.name, url: new URL("/about", Astro.site).href },
+  mainEntityOfPage: new URL(postHref(post), Astro.site).href,
+  ...(image ? { image: new URL(image, Astro.site).href } : {}),
+};
+---
+
+<SiteLayout
+  site={he}
+  title={`${post.data.title} — ${he.name}`}
+  description={description}
+  alternateHref={null}
+  image={image}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <PostContent
+    title={post.data.title}
+    subtitle={post.data.subtitle}
+    date={post.data.date}
+    cover={post.data.cover}
+    coverAlt={post.data.title}
+    paragraphs={paragraphs}
+    authorName={he.name}
+    authorImage={copy.authorImage}
+    authorHref="/about"
+    location={copy.authorLocation}
+  />
+
+  <MorePosts
+    posts={more}
+    heading={copy.moreHeading}
+    allLabel={copy.allLabel}
+    allHref="/posts"
+  />
+</SiteLayout>

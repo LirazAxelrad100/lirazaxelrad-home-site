@@ -1,0 +1,128 @@
+---
+import type { NavLink } from "../data/types";
+
+interface Props {
+  name: string;
+  homeHref: string;
+  links: NavLink[];
+  ctaLabel: string;
+  ctaHref: string;
+  /** Astro.url.pathname of the page being rendered, for the current-item mark. */
+  currentPath: string;
+}
+
+const { name, homeHref, links, ctaLabel, ctaHref, currentPath } = Astro.props;
+
+// Canonical paths on this site carry no trailing slash, but Astro hands us one
+// at build time — so compare both sides stripped.
+const here = currentPath.replace(/(.+?)\/$/, "$1");
+---
+
+<div class="bar">
+  <div class="inner">
+    <a href={homeHref} class="name">{name}</a>
+    <nav class="links" aria-label="ניווט ראשי">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="link"
+            aria-current={link.href === here ? "page" : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={ctaHref} class="cta">{ctaLabel}</a>
+  </div>
+</div>
+
+<style>
+  .bar {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .name {
+    flex-shrink: 0;
+    font-family: var(--font-rubik);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .links {
+    /* Takes all the slack, so the name sits at the start and the CTA at the end. */
+    flex: 999 1 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    font-size: 15px;
+  }
+
+  .link {
+    color: var(--color-text-body);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .link:hover {
+    color: var(--color-accent);
+  }
+
+  .link[aria-current="page"] {
+    color: var(--color-text-primary);
+    font-weight: 500;
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 2px;
+  }
+
+  .cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 6px;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cta:hover {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  @media (max-width: 640px) {
+    .inner {
+      padding: 14px 20px;
+      gap: 14px;
+    }
+    .links {
+      gap: 14px 18px;
+      font-size: 14px;
+    }
+    .cta {
+      min-height: 40px;
+      padding: 0 14px;
+    }
+  }
+</style>

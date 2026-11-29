@@ -51,7 +51,12 @@ const ogImage = absolute(image ?? (lang === "he" ? "/og-he.png" : "/og-en.png"))
 const ogLocale = lang === "he" ? "he_IL" : "en_US";
 ---
 
-<html lang={lang} dir={dir} class="h-full">
+<!--
+  The English site is parked on the old cream palette until it is redesigned;
+  Hebrew gets the warm-paper one. Remove this attribute and the matching
+  `[data-palette="legacy"]` block in global.css together when English moves over.
+-->
+<html lang={lang} dir={dir} class="h-full" data-palette={lang === "en" ? "legacy" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

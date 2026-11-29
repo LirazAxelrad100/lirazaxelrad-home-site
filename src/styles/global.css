@@ -1,43 +1,89 @@
 @import "tailwindcss";
 
 @import "@fontsource-variable/rubik";
-@import "@fontsource/david-libre/400.css";
-@import "@fontsource/david-libre/500.css";
-@import "@fontsource/david-libre/700.css";
 @import "@fontsource-variable/heebo";
 
+/*
+ * "Navy in layers", on warm paper — the Hebrew redesign (settled 2026-11-29).
+ *
+ * Four surfaces in one family (white -> paper -> sand panel -> navy band) are
+ * what keep the page from reading flat. Everything on the page is warm — paper,
+ * ink, the brown labels — EXCEPT the navy, which is the single cold element.
+ *
+ * The ground must stay a visible step below #FFFFFF, or the white reading card
+ * stops reading as a layer and the whole idea is lost.
+ */
 :root {
+  /* surfaces */
+  --color-bg: #f4efe1; /* page ground: warm paper */
+  --color-surface: #ffffff; /* nav bar, reading card, footer */
+  --color-panel: #eae3d2; /* offer panels, a deeper step */
+  --color-border: #e2dac7; /* hairline */
+  --color-panel-divider: #ded4be;
+
+  /* the one cold element */
+  --color-accent: #1f3a5c;
+  --color-accent-hover: #16293f;
+  --color-on-band: #cbd8e6; /* text on the navy band */
+
+  /* type — warm ink on a cool-ish ground is what makes it a notebook */
+  --color-text-primary: #2e2822; /* ink */
+  --color-text-body: #3b4653;
+  --color-text-body-soft: #4a5461;
+  --color-text-muted: #5f5a4e;
+  --color-text-muted-soft: #5f5a4e;
+  --color-text-faint: #7a7466;
+
+  /* brown labels WHAT A THING IS; navy is for things you click. */
+  --color-label: #84573f;
+
+  /* layout */
+  --page-max: 1120px; /* nav bar, footer */
+  --read-max: 744px; /* the reading card and the panels under it */
+  --card-pad: 40px; /* bleeding images cancel this exactly */
+  --card-top-pad: 34px;
+
+  --font-rubik: "Rubik Variable", sans-serif;
+  --font-heebo: "Heebo Variable", sans-serif;
+}
+
+/*
+ * The English site is parked on the old cream palette until it is redesigned.
+ * HtmlShell sets data-palette="legacy" on <html> when lang is "en"; delete this
+ * block and that line together when English moves over.
+ */
+:root[data-palette="legacy"] {
   --color-bg: #fffbeb;
+  --color-surface: #ffffff;
+  --color-panel: #fef3c7;
+  --color-border: oklch(0.9 0 0);
+  --color-accent: #bb4d00;
+  --color-accent-hover: oklch(0.3 0.01 260);
   --color-text-primary: oklch(0.32 0 0);
   --color-text-body: oklch(0.4 0 0);
   --color-text-body-soft: oklch(0.45 0 0);
   --color-text-muted: oklch(0.5 0 0);
   --color-text-muted-soft: oklch(0.55 0 0);
   --color-text-faint: oklch(0.65 0 0);
-  --color-accent: #bb4d00;
-  --color-accent-hover: oklch(0.3 0.01 260);
-  --color-panel: #fef3c7;
-  --color-border: oklch(0.9 0 0);
-
-  --font-rubik: "Rubik Variable", sans-serif;
-  --font-david-libre: "David Libre", serif;
-  --font-heebo: "Heebo Variable", sans-serif;
 }
 
 @theme inline {
   --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
   --color-text-primary: var(--color-text-primary);
   --color-text-body: var(--color-text-body);
   --color-text-body-soft: var(--color-text-body-soft);
   --color-text-muted: var(--color-text-muted);
   --color-text-muted-soft: var(--color-text-muted-soft);
   --color-text-faint: var(--color-text-faint);
+  --color-label: var(--color-label);
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
+  --color-on-band: var(--color-on-band);
   --color-panel: var(--color-panel);
+  --color-panel-divider: var(--color-panel-divider);
   --color-border: var(--color-border);
   --font-rubik: var(--font-rubik);
-  --font-david-libre: var(--font-david-libre);
   --font-heebo: var(--font-heebo);
 }
 
@@ -56,5 +102,365 @@ body {
   }
   a:hover {
     color: var(--color-accent-hover);
+  }
+}
+
+/*
+ * Hebrew has no real italic — browsers fake it by slanting the letters, which
+ * looks like a rendering fault. Nothing Hebrew on this site is ever italic.
+ */
+[dir="rtl"] em,
+[dir="rtl"] i,
+[dir="rtl"] cite,
+[dir="rtl"] blockquote {
+  font-style: normal;
+}
+[dir="rtl"] em,
+[dir="rtl"] i {
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- *
+ * The white reading card, and the prose inside it.
+ * Used by every Hebrew text page; the post template will reuse it.
+ * ---------------------------------------------------------------- */
+
+.reading-card {
+  max-width: var(--read-max);
+  margin: 34px auto 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  /* So a cover bleeding to the top edge is clipped by the rounded corners. */
+  overflow: hidden;
+  padding: var(--card-top-pad) var(--card-pad);
+}
+
+.prose-he h1 {
+  margin: 0 0 28px;
+  font-family: var(--font-rubik);
+  font-size: clamp(32px, 4.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.prose-he h2 {
+  margin: 36px 0 14px;
+  font-family: var(--font-rubik);
+  font-size: clamp(21px, 2.4vw, 24px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.prose-he p {
+  margin: 0 0 22px;
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--color-text-body);
+}
+
+.prose-he > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-he strong {
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.prose-he a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-he a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Bullets are a small navy dot, not a glyph, so they sit on the text baseline. */
+.prose-he ul {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.prose-he ul > li {
+  position: relative;
+  margin-bottom: 8px;
+  padding-inline-start: 17px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-text-body);
+}
+
+.prose-he ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.prose-he ol {
+  margin: 0 0 22px;
+  padding-inline-start: 24px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-text-body);
+}
+
+/*
+ * A photo bleeds to the edges of the card — one rule for a post's cover and for
+ * every photo in the body. An intermediate width, wider than the text but
+ * narrower than the screen, reads as an accident.
+ */
+.prose-he figure,
+.prose-he p > img,
+.prose-he > img {
+  display: block;
+  margin: 28px calc(-1 * var(--card-pad)) 22px;
+  width: calc(100% + 2 * var(--card-pad));
+  max-width: none;
+}
+
+.prose-he figure {
+  width: auto;
+}
+
+.prose-he figure img,
+.prose-he p > img,
+.prose-he > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Captions stay inside the padding, lined up with the text. */
+.prose-he figcaption {
+  margin: 10px var(--card-pad) 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Someone else's words: a rule down the start edge, no quotation marks. */
+.prose-he blockquote {
+  margin: 28px 0;
+  padding-inline-start: 20px;
+  border-inline-start: 2px solid var(--color-accent);
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--color-text-body);
+}
+.prose-he blockquote p:last-child {
+  margin-bottom: 0;
+}
+.prose-he blockquote cite {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+/* Her own words: centred, large, accent, no rule. */
+.prose-he .pull-quote {
+  margin: 34px 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+  font-family: var(--font-rubik);
+  font-size: clamp(21px, 2.6vw, 26px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-accent);
+}
+
+/* Her portrait, where the photo is the content. */
+.prose-he .portrait {
+  display: block;
+  width: 256px;
+  max-width: 100%;
+  height: auto;
+  margin: 32px auto 6px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  object-fit: cover;
+}
+
+/* ---------------------------------------------------------------- *
+ * The contact card.
+ *
+ * The tabs, the slot chips and the form fields live in React components that
+ * the English site still shares, so this restyles them from the outside under
+ * one wrapper class instead of branching the components. Delete this block
+ * when English moves over and the components can simply carry the new look.
+ * ---------------------------------------------------------------- */
+
+/* Tabs bleed to the card's edges and sit on its bottom rule. */
+.contact-card [role="tablist"] {
+  display: flex;
+  margin: 0 calc(-1 * var(--card-pad)) 28px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  overflow: visible;
+}
+
+.contact-card [role="tablist"] button {
+  flex: 1 1 0;
+  padding: 14px 10px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-body);
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-card [role="tablist"] button[aria-selected="true"] {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+/* Fields sit on the page's own paper, a step below the white card. */
+.contact-card input,
+.contact-card select,
+.contact-card textarea {
+  min-height: 46px;
+  padding: 13px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg);
+  font-size: 15px;
+  color: var(--color-text-primary);
+}
+
+.contact-card textarea {
+  min-height: 84px;
+}
+
+.contact-card label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.contact-card button[type="submit"] {
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/*
+ * A free slot is a thing you click, so it is outlined in the accent. The
+ * `.underline` exclusion spares the small "change the time" link-button, which
+ * is also a plain button but should stay a link.
+ */
+.contact-card button:not([type="submit"]):not([aria-selected]):not(.underline) {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-accent);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.contact-card button:not([type="submit"]):not([aria-selected]):not(.underline):hover {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+/* The day a group of slots belongs to — brown labels what a thing is. */
+.contact-card h3 {
+  font-family: var(--font-heebo);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-label);
+}
+
+/* ---------------------------------------------------------------- *
+ * A post reads a little larger than an item page: bigger subheadings,
+ * bigger bullets, and photos that carry a hairline above and below so a
+ * grey Berlin street can't dissolve into the white card.
+ * ---------------------------------------------------------------- */
+
+.prose-post h2 {
+  margin: 44px 0 16px;
+  font-size: clamp(22px, 2.6vw, 26px);
+}
+
+.prose-post ul > li {
+  font-size: 18px;
+  line-height: 1.9;
+  padding-inline-start: 18px;
+}
+
+.prose-post ul > li::before {
+  top: 14px;
+  width: 6px;
+  height: 6px;
+}
+
+.prose-post figure img,
+.prose-post p > img,
+.prose-post > img {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.prose-post figure {
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.prose-post figcaption {
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Someone else's words, quoted. Hebrew is never italic — see the rule above. */
+.prose-post blockquote {
+  margin: 0 0 32px;
+  padding-inline-start: 24px;
+  border-inline-start: 3px solid var(--color-accent);
+}
+
+.prose-post blockquote p {
+  margin: 0 0 10px;
+  font-size: clamp(19px, 2.2vw, 21px);
+  line-height: 1.8;
+  color: var(--color-text-primary);
+}
+
+.prose-post blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --card-pad: 20px;
+    --card-top-pad: 26px;
+  }
+  .reading-card {
+    margin-top: 20px;
+    border-radius: 8px;
+  }
+  .prose-he p {
+    font-size: 17px;
+    line-height: 1.85;
   }
 }

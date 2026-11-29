@@ -1,27 +1,133 @@
 ---
 import { getCollection } from "astro:content";
-import HtmlShell from "../layouts/HtmlShell.astro";
-import { HomeMenu } from "../components/HomeMenu";
-import Footer from "../components/Footer.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import LatestPost from "../components/home/LatestPost.astro";
+import Offerings from "../components/home/Offerings.astro";
+import PostCard from "../components/pages/PostCard.astro";
 import { he } from "../data/site.he";
-import { buildMenuItems } from "../lib/menu";
-import { profilePageSchema, siteOrigin } from "../lib/seo";
+import { firstParagraph } from "../lib/menu";
+import { profilePageSchema, siteOrigin, toDescription } from "../lib/seo";
+import { sortByDateDesc } from "../lib/posts";
 
-const entries = await getCollection("menuHe");
-const items = buildMenuItems(entries);
-const origin = siteOrigin(Astro.site);
+const posts = sortByDateDesc(await getCollection("writingHe"));
+const [latest, ...older] = posts;
+const more = older.slice(0, 3);
+
+const copy = he.home!;
+
+// Her readers arrive from Facebook and Instagram, so the newest post leads.
+const excerpt = toDescription(firstParagraph(latest?.body ?? ""), "");
+const oldestYear = posts.length
+  ? posts[posts.length - 1].data.date.getFullYear()
+  : new Date().getFullYear();
+const allPostsLabel = copy.allPostsLabel
+  .replace("{count}", String(posts.length))
+  .replace("{year}", String(oldestYear));
 ---
 
-<HtmlShell
-  lang={he.locale}
-  dir={he.dir}
-  title={`${he.name} — ${he.tagline}`}
+<SiteLayout
+  site={he}
+  title={he.name}
   description={he.description}
   alternateHref="/en"
-  jsonLd={profilePageSchema(he, origin)}
+  jsonLd={profilePageSchema(he, siteOrigin(Astro.site))}
+  invitation={false}
 >
-  <div class="flex h-screen flex-col">
-    <HomeMenu client:load name={he.name} tagline={he.tagline} homeHref={he.homeHref} dir={he.dir} items={items} />
-    <Footer nameLabel={he.name} footer={he.footer} compact />
-  </div>
-</HtmlShell>
+  {
+    latest && (
+      <LatestPost
+        post={latest}
+        label={copy.latestLabel}
+        readMoreLabel={copy.readMoreLabel}
+        excerpt={excerpt}
+      />
+    )
+  }
+
+  <div class="rule"></div>
+
+  {
+    more.length > 0 && (
+      <section class="more">
+        <div class="head">
+          <h2>{copy.moreHeading}</h2>
+          <a href="/posts">
+            {allPostsLabel} <span aria-hidden="true">←</span>
+          </a>
+        </div>
+        <div class="grid">
+          {more.map((post) => (
+            <PostCard post={post} compact as="h3" />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <Offerings
+    heading={copy.offeringsHeading}
+    intro={copy.offeringsIntro}
+    offerings={copy.offerings}
+  />
+</SiteLayout>
+
+<style>
+  .rule {
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .more {
+    padding: 30px 0 38px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-rubik);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .head a {
+    font-size: 15px;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .head a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .more {
+      padding: 24px 0 28px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

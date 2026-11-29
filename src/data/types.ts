@@ -62,6 +62,61 @@ export interface BookingContent {
   errorMessage: string;
 }
 
+/** One row in the homepage's "בואו נעבוד ביחד" list. */
+export interface Offering {
+  label: string;
+  href: string;
+  /** The offer in one line. */
+  line: string;
+  /** The small print under it — shape, length, what it is not. */
+  note: string;
+  /** Optional thumbnail, e.g. "/assets/offerings/meditation.jpg". */
+  image?: string;
+}
+
+/** The Hebrew homepage: newest post, three more, the offerings. */
+export interface HomeContent {
+  /** Brown label over the newest post. */
+  latestLabel: string;
+  readMoreLabel: string;
+  moreHeading: string;
+  /** `{count}` and `{year}` are filled in from the collection. */
+  allPostsLabel: string;
+  offeringsHeading: string;
+  offeringsIntro: string;
+  offerings: Offering[];
+}
+
+/** Copy for the Hebrew blog — the post page and the archive. */
+export interface PostsContent {
+  /** The archive page's own <h1>, and its nav label. */
+  title: string;
+  /** Heading over the three cards at the foot of a post. */
+  moreHeading: string;
+  /** Link beside it, to the archive. */
+  allLabel: string;
+  /** The archive's full list: heading and the line under it. */
+  allTitle: string;
+  allNote: string;
+  /** Byline: her photo, and where she writes from. */
+  authorImage: string;
+  authorLocation?: string;
+}
+
+/** One link in the white nav bar. */
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+/** The navy band that closes every text page — one ask per page. */
+export interface InvitationContent {
+  ctaLabel: string;
+  ctaHref: string;
+  /** Names the offer in prose, beside the button. Buttons do actions. */
+  text: string;
+}
+
 export interface FooterContent {
   email: string;
   contactLabel: string;
@@ -92,6 +147,15 @@ export interface SiteData {
   tagline: string;
   description: string;
   homeHref: string;
+  /** The nav bar. Hebrew only for now — English still uses the old header. */
+  nav?: NavLink[];
+  /** Label on the nav bar's call-to-action button. */
+  navCtaLabel?: string;
+  invitation?: InvitationContent;
+  /** Hebrew only for now — English's blog is the older `writing` section. */
+  posts?: PostsContent;
+  /** Hebrew only — English still uses the numbered-menu homepage. */
+  home?: HomeContent;
   /** English-only: Hebrew has no writing section. */
   writing?: WritingListContent;
   contact: ContactPageContent;

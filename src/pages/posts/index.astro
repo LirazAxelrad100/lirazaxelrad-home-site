@@ -1,0 +1,238 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { he } from "../../data/site.he";
+import PostCard from "../../components/pages/PostCard.astro";
+import { formatDayMonth, groupByYear, isoDate, postHref, sortByDateDesc } from "../../lib/posts";
+
+const all = sortByDateDesc(await getCollection("writingHe"));
+const copy = he.posts!;
+
+/*
+ * Six recent posts as cards, then everything else by year as compact rows.
+ * One scannable page beats five pages of six, and it puts every post one click
+ * from anywhere — which Google likes too. No pagination, deliberately.
+ */
+const featured = all.slice(0, 6);
+const rest = groupByYear(all.slice(6));
+
+const description = `כל הפוסטים של ${he.name} — ${all.length} פוסטים על תרגול, הגירה, ברלין וחיים.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: copy.title,
+  inLanguage: "he",
+  url: new URL("/posts", Astro.site).href,
+  author: { "@type": "Person", name: he.name },
+};
+---
+
+<SiteLayout
+  site={he}
+  title={`${copy.title} — ${he.name}`}
+  description={description}
+  alternateHref={null}
+  jsonLd={jsonLd}
+>
+  <h1 class="page-title">{copy.title}</h1>
+
+  <div class="cards">
+    {featured.map((post) => <PostCard post={post} />)}
+  </div>
+
+  {
+    rest.length > 0 && (
+      <section class="archive">
+        <h2>{copy.allTitle}</h2>
+        <p class="note">{copy.allNote}</p>
+
+        {rest.map(({ year, posts }) => (
+          <>
+            <h3>{year}</h3>
+            <div class="rows">
+              {posts.map((post) => (
+                <a href={postHref(post)} class="row">
+                  <time datetime={isoDate(post.data.date)}>
+                    {formatDayMonth(post.data.date)}
+                  </time>
+                  <span>{post.data.title}</span>
+                </a>
+              ))}
+            </div>
+          </>
+        ))}
+      </section>
+    )
+  }
+</SiteLayout>
+
+<style>
+  .page-title {
+    margin: 0;
+    padding: 40px 0 30px;
+    font-family: var(--font-rubik);
+    font-size: clamp(28px, 3.6vw, 38px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: 184px;
+    object-fit: cover;
+  }
+
+  .card .body {
+    padding: 16px 20px 20px;
+  }
+
+  .card time {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .card h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-rubik);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .card h2 a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .card h2 a:hover {
+    color: var(--color-accent);
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-body);
+  }
+
+  /* Everything else, as date + title rows inside one white card. */
+  .archive {
+    margin: 48px auto 56px;
+    max-width: var(--read-max);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 30px 34px;
+  }
+
+  .archive > h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-rubik);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .note {
+    margin: 0 0 24px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .archive h3 {
+    margin: 0 0 2px;
+    font-family: var(--font-rubik);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+
+  .rows:last-child {
+    margin-bottom: 0;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 16px;
+    padding: 13px 0;
+    border-top: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .rows .row:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .row time {
+    flex: 0 0 110px;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  .row span {
+    flex: 999 1 240px;
+    min-width: 0;
+    font-size: 16px;
+    color: var(--color-text-primary);
+  }
+
+  .row:hover span {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-title {
+      padding: 26px 0 20px;
+    }
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .archive {
+      margin: 32px auto 40px;
+      padding: 24px 20px;
+    }
+    .row {
+      gap: 4px 16px;
+    }
+    .row time {
+      flex: 0 0 auto;
+    }
+  }
+</style>

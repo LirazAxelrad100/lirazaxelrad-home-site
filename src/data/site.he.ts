@@ -13,6 +13,76 @@ export const he: SiteData = {
   tagline: "ניהול מוצר, מדיטציה, הגירה: ליווי ותמיכה",
   description: "לירז אקסלרד — ניהול מוצר, מדיטציה וחיים בברלין",
   homeHref: "/",
+  // The nav bar's own short labels — not the long comma-lists the homepage menu
+  // uses, and in reading order rather than the menu's `order`: content first,
+  // אודותי last.
+  nav: [
+    { label: "פוסטים", href: "/posts" },
+    { label: "תרגול ומדיטציה", href: "/meditation" },
+    { label: "ניהול מוצר", href: "/pm" },
+    { label: "הגירה", href: "/migration" },
+    { label: "ברלין", href: "/berlin" },
+    { label: "חדשות ועדכונים", href: "/updates" },
+    { label: "אודותי", href: "/about" },
+  ],
+  navCtaLabel: "לקביעת שיחה",
+  home: {
+    latestLabel: "הפוסט האחרון",
+    readMoreLabel: "להמשך הקריאה",
+    moreHeading: "עוד מהכתיבה",
+    allPostsLabel: "כל {count} הפוסטים, מ-{year}",
+    offeringsHeading: "בואו נעבוד ביחד",
+    offeringsIntro:
+      "אם משהו מזה מעניין אותכם, בואו נדבר. שיחה ראשונה, חצי שעה, בלי עלות ובלי התחייבות.",
+    // Each row carries a 64px thumbnail. To change one, drop a photo in and run
+    // `node scripts/make-offering-thumbs.mjs <photo> <name>`.
+    offerings: [
+      {
+        label: "תרגול ומדיטציה",
+        href: "/meditation",
+        image: "/assets/offerings/meditation.webp",
+        line: "להתחיל לתרגל, או להעמיק בתרגול שכבר יש",
+        note: "MBSR - קורס בן שמונה שבועות · יחידים, קבוצות ומקומות עבודה",
+      },
+      {
+        label: "ניהול מוצר ומנטורינג",
+        href: "/pm",
+        image: "/assets/offerings/pm.webp",
+        line: "שיחות על עבודה, על קריירה, ועל מה שתקוע",
+        note: "מנטורינג אחד על אחד · פגישות אונליין · ארבע לשמונה פגישות, בהתאם לצורך",
+      },
+      {
+        label: "הגירה, מעבר, שינוי",
+        href: "/migration",
+        image: "/assets/offerings/migration.webp",
+        line: "תנו לי להיות קבוצת ההתייחסות שלכם, לזמן מה",
+        note: "שיחות אישיות · לא ייעוץ הגירה פרקטי",
+      },
+      {
+        label: "ברלין, ברלין!",
+        href: "/berlin",
+        image: "/assets/offerings/berlin.webp",
+        line: "בואו נשוטט ביחד. אני מאוד אוהבת את העיר הזאת",
+        note: "שיטוט ברגל, בלי מסלול קבוע · לא סיור מודרך",
+      },
+    ],
+  },
+  posts: {
+    title: "פוסטים",
+    moreHeading: "פוסטים נוספים",
+    allLabel: "כל הפוסטים",
+    allTitle: "כל הפוסטים",
+    allNote: "הכל כאן, מהחדש לישן.",
+    authorImage: "/assets/about-liraz.jpeg",
+    authorLocation: "ברלין",
+  },
+  // The offer is named once per page, in the prose beside the button. Buttons
+  // say the action; a noun on a button names a thing and leaves you guessing.
+  invitation: {
+    ctaLabel: "לקביעת שיחה",
+    ctaHref: "/contact",
+    text: "שיחת היכרות - בלי התחייבות, חצי שעה שיחה, נבדוק אם יש התאמה ורצון להמשיך",
+  },
   booking: {
     tabBook: "לקביעת שיחה",
     tabWrite: "לשליחת הודעה",

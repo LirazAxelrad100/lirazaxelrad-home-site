@@ -1,0 +1,54 @@
+---
+import { ContactTabs } from "../ContactTabs";
+import type { SiteData } from "../../data/types";
+
+interface Props {
+  site: SiteData;
+}
+
+const { contact, booking, locale } = Astro.props.site;
+---
+
+<div class="reading-card contact-card">
+  <h1>{contact.title}</h1>
+  <p class="intro">{contact.intro}</p>
+
+  <ContactTabs client:load booking={booking} contact={contact} locale={locale} />
+
+  <p class="direct">
+    או ישירות למייל: <a href={`mailto:${contact.directEmailLabel}`}>{contact.directEmailLabel}</a>
+  </p>
+
+  {/* Both tabs need JavaScript, so without it the panel would sit on "loading"
+      forever. The mailto above is in the static HTML and always works. */}
+</div>
+
+<style>
+  h1 {
+    margin: 0 0 14px;
+    font-family: var(--font-rubik);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--color-text-primary);
+  }
+
+  .intro {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--color-text-body);
+  }
+
+  .direct {
+    margin: 20px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  .direct a {
+    color: var(--color-accent);
+  }
+</style>

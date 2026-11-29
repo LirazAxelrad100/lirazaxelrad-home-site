@@ -1,0 +1,76 @@
+---
+import type { InvitationContent } from "../data/types";
+
+interface Props {
+  invitation: InvitationContent;
+}
+
+const { invitation } = Astro.props;
+---
+
+<div class="wrap">
+  <section class="band">
+    <a href={invitation.ctaHref} class="cta">{invitation.ctaLabel}</a>
+    <span class="text">{invitation.text}</span>
+  </section>
+</div>
+
+<style>
+  /*
+   * 744 + the card's own padding came out 64px too narrow, so the wrapper is
+   * 808px with 32px of padding — that lines the band up with the text column.
+   */
+  .wrap {
+    max-width: calc(var(--read-max) + 64px);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .band {
+    background: var(--color-accent);
+    border-radius: 8px;
+    padding: 30px 34px;
+    margin-bottom: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 26px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cta:hover {
+    background: var(--color-on-band);
+    color: var(--color-accent-hover);
+  }
+
+  .text {
+    flex: 999 1 280px;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-on-band);
+  }
+
+  @media (max-width: 640px) {
+    .wrap {
+      padding: 0 20px;
+    }
+    .band {
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+  }
+</style>

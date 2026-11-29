@@ -298,7 +298,7 @@ Final values, all hex, no tokens yet:
 - Landed on the blue from **https://liraz-diary.vercel.app** — her own app. The thing that makes it work is **warm ink on a cool ground**: blue-grey text on a blue-grey page is a hospital corridor; `#2E2822` on `#EEF2F7` is a notebook. She had already solved this herself.
 - ⚠️ **The dark closing band was removed.** It was the most "grown-up" element and it killed the light. The invitation sits on the navy itself instead.
 
-⚠️ **The ground was NOT settled on 2026-11-28 — she is sleeping on it.** Three candidates exist on the canvas, identical in every other respect (navy accent, white cards, warm ink, brown labels); only the page ground differs:
+✅ **SETTLED 2026-11-29: the ground is warm paper `#F4EFE1`** (row 11, the `Y-*` boards). The blue and off-white options below are history — they stay recorded because the reasoning that rejected the alternatives still applies if the palette is ever reopened. Three candidates existed on the canvas, identical in every other respect (navy accent, white cards, warm ink, brown labels); only the page ground differs:
 
 | option | ground | where |
 |---|---|---|

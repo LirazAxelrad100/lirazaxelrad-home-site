@@ -1,0 +1,102 @@
+---
+import { formatDate, isoDate, postHref, thumbFor, type Post } from "../../lib/posts";
+
+interface Props {
+  post: Post;
+  /** Slightly smaller type and photo — the homepage's three cards. */
+  compact?: boolean;
+  /** Heading level, so each page keeps one h1 and a sane outline. */
+  as?: "h2" | "h3";
+}
+
+const { post, compact = false, as: Heading = "h2" } = Astro.props;
+const href = postHref(post);
+---
+
+<article class:list={["card", { compact }]}>
+  {
+    post.data.cover && (
+      <a href={href} tabindex="-1" aria-hidden="true">
+        <img src={thumbFor(post.data.cover)} alt="" />
+      </a>
+    )
+  }
+  <div class="body">
+    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+    <Heading>
+      <a href={href}>{post.data.title}</a>
+    </Heading>
+    {post.data.description && <p>{post.data.description}</p>}
+  </div>
+</article>
+
+<style>
+  .card {
+    --photo-h: 184px;
+    --title-size: 18px;
+    --excerpt-size: 15px;
+
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .card.compact {
+    --photo-h: 164px;
+    --title-size: 17px;
+    --excerpt-size: 14px;
+  }
+
+  .card img {
+    display: block;
+    width: 100%;
+    height: var(--photo-h);
+    object-fit: cover;
+    /*
+     * A hairline under the photo, so a pale or grey picture still separates
+     * from the white card without relying on tonal contrast.
+     */
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .body {
+    padding: 16px 20px 20px;
+  }
+
+  time {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  h2,
+  h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-rubik);
+    font-size: var(--title-size);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  h2 a,
+  h3 a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  h2 a:hover,
+  h3 a:hover {
+    color: var(--color-accent);
+  }
+
+  p {
+    margin: 0;
+    font-size: var(--excerpt-size);
+    line-height: 1.7;
+    color: var(--color-text-body);
+  }
+</style>

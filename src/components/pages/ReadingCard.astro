@@ -1,0 +1,41 @@
+---
+import { marked } from "marked";
+import OfferPanel from "./OfferPanel.astro";
+import type { Panel } from "../../lib/panels";
+
+interface Props {
+  title: string;
+  paragraphs: string[];
+  /** Her portrait, where the photo is the content (אודותי). Round, after the text. */
+  image?: string;
+  /** Offer panels, written as `:::panel` blocks in the item's own .md file. */
+  panels?: Panel[];
+}
+
+const { title, paragraphs, image, panels = [] } = Astro.props;
+
+/**
+ * Two small promotions, both so that what Liraz types in the .md comes out as
+ * the design draws it:
+ *
+ * - a paragraph that is nothing but an image becomes a <figure>, so it can
+ *   bleed to the edges of the card without a <p>'s own margins fighting it;
+ * - a paragraph that is nothing but bold text is one of her subtitles, and
+ *   becomes an <h2>. A paragraph that merely *starts* bold (the updates page
+ *   puts a heading and its subtitle in one paragraph) is left alone.
+ */
+function render(paragraph: string): string {
+  const html = (marked.parse(paragraph) as string).trim();
+  return html
+    .replace(/^<p>(<img\b[^>]*>)<\/p>$/, "<figure>$1</figure>")
+    .replace(/^<p><strong>([^<]+)<\/strong><\/p>$/, "<h2>$1</h2>");
+}
+---
+
+<article class="reading-card prose-he">
+  <h1>{title}</h1>
+  {paragraphs.map((paragraph) => <Fragment set:html={render(paragraph)} />)}
+  {image && <img class="portrait" src={image} alt={title} />}
+</article>
+
+{panels.map((panel) => <OfferPanel panel={panel} />)}

@@ -1,0 +1,82 @@
+---
+import HtmlShell from "./HtmlShell.astro";
+import SiteNav from "../components/SiteNav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import InvitationBand from "../components/InvitationBand.astro";
+import type { SiteData } from "../data/types";
+
+interface Props {
+  site: SiteData;
+  title: string;
+  description: string;
+  alternateHref: string | null;
+  image?: string;
+  ogType?: "website" | "article";
+  jsonLd?: unknown;
+  noindex?: boolean;
+  /**
+   * Every text page closes with the same invitation. The contact page is the
+   * deliberate exception: that page is what the band points at.
+   */
+  invitation?: boolean;
+}
+
+const {
+  site,
+  title,
+  description,
+  alternateHref,
+  image,
+  ogType,
+  jsonLd,
+  noindex,
+  invitation = true,
+} = Astro.props;
+
+const navLinks = site.nav ?? [];
+const showInvitation = invitation && Boolean(site.invitation);
+---
+
+<HtmlShell
+  lang={site.locale}
+  dir={site.dir}
+  title={title}
+  description={description}
+  alternateHref={alternateHref}
+  image={image}
+  ogType={ogType}
+  jsonLd={jsonLd}
+  noindex={noindex}
+>
+  <div class="flex min-h-screen flex-col font-heebo">
+    <SiteNav
+      name={site.name}
+      homeHref={site.homeHref}
+      links={navLinks}
+      ctaLabel={site.navCtaLabel ?? site.footer.contactLabel}
+      ctaHref={site.footer.contactHref}
+      currentPath={Astro.url.pathname}
+    />
+    <main class="flex-1">
+      <div class="page">
+        <slot />
+      </div>
+      {showInvitation && site.invitation && <InvitationBand invitation={site.invitation} />}
+    </main>
+    <SiteFooter footer={site.footer} />
+  </div>
+</HtmlShell>
+
+<style>
+  .page {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  @media (max-width: 640px) {
+    .page {
+      padding: 0 20px;
+    }
+  }
+</style>

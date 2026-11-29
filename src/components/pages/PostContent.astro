@@ -1,0 +1,142 @@
+---
+import { marked } from "marked";
+import { formatDate, isoDate } from "../../lib/posts";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  date: Date;
+  cover?: string;
+  coverAlt?: string;
+  paragraphs: string[];
+  authorName: string;
+  authorImage: string;
+  authorHref: string;
+  /** Where she was writing from, e.g. "ברלין". Omit to show the date alone. */
+  location?: string;
+}
+
+const {
+  title,
+  subtitle,
+  date,
+  cover,
+  coverAlt,
+  paragraphs,
+  authorName,
+  authorImage,
+  authorHref,
+  location,
+} = Astro.props;
+
+/** Same two promotions as the item pages — see ReadingCard. */
+function render(paragraph: string): string {
+  const html = (marked.parse(paragraph) as string).trim();
+  return html
+    .replace(/^<p>(<img\b[^>]*>)<\/p>$/, "<figure>$1</figure>")
+    .replace(/^<p><strong>([^<]+)<\/strong><\/p>$/, "<h2>$1</h2>");
+}
+---
+
+<article class="reading-card prose-he prose-post">
+  {
+    cover && (
+      <figure class="cover">
+        <img src={cover} alt={coverAlt ?? ""} />
+      </figure>
+    )
+  }
+
+  <h1>{title}</h1>
+  {subtitle && <p class="subtitle">{subtitle}</p>}
+
+  <div class="byline">
+    <img src={authorImage} alt="" />
+    <div>
+      <div class="who"><a href={authorHref}>{authorName}</a></div>
+      <time class="when" datetime={isoDate(date)}>
+        {formatDate(date)}{location ? ` · ${location}` : ""}
+      </time>
+    </div>
+  </div>
+
+  {paragraphs.map((paragraph) => <Fragment set:html={render(paragraph)} />)}
+</article>
+
+<style>
+  /* The cover bleeds to the card's own edges — no in-between width. */
+  .cover {
+    margin: calc(-1 * var(--card-top-pad)) calc(-1 * var(--card-pad)) 26px;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-top: 0;
+  }
+
+  h1 {
+    margin-bottom: 14px;
+    font-size: clamp(30px, 4.2vw, 44px);
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    margin: 0 0 28px;
+    font-size: clamp(17px, 2vw, 19px);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  /*
+   * Social traffic arrives cold and doesn't know who wrote this, so the byline
+   * carries her face and name, not just a date.
+   */
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .byline > img {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .who {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .who a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .who a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Brown labels what a thing is — the date is one of its three uses. */
+  .when {
+    display: block;
+    font-size: 14px;
+    color: var(--color-label);
+  }
+
+  @media (max-width: 640px) {
+    .cover img {
+      height: 240px;
+    }
+  }
+</style>

@@ -8,10 +8,15 @@ export const GET: APIRoute = async ({ site }) => {
   const menuHe = await getCollection("menuHe");
   const menuEn = await getCollection("menuEn");
   const writingEn = await getCollection("writingEn");
+  const writingHe = await getCollection("writingHe");
 
-  // Hebrew's /writing pages are deliberately absent: they still hold
-  // placeholder copy and are marked noindex, so they don't belong here.
-  const heRoutes = ["/", ...menuHe.map((entry) => entry.data.href), "/contact"];
+  const heRoutes = [
+    "/",
+    ...menuHe.map((entry) => entry.data.href),
+    "/posts",
+    ...writingHe.map((post) => `/posts/${post.id}`),
+    "/contact",
+  ];
   const enRoutes = [
     "/en",
     ...menuEn.map((entry) => entry.data.href),

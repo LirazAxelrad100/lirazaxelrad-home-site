@@ -1,0 +1,139 @@
+---
+import type { Offering } from "../../data/types";
+
+interface Props {
+  heading: string;
+  intro: string;
+  offerings: Offering[];
+}
+
+const { heading, intro, offerings } = Astro.props;
+// All or nothing: one row with a photo among three without reads as a mistake.
+const withImages = offerings.every((o) => Boolean(o.image));
+---
+
+<section class="offers">
+  <h2>{heading}</h2>
+  <p class="intro">{intro}</p>
+
+  <div class="rows">
+    {
+      offerings.map((offering) => (
+        <a href={offering.href} class="row">
+          {withImages && offering.image && <img src={offering.image} alt="" />}
+          <span class="label">{offering.label}</span>
+          <span class="said">
+            <span class="line">{offering.line}</span>
+            <span class="note">{offering.note}</span>
+          </span>
+          <span aria-hidden="true" class="arrow">
+            ←
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .offers {
+    padding: 44px 0;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-family: var(--font-rubik);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .intro {
+    margin: 0 0 24px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text-body);
+  }
+
+  .rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .row:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .row img {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+  }
+
+  .label {
+    flex: 0 0 200px;
+    font-family: var(--font-rubik);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .said {
+    flex: 999 1 280px;
+    min-width: 0;
+  }
+
+  .line {
+    display: block;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text-body);
+  }
+
+  .note {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .arrow {
+    color: var(--color-accent);
+    font-size: 18px;
+  }
+
+  .row:hover .label {
+    color: var(--color-accent-hover);
+  }
+
+  @media (max-width: 640px) {
+    .offers {
+      padding: 28px 0;
+    }
+    .row {
+      gap: 4px 16px;
+      padding: 16px 0;
+    }
+    .label {
+      flex: 999 1 auto;
+    }
+    .arrow {
+      display: none;
+    }
+  }
+</style>

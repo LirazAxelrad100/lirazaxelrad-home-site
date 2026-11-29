@@ -1,15 +1,16 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ContactContent from "../components/pages/ContactContent.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ContactCard from "../components/pages/ContactCard.astro";
 import { he } from "../data/site.he";
 import { toDescription } from "../lib/seo";
 ---
 
-<BaseLayout
+<SiteLayout
   site={he}
   title={`${he.contact.title} — ${he.name}`}
   description={toDescription(he.contact.intro, he.description)}
   alternateHref="/en/contact"
+  invitation={false}
 >
-  <ContactContent site={he} />
-</BaseLayout>
+  <ContactCard site={he} />
+</SiteLayout>

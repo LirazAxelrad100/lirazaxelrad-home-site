@@ -29,15 +29,30 @@ href: "/meditation"
 אפשר [להזמין אותי](/contact) לשיחה (הרצאה) ואפשר למפגשים שבועיים של תרגול משותף. במשרדים או דרך האינטרנט. חצי שעה או שעה. 
 
 לינקים לטקסטים שכתבתי על התרגול:
-- [פייסבוק, רעל, טיך נאט האן, למה אני מתרגלת, וגם AI](https://substack.com/home/post/p-211386700)
-- [לשכב על דשא כלשהו, מתחת לעץ כלשהו, להסתכל על חתיכה שמים](https://substack.com/home/post/p-207658065)
-- [ביחד, על המחצלות](https://substack.com/home/post/p-207658081)
-- [״לא במקרה ההווה נקרא The present״](https://substack.com/home/post/p-207658085)
-- [למה לתרגל?](https://lirazaxelrad.substack.com/p/why_to_practice_meditation)
-- [״לראות עולם נברא״](https://substack.com/home/post/p-207658103)
-- [ריטריט, בית. ריטריט בבית](https://substack.com/home/post/p-207658104)
-- [אופקה, תירגול, פקספקטיבה רחבה וכרטיס טיסה שאין מה לעשות בו](https://substack.com/home/post/p-207658107)
-- [MBSR – שינוי פנימי באמצעות אימון מוחי](https://substack.com/home/post/p-207658115)
+- [פייסבוק, רעל, טיך נאט האן, למה אני מתרגלת, וגם AI](/posts/facebook-poison-and-why-i-practice)
+- [לשכב על דשא כלשהו, מתחת לעץ כלשהו, להסתכל על חתיכה שמים](/posts/on-three-month-meditation-retreat)
+- [ביחד, על המחצלות](/posts/together_on_the_floor)
+- [״לא במקרה ההווה נקרא The present״](/posts/the-present)
+- [למה לתרגל?](/posts/why_to_practice_meditation)
+- [״לראות עולם נברא״](/posts/a-world-coming-into-being)
+- [ריטריט, בית. ריטריט בבית](/posts/home-retreat)
+- [אופקה, תירגול, פקספקטיבה רחבה וכרטיס טיסה שאין מה לעשות בו](/posts/upekkha)
+- [MBSR – שינוי פנימי באמצעות אימון מוחי](/posts/mbsr-mindfulness-based-stress-reduction-training-in-berlin)
 
+:::panel
+**מה אפשר לעשות ביחד**
 
+אני מציעה ליחידים או לקבוצות מסגרת, הדרכה ותמיכה. איך להתחיל לתרגל, להמשיך לתרגל, להפוך את התרגול לחלק מהחיים.
 
+**יחידים**
+
+- אם אתם רוצים לתרגל ולא יודעים איך להתחיל
+- אם יש לכם כבר תירגול ואתם רוצים להעמיק ולא בטוחים איך
+- אם רוצים לדבר, להתייעץ, לחשוב ביחד, להיתמך
+
+**קבוצות, מקומות עבודה וארגונים**
+
+- שיחה או הרצאה
+- מפגשים שבועיים של תרגול משותף (במשרדים או אונליין) 
+- MBSR - קורס בן שמונה שבועות, בעברית או באנגלית
+:::
