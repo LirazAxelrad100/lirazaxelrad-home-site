@@ -224,6 +224,13 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
       display: flex;
     }
 
+    /* With the links collapsed nothing takes up the slack, so the name, the
+       button and the hamburger all bunch at the start. This pushes the button
+       and the hamburger to the far end instead. */
+    .bar[data-js] .name {
+      margin-inline-end: auto;
+    }
+
     .bar[data-js] .links {
       display: none;
     }
