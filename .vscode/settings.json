@@ -1,0 +1,22 @@
+{
+  // Settings for editing the Hebrew content files. VS Code has no
+  // right-to-left mode, so these reduce the friction rather than remove it.
+  "[markdown]": {
+    // Long Hebrew paragraphs otherwise run off the edge and you lose the line.
+    "editor.wordWrap": "on",
+    // More room between lines makes RTL text easier to follow.
+    "editor.lineHeight": 26,
+    // A trailing double-space is a real line break in Markdown — the updates
+    // page relies on it. Never trim it away on save.
+    "files.trimTrailingWhitespace": false,
+    // Shows those trailing spaces so they are not invisible.
+    "editor.renderWhitespace": "trailing",
+    // Stops autocomplete popping up mid-sentence in Hebrew.
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    },
+    "editor.minimap.enabled": false
+  }
+}

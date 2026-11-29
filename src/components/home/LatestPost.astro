@@ -43,7 +43,8 @@ const href = postHref(post);
 
 <style>
   .hero {
-    margin: 44px 0 40px;
+    /* The same gap below the nav bar that every other page's card leaves. */
+    margin: 34px 0 40px;
     display: flex;
     flex-wrap: wrap;
     background: var(--color-surface);
@@ -94,15 +95,18 @@ const href = postHref(post);
     font-size: 13px;
   }
 
-  /* Brown says what this is; it is one of its three uses on the site. */
+  /* Brown is for time and kind — see the rule in global.css. */
   .what {
     color: var(--color-label);
     font-weight: 500;
   }
 
-  .dot,
-  .label time {
+  .dot {
     color: var(--color-text-muted);
+  }
+
+  .label time {
+    color: var(--color-label);
   }
 
   /*

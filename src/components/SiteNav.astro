@@ -44,6 +44,12 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     border-bottom: 1px solid var(--color-border);
   }
 
+  /*
+   * The name and the menu share a baseline rather than being centred on each
+   * other's boxes: at 22px against 15px, centring the boxes leaves the two
+   * sets of letters sitting at visibly different heights. The button is the
+   * exception — it is a box, not a line of text, so it centres.
+   */
   .inner {
     max-width: var(--page-max);
     margin: 0 auto;
@@ -52,6 +58,23 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     flex-wrap: wrap;
     align-items: center;
     gap: 20px;
+  }
+
+  /* Only while the bar is one row: once it wraps, the name sits on its own
+     line and baseline alignment just adds height. */
+  @media (min-width: 641px) {
+    .inner {
+      align-items: baseline;
+    }
+    .inner > .cta {
+      align-self: center;
+    }
+    /* Balances the 2px padding + 2px border below, so a label's box is
+       symmetric and it does not ride 4px high against the name. Only needed
+       on the one-row bar, where the two sit side by side. */
+    .link {
+      padding-top: 4px;
+    }
   }
 
   .name {
@@ -74,21 +97,30 @@ const here = currentPath.replace(/(.+?)\/$/, "$1");
     font-size: 15px;
   }
 
+  /*
+   * Every link reserves the current-page underline as a transparent border, so
+   * hovering or landing on a page only changes its colour — nothing shifts.
+   */
   .link {
     color: var(--color-text-body);
     text-decoration: none;
     white-space: nowrap;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease;
   }
 
   .link:hover {
     color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
   }
 
   .link[aria-current="page"] {
     color: var(--color-text-primary);
     font-weight: 500;
-    border-bottom: 2px solid var(--color-accent);
-    padding-bottom: 2px;
+    border-bottom-color: var(--color-accent);
   }
 
   .cta {

@@ -54,7 +54,7 @@ const showInvitation = invitation && Boolean(site.invitation);
       homeHref={site.homeHref}
       links={navLinks}
       ctaLabel={site.navCtaLabel ?? site.footer.contactLabel}
-      ctaHref={site.footer.contactHref}
+      ctaHref={site.navCtaHref ?? site.footer.contactHref}
       currentPath={Astro.url.pathname}
     />
     <main class="flex-1">

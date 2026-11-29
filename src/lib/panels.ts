@@ -44,7 +44,19 @@ export interface Panel {
 
 const FENCE_OPEN = /^:::\s*panel\s*$/;
 const FENCE_CLOSE = /^:::\s*$/;
-const BOLD_LINE = /^\*\*(.+)\*\*$/;
+/*
+ * A heading line inside a panel. `## כותרת` is the form to write: the marker
+ * sits at the start of the line, away from the Hebrew, so editing the text
+ * cannot land the cursor between a letter and a closing `**`. The old
+ * `**כותרת**` form still parses, for anything not yet converted.
+ */
+const HEADING_LINE = /^(?:##\s+(.+)|\*\*(.+)\*\*)\s*$/;
+
+function headingText(chunk: string): string | null {
+  const m = chunk.match(HEADING_LINE);
+  if (!m) return null;
+  return (m[1] ?? m[2]).trim();
+}
 
 /**
  * Splits a body into paragraphs the way the rest of the site does, except that
@@ -108,10 +120,10 @@ export function parsePanel(block: string): Panel | null {
   const columns: PanelColumn[] = [];
 
   for (const chunk of chunks) {
-    const bold = chunk.match(BOLD_LINE);
-    if (bold) {
-      if (!title) title = bold[1].trim();
-      else columns.push({ heading: bold[1].trim(), items: [] });
+    const heading = headingText(chunk);
+    if (heading) {
+      if (!title) title = heading;
+      else columns.push({ heading, items: [] });
       continue;
     }
 

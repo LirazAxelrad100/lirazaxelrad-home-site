@@ -13,19 +13,20 @@ export const he: SiteData = {
   tagline: "ניהול מוצר, מדיטציה, הגירה: ליווי ותמיכה",
   description: "לירז אקסלרד — ניהול מוצר, מדיטציה וחיים בברלין",
   homeHref: "/",
-  // The nav bar's own short labels — not the long comma-lists the homepage menu
-  // uses, and in reading order rather than the menu's `order`: content first,
-  // אודותי last.
+  // The nav bar's own labels: one word each, not the long comma-lists the menu
+  // items carry, and in reading order rather than their `order` — content
+  // first, אודותי last.
   nav: [
     { label: "פוסטים", href: "/posts" },
-    { label: "תרגול ומדיטציה", href: "/meditation" },
+    { label: "מדיטציה", href: "/meditation" },
     { label: "ניהול מוצר", href: "/pm" },
     { label: "הגירה", href: "/migration" },
     { label: "ברלין", href: "/berlin" },
-    { label: "חדשות ועדכונים", href: "/updates" },
+    { label: "עידכונים", href: "/updates" },
     { label: "אודותי", href: "/about" },
   ],
   navCtaLabel: "לקביעת שיחה",
+  navCtaHref: "/contact",
   home: {
     latestLabel: "הפוסט האחרון",
     readMoreLabel: "להמשך הקריאה",
@@ -129,7 +130,7 @@ export const he: SiteData = {
   footer: {
     email: "hello@lirazaxelrad.com",
     contactLabel: "צרו קשר",
-    contactHref: "/contact",
+    contactHref: "/contact#message",
     socials: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/" },
       { label: "Instagram", href: "https://www.instagram.com/lirazax/" },

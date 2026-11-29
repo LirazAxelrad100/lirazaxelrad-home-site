@@ -35,7 +35,9 @@ const jsonLd = {
   alternateHref={null}
   jsonLd={jsonLd}
 >
-  <h1 class="page-title">{copy.title}</h1>
+  {/* The cards say what this page is, so the heading is for screen
+      readers and crawlers only — the page still has exactly one h1. */}
+  <h1 class="sr-only">{copy.title}</h1>
 
   <div class="cards">
     {featured.map((post) => <PostCard post={post} />)}
@@ -68,17 +70,10 @@ const jsonLd = {
 </SiteLayout>
 
 <style>
-  .page-title {
-    margin: 0;
-    padding: 40px 0 30px;
-    font-family: var(--font-rubik);
-    font-size: clamp(28px, 3.6vw, 38px);
-    font-weight: 500;
-    line-height: 1.2;
-    color: var(--color-text-primary);
-  }
-
+  /* The same gap below the nav bar that `.reading-card` leaves on every
+     other page, so the pages line up as you move between them. */
   .cards {
+    margin-top: 34px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
@@ -165,7 +160,7 @@ const jsonLd = {
     font-family: var(--font-rubik);
     font-size: 15px;
     font-weight: 500;
-    color: var(--color-text-muted);
+    color: var(--color-label);
   }
 
   .rows {
@@ -196,7 +191,7 @@ const jsonLd = {
   .row time {
     flex: 0 0 110px;
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: var(--color-label);
   }
 
   .row span {
@@ -217,10 +212,8 @@ const jsonLd = {
   }
 
   @media (max-width: 640px) {
-    .page-title {
-      padding: 26px 0 20px;
-    }
     .cards {
+      margin-top: 20px;
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
     }

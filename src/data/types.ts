@@ -151,6 +151,9 @@ export interface SiteData {
   nav?: NavLink[];
   /** Label on the nav bar's call-to-action button. */
   navCtaLabel?: string;
+  /** Where that button goes. It promises the calendar, so it is not the
+   *  footer's contact link, which promises the message form. */
+  navCtaHref?: string;
   invitation?: InvitationContent;
   /** Hebrew only for now — English's blog is the older `writing` section. */
   posts?: PostsContent;

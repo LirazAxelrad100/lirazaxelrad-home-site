@@ -1,4 +1,4 @@
-// Generates the site's favicons: a thin cream ring on a solid orange circle.
+// Generates the site's favicons: a thin warm-paper ring on a solid navy circle.
 //
 //   node scripts/make-icons.mjs public
 //
@@ -11,7 +11,7 @@
 // base64 of a binary is an easy way to write a silently corrupt file.
 //
 // Two deliberate choices, both explained in CLAUDE.md:
-//  - the ring sits on a SOLID ground, never transparent: pale yellow on a
+//  - the ring sits on a SOLID ground, never transparent: pale paper on a
 //    light tab bar is invisible, and a favicon can't control its backdrop.
 //  - stroke width is optically hinted per size: the intended thin stroke is
 //    sub-pixel at 16px and would dissolve into a solid dot, so small raster
@@ -19,8 +19,12 @@
 import zlib from "node:zlib";
 import fs from "node:fs";
 
-const ACCENT = [187, 77, 0];    // #bb4d00  site accent
-const YELLOW = [254, 243, 199]; // #fef3c7  site panel yellow
+// The Hebrew redesign's palette (2026-11-29). The ring is the page's own warm
+// paper, the ground the one cold element on the site.
+const ACCENT = [31, 58, 92];    // #1f3a5c  navy accent
+const YELLOW = [244, 239, 225]; // #f4efe1  warm paper
+
+const hex = (c) => "#" + c.map((n) => n.toString(16).padStart(2, "0")).join("");
 
 // --- PNG encoding ---------------------------------------------------------
 const crcTable = (() => {
@@ -143,8 +147,8 @@ const r = 32 - (THIN * 64) / 2 - 6.4;
 fs.writeFileSync(
   `${out}/favicon.svg`,
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Liraz Axelrad">\n` +
-    `  <circle cx="32" cy="32" r="32" fill="#bb4d00"/>\n` +
-    `  <circle cx="32" cy="32" r="${r.toFixed(2)}" fill="none" stroke="#fef3c7" stroke-width="${(THIN * 64).toFixed(2)}"/>\n` +
+    `  <circle cx="32" cy="32" r="32" fill="${hex(ACCENT)}"/>\n` +
+    `  <circle cx="32" cy="32" r="${r.toFixed(2)}" fill="none" stroke="${hex(YELLOW)}" stroke-width="${(THIN * 64).toFixed(2)}"/>\n` +
     `</svg>\n`
 );
 console.log("favicon.ico       ", fs.statSync(`${out}/favicon.ico`).size, "bytes (16/32/48, hinted)");

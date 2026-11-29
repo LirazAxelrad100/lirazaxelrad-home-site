@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookingPicker } from "./BookingPicker";
 import { ContactForm } from "./ContactForm";
 import type { BookingContent, ContactPageContent } from "../data/types";
@@ -17,6 +17,21 @@ interface ContactTabsProps {
  */
 export function ContactTabs({ booking, contact, locale }: ContactTabsProps) {
   const [tab, setTab] = useState<"book" | "write">("book");
+
+  /*
+   * Which tab opens depends on how the visitor got here: "לקביעת שיחה" in the
+   * nav and the closing band promises the calendar, while "צרו קשר" in the
+   * footer promises a message form. The footer links to /contact#message.
+   *
+   * This runs after mount rather than in the initial state, because the page
+   * is prerendered and reading location during the first render would make the
+   * server and client disagree. The cost is that the picker mounts for one
+   * frame and fires its slots request; that response is edge-cached, so it is
+   * cheap, and it is the only reason the request is not strictly on demand.
+   */
+  useEffect(() => {
+    if (window.location.hash === "#message") setTab("write");
+  }, []);
 
   const tabClass = (active: boolean) =>
     [
