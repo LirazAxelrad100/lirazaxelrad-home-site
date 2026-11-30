@@ -389,7 +389,15 @@ Her posts are her only marketing, so the mailing list ships with the blog. **The
 - **The export had 43 rows, not the 44 she expected, and 7 were dropped** as obvious bot signups (`info@viralimages.pw`, `seoclassga@gmail.com` and similar, 27 of the rows were bulk-added on 19 July with identical millisecond timestamps). Worth doing: the domain's sending reputation is shared with her contact form and booking confirmations, so junk addresses put real mail at risk.
 - ⚠️ **Resend Forge was offered and declined.** Click tracking is not supported on Forge, a tracked domain stays on the legacy stack anyway, and the switch is irreversible. No benefit at her volume.
 
-### BUILT 2026-11-30 — not yet deployed, and `RESEND_SEGMENT_ID` is still empty
+### BUILT, LIVE AND VERIFIED END TO END — 2026-11-30
+
+✅ **Proven on production the same morning**, after two bugs (both recorded below): Liraz signed up on the live site, clicked the link, and the contact reached the segment. The evidence that settles it is the **absence** of a warning mail at `hello@` — the code now mails her whenever a contact write fails for any reason, so silence means Resend accepted it. Segment is 37.
+
+⚠️ **Resend returns SUCCESS for a repeat signup, not an error.** So the "any error means not stored" rule does not produce a warning mail every time someone re-subscribes — the trade-off that rule seemed to carry turns out not to bite. Verified by signing up an address already in the segment.
+
+**Still open, small:** the old `Onboarding` API key in Resend (sending access only) is now unused and can be deleted. And note **`BOOKING_SECRET` differs between `.env` and Vercel** — that is fine and it is why a locally-signed confirm link is refused by the live site, so don't try to test the confirm page that way.
+
+### How it was built — 2026-11-30
 
 All three pieces exist. ⚠️ **Two things must happen before it can work in production:** paste the segment id into `.env` **and** into Vercel (env changes only apply to the *next* deployment), and remember that a push to `main` is a release. **Nothing has been sent or confirmed end to end yet** — the Resend send itself is the one leg never exercised, exactly as the booking system was.
 
