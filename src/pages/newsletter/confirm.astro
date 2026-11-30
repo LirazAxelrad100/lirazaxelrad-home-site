@@ -25,6 +25,8 @@ const segmentId = import.meta.env.RESEND_SEGMENT_ID;
 let confirmed = false;
 let stored = false;
 let failure = "";
+/** Only a genuinely new address gets Liraz a "someone signed up" mail. */
+let isNew = false;
 
 if (!secret) {
   console.error("BOOKING_SECRET is not set — a confirm link cannot be checked.");
@@ -40,8 +42,17 @@ if (!secret) {
       failure = "RESEND_API_KEY or RESEND_SEGMENT_ID is not set";
       console.error(`${failure} — contact NOT added.`, { email });
     } else {
+      const resend = new Resend(apiKey);
+      /*
+       * Asked BEFORE the write, because Resend answers a repeat signup with
+       * success rather than an error (verified 2026-11-30) — so the create
+       * itself cannot tell her a new reader from one already on the list.
+       * A 404 here is the only reliable "this person is new".
+       */
+      isNew = Boolean((await resend.contacts.get(email).catch(() => null))?.error);
+
       try {
-        const { error } = await new Resend(apiKey).contacts.create({
+        const { error } = await resend.contacts.create({
           email,
           // Resets the flag for someone who unsubscribed once and came back.
           unsubscribed: false,
@@ -79,6 +90,27 @@ if (!secret) {
           text: `האישור עבד, אבל ההוספה ל-Resend נכשלה.\n\nכתובת: ${email}\n\nהסיבה: ${failure}\n\nכדאי להוסיף אותה ידנית ל-segment.`,
         })
         .catch((err) => console.error("Could not even warn about the failed add", err));
+    }
+
+    if (stored && isNew && apiKey && segmentId) {
+      // The good news, which she asked to hear about: a new reader.
+      const resend = new Resend(apiKey);
+      const total = await resend.contacts
+        .list({ segmentId })
+        .then((res) => res.data?.data?.length)
+        .catch(() => undefined);
+
+      await resend.emails
+        .send({
+          from: `${he.name} <noreply@lirazaxelrad.com>`,
+          to: he.footer.email,
+          subject: "הרשמה חדשה לפוסטים",
+          text: [
+            `${email} נרשם/ה לפוסטים שלך ואישר/ה את הכתובת.`,
+            total ? `\nסך הכל ברשימה: ${total}.` : "",
+          ].join(""),
+        })
+        .catch((err) => console.error("Could not send the new-signup notice", err));
     }
   }
 }
