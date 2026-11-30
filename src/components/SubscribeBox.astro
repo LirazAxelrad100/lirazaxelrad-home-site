@@ -328,19 +328,35 @@ const id = `nl-${Math.random().toString(36).slice(2, 9)}`;
    *
    * The signed form token is what proves the page was really loaded, and when:
    * a browser-reported timestamp could simply be lied about. See lib/antispam.
+   *
+   * ⚠️ It is asked for ON LOAD, not on first focus, and a submit waits until it
+   * is old enough. Fetching it lazily looked thriftier and was broken: anyone
+   * whose browser autofills their address and clicks straight away got a token
+   * issued at submit time, which the server rejects for being under its
+   * three-second minimum — a guaranteed, unexplained failure for exactly the
+   * visitors who are quickest to sign up. Found on 2026-11-30 when Liraz's
+   * second signup failed with the address already in the field.
    */
   const boxes = Array.from(document.querySelectorAll<HTMLElement>("[data-subscribe]"));
   if (boxes.length > 0) {
-    let tokenRequest: Promise<string> | null = null;
+    /** Must match MIN_FILL_MS in lib/antispam.ts, plus a little slack. */
+    const MIN_TOKEN_AGE_MS = 3_500;
+    let issuedAt = 0;
 
-    const formToken = (): Promise<string> => {
-      if (!tokenRequest) {
-        tokenRequest = fetch("/api/form-token")
-          .then((res) => (res.ok ? res.json() : { token: "" }))
-          .then((data: { token?: string }) => data.token ?? "")
-          .catch(() => "");
-      }
-      return tokenRequest;
+    const tokenRequest: Promise<string> = fetch("/api/form-token")
+      .then((res) => (res.ok ? res.json() : { token: "" }))
+      .then((data: { token?: string }) => {
+        issuedAt = Date.now();
+        return data.token ?? "";
+      })
+      .catch(() => "");
+
+    /** Resolves with a token the server will not call too fast. */
+    const formToken = async (): Promise<string> => {
+      const token = await tokenRequest;
+      const wait = issuedAt + MIN_TOKEN_AGE_MS - Date.now();
+      if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+      return token;
     };
 
     for (const box of boxes) {
@@ -352,10 +368,6 @@ const id = `nl-${Math.random().toString(36).slice(2, 9)}`;
       const button = box.querySelector<HTMLButtonElement>("button[type=submit]");
       const tokenField = box.querySelector<HTMLInputElement>("input[name=formToken]");
       if (!form || !sent || !error || !email || !button || !tokenField) continue;
-
-      // Asked for on first focus rather than on load, so a visitor who never
-      // touches the form costs nothing.
-      email.addEventListener("focus", () => void formToken(), { once: true });
 
       const show = (message: string) => {
         error.textContent = message;
