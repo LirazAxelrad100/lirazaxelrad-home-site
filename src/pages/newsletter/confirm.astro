@@ -24,6 +24,7 @@ const segmentId = import.meta.env.RESEND_SEGMENT_ID;
  */
 let confirmed = false;
 let stored = false;
+let failure = "";
 
 if (!secret) {
   console.error("BOOKING_SECRET is not set — a confirm link cannot be checked.");
@@ -36,9 +37,8 @@ if (!secret) {
     const email = verdict.email;
 
     if (!apiKey || !segmentId) {
-      console.error("RESEND_API_KEY or RESEND_SEGMENT_ID is not set — contact NOT added.", {
-        email,
-      });
+      failure = "RESEND_API_KEY or RESEND_SEGMENT_ID is not set";
+      console.error(`${failure} — contact NOT added.`, { email });
     } else {
       try {
         const { error } = await new Resend(apiKey).contacts.create({
@@ -48,11 +48,22 @@ if (!secret) {
           segments: [{ id: segmentId }],
         });
         if (error) {
-          // An address already in the segment lands here too, which is fine.
-          console.warn("Resend did not create the contact", { error, email });
+          /*
+           * ⚠️ An error here means NOT STORED, including the harmless
+           * "already a contact" case. The first real signup (2026-11-30) was
+           * lost because this branch used to count as stored: Vercel's Resend
+           * key had sending access only, so the mail went out, the contact
+           * write was refused, and nobody heard about it. A duplicate
+           * re-subscribe now costs one needless mail to her; a silent loss
+           * costs a subscriber. That is not a close call.
+           */
+          failure = `Resend refused the contact: ${error.name} — ${error.message}`;
+          console.error("Resend did not create the contact", { error, email });
+        } else {
+          stored = true;
         }
-        stored = true;
       } catch (err) {
+        failure = `Adding the contact threw: ${err instanceof Error ? err.message : String(err)}`;
         console.error("Adding the contact to Resend failed", err);
       }
     }
@@ -65,7 +76,7 @@ if (!secret) {
           from: `${he.name} <noreply@lirazaxelrad.com>`,
           to: he.footer.email,
           subject: "הרשמה לניוזלטר שלא נשמרה",
-          text: `האישור עבד, אבל ההוספה ל-Resend נכשלה.\n\nכתובת: ${email}\n\nכדאי להוסיף אותה ידנית ל-segment.`,
+          text: `האישור עבד, אבל ההוספה ל-Resend נכשלה.\n\nכתובת: ${email}\n\nהסיבה: ${failure}\n\nכדאי להוסיף אותה ידנית ל-segment.`,
         })
         .catch((err) => console.error("Could not even warn about the failed add", err));
     }
