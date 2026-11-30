@@ -91,6 +91,12 @@ function esc(value: string): string {
  * one link clicked, and a designed template here would look more like the spam
  * it is trying not to be.
  */
+/*
+ * ⚠️ dir="rtl" and text-align go on the CONTENT div, never on <html> or
+ * <body>: Gmail throws those two away and keeps only what is inside, so an
+ * email that relies on them renders Hebrew left-aligned. Found 2026-11-30 when
+ * Liraz opened the confirmation mail in Gmail.
+ */
 export function confirmEmail(confirmUrl: string, siteName: string) {
   const text = [
     "תודה שנרשמתם לפוסטים שלי.",
@@ -106,7 +112,7 @@ export function confirmEmail(confirmUrl: string, siteName: string) {
   const html = `<!doctype html>
 <html lang="he" dir="rtl">
 <body style="margin:0;padding:24px;background:#f4efe1;font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#2e2822">
-  <div style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2dac7;border-radius:8px;padding:28px 30px">
+  <div dir="rtl" style="max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #e2dac7;border-radius:8px;padding:28px 30px;text-align:right">
     <p style="margin:0 0 16px;font-size:17px;line-height:1.8">תודה שנרשמתם לפוסטים שלי.</p>
     <p style="margin:0 0 22px;font-size:17px;line-height:1.8">נותר רק לאשר, ואז כל פוסט חדש יגיע אליכם למייל.</p>
     <p style="margin:0 0 24px">

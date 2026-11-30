@@ -1,0 +1,128 @@
+# Publishing a new post
+
+Four steps. Steps 1–3 put the post on the site; step 4 mails it to your list.
+
+---
+
+## 1. Write the post
+
+Create one file: `src/content/writing/he/<slug>.md`
+
+The slug is the web address, so keep it short and **in English letters**
+(`walking-in-november`, not Hebrew — Hebrew turns into unreadable `%D7%` soup
+when you share the link).
+
+```
+---
+title: "כותרת הפוסט"
+date: 2026-12-14
+cover: "/assets/posts/walking-in-november/cover.webp"
+---
+
+הפסקה הראשונה.
+
+הפסקה השנייה.
+
+## כותרת ביניים
+
+עוד פסקה.
+```
+
+- **Paragraphs** are separated by a blank line. That is all the formatting you need.
+- **Subheadings** are a line starting with `## ` — never `**bold**`. With `##` the
+  marks sit at the start of the line, away from your Hebrew, so the cursor
+  behaves in VS Code.
+- **A bulleted list needs a blank line before the first `-`**, or it comes out as
+  one run-on line.
+- `cover:` is optional. Leave it out and the post simply has no photo at the top.
+- Use a plain hyphen `-`, never an em-dash.
+
+### Photos
+
+Put them in `public/assets/posts/<slug>/` and refer to them like this:
+
+```
+![](/assets/posts/walking-in-november/01.webp)
+```
+
+The first photo in that folder is usually the cover. `.webp` keeps them small;
+a phone photo straight off the camera is often 3MB, which is slow to load.
+
+---
+
+## 2. Look at it before anyone else does
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:3000/posts/<slug>` in your browser.
+
+Check the Hebrew reads correctly, the photos appear, and the subheadings look
+like headings. Stop the server with `Ctrl+C` when you are done.
+
+---
+
+## 3. Publish it
+
+```bash
+git add -A
+```
+
+```bash
+git commit -m "פוסט חדש: כותרת הפוסט"
+```
+
+```bash
+git push
+```
+
+⚠️ **The push is the release.** Vercel rebuilds the site on every push to
+`main` and it is live about a minute later. There is no staging step and no
+undo button — so step 2 is not optional.
+
+Check it: open `https://lirazaxelrad.com/posts/<slug>`.
+
+---
+
+## 4. Send it to the mailing list
+
+Only after step 3, because the mail links to the live post.
+
+```bash
+node scripts/send-broadcast.mjs
+```
+
+This takes your newest post and writes a **draft** in Resend: the subject, the
+cover photo, the first two or three paragraphs, your byline, and a link to read
+the rest on the site. It prints a link ending in `resend.com/broadcasts/...`.
+
+Open that link, read the mail, and **you** press Send. The script never sends
+anything by itself.
+
+To draft an older post instead of the newest:
+
+```bash
+node scripts/send-broadcast.mjs walking-in-november
+```
+
+To see what the mail will say without creating anything at all:
+
+```bash
+node scripts/send-broadcast.mjs --dry-run
+```
+
+---
+
+## Things worth knowing
+
+- **Publish here first, not on Substack.** Two copies of the same post compete
+  with each other in Google, and the one that was published first usually wins.
+  Your own site should be the original now.
+- **The mail carries two or three paragraphs and a link, not the whole post.**
+  That is deliberate: the point of the move was to bring readers to the site.
+- **Readers who arrive from the mail see no signup box** — they are already
+  subscribed, so asking again would be odd.
+- **If a signup ever fails**, you get a mail at `hello@lirazaxelrad.com` saying
+  `הרשמה לניוזלטר שלא נשמרה` with the address and the reason. Nobody is lost
+  silently; you can add them by hand in Resend.

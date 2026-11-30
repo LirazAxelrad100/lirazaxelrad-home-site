@@ -494,6 +494,12 @@ Liraz rewrote the PM page in the canvas and asked for it to go back into the fil
 ### Fonts
 **Rubik** (name, headings, menu) + **Heebo** (body, forms) — unchanged from the live site, identical on every artboard. ⚠️ **`global.css` imports `@fontsource/david-libre` in three weights and nothing uses it** — every visitor downloads three font files for nothing. Delete when building.
 
+## Publishing routine
+
+**`PUBLISHING.md` at the repo root is Liraz's own step-by-step** for publishing a post and mailing it: write the `.md`, check it at `localhost:3000`, push (which IS the release), then `node scripts/send-broadcast.mjs` to create a draft she sends by hand. Written 2026-11-30 at her request. Keep it current when any of that changes — it is the one document in this repo written for her rather than for Claude, so keep it short and free of jargon.
+
+⚠️ **Email direction: `dir="rtl"` and `text-align` must sit on the CONTENT div, never on `<html>` or `<body>`.** Gmail discards those two elements and keeps only what is inside, so the first confirmation mail rendered Hebrew left-aligned even though the markup said `<html dir="rtl">`. Both `confirmEmail()` in `src/lib/newsletter.ts` and the broadcast in `scripts/send-broadcast.mjs` now carry it on their outer content div. Any new email template must do the same.
+
 ## What's next
 
 ### ⛳ START HERE (written 2026-11-29, end of session)

@@ -116,6 +116,11 @@ function hebrewDate(date) {
 
 /* ------------------------------------------------------------------ */
 
+/*
+ * ⚠️ dir="rtl" and text-align belong on the CONTENT div, not on <html> or
+ * <body>. Gmail discards those two elements and keeps only what is inside, so
+ * a mail that sets direction there renders Hebrew left-aligned.
+ */
 function build(post) {
   const url = new URL(`/posts/${post.slug}`, SITE);
   url.searchParams.set("utm_source", "newsletter");
@@ -138,7 +143,7 @@ function build(post) {
   const html = `<!doctype html>
 <html lang="he" dir="rtl">
 <body style="margin:0;padding:24px;background:#f4efe1;font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#2e2822">
-  <div style="max-width:600px;margin:0 auto">
+  <div dir="rtl" style="max-width:600px;margin:0 auto;text-align:right">
     <div style="background:#ffffff;border:1px solid #e2dac7;border-radius:8px;overflow:hidden">
 ${
   cover
@@ -151,7 +156,7 @@ ${bodyHtml}
         <p style="margin:24px 0 0">
           <a href="${esc(link)}" style="display:inline-block;padding:13px 26px;border-radius:6px;background:#1f3a5c;color:#ffffff;font-size:15px;font-weight:500;text-decoration:none">להמשך הקריאה באתר</a>
         </p>
-        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border-top:1px solid #e2dac7;width:100%">
+        <table dir="rtl" role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:26px;border-top:1px solid #e2dac7;width:100%">
           <tr>
             <td style="padding-top:18px;width:56px" valign="middle"><img src="${esc(new URL(PORTRAIT, SITE).href)}" alt="" width="44" height="44" style="display:block;width:44px;height:44px;border-radius:22px"></td>
             <td style="padding-top:18px;font-size:14px;line-height:1.7;color:#5f5a4e" valign="middle">${esc(BYLINE)}</td>
