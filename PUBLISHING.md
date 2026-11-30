@@ -123,6 +123,9 @@ node scripts/send-broadcast.mjs --dry-run
   That is deliberate: the point of the move was to bring readers to the site.
 - **Readers who arrive from the mail see no signup box** — they are already
   subscribed, so asking again would be odd.
-- **If a signup ever fails**, you get a mail at `hello@lirazaxelrad.com` saying
-  `הרשמה לניוזלטר שלא נשמרה` with the address and the reason. Nobody is lost
-  silently; you can add them by hand in Resend.
+- **You get a mail at `hello@lirazaxelrad.com` whenever someone new subscribes**
+  (`הרשמה חדשה לפוסטים`), with their address and how many people are on the list
+  now. Only genuinely new readers — someone signing up twice does not mail you.
+- **If a signup ever fails**, you get a different mail, `הרשמה לניוזלטר שלא
+  נשמרה`, with the address and the reason. Nobody is lost silently; you can
+  add them by hand in Resend.
