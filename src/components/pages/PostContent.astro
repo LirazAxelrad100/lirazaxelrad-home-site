@@ -1,6 +1,8 @@
 ---
 import { marked } from "marked";
 import { formatDate, isoDate } from "../../lib/posts";
+import SubscribeBox from "../SubscribeBox.astro";
+import type { NewsletterContent } from "../../data/types";
 
 interface Props {
   title: string;
@@ -14,6 +16,8 @@ interface Props {
   authorHref: string;
   /** Where she was writing from, e.g. "ברלין". Omit to show the date alone. */
   location?: string;
+  /** Signup: a compact strip mid-article, and the full box after it. */
+  newsletter?: NewsletterContent;
 }
 
 const {
@@ -27,7 +31,15 @@ const {
   authorImage,
   authorHref,
   location,
+  newsletter,
 } = Astro.props;
+
+/*
+ * One signup strip per post, after the third paragraph — Liraz's call,
+ * 2026-11-30: while they are still reading, not once they have finished and
+ * are already leaving. There is deliberately none at the foot.
+ */
+const signupIndex = Math.min(2, paragraphs.length - 1);
 
 /** Same two promotions as the item pages — see ReadingCard. */
 function render(paragraph: string): string {
@@ -60,7 +72,14 @@ function render(paragraph: string): string {
     </div>
   </div>
 
-  {paragraphs.map((paragraph) => <Fragment set:html={render(paragraph)} />)}
+  {
+    paragraphs.map((paragraph, index) => (
+      <>
+        <Fragment set:html={render(paragraph)} />
+        {newsletter && index === signupIndex && <SubscribeBox copy={newsletter} variant="panel" />}
+      </>
+    ))
+  }
 </article>
 
 <style>

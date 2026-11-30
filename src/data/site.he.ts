@@ -79,6 +79,37 @@ export const he: SiteData = {
     authorImage: "/assets/about-liraz.jpeg",
     authorLocation: "ברלין",
   },
+  // The newsletter. Her posts are her only marketing, so the box sits in the
+  // homepage hero card, mid-article, at the foot of every post and on /posts.
+  newsletter: {
+    heading: "לקבל את הפוסטים במייל",
+    blurb:
+      "פוסט חדש מגיע אליכם במייל, שתי פסקאות ראשונות וקישור לקריאה באתר. אפשר להסיר את ההרשמה בכל רגע.",
+    blurbShort: "שתי פסקאות ראשונות וקישור לקריאה באתר. אפשר להסיר את ההרשמה בכל רגע.",
+    panelLine: "פוסט חדש, ישר למייל. בלי ספאם.",
+    fieldLabel: "כתובת מייל",
+    placeholder: "your@email.com",
+    button: "להרשמה",
+    sentTitle: "כמעט שם - שלחתי לכם מייל לאישור",
+    sentBody: "לחצו על הקישור שבמייל וזה הכל. לא הגיע? כדאי לבדוק בתיקיית הספאם.",
+    errorEmail: "זאת לא נראית כמו כתובת מייל. אפשר לנסות שוב.",
+    errorGeneric: "משהו לא עבד. אפשר לנסות שוב בעוד רגע.",
+    noscript: "להרשמה דרושה הפעלת JavaScript.",
+    noscriptLink: "אפשר גם לכתוב לי",
+    confirmLabel: "הרשמה לפוסטים",
+    confirmedTitle: "ההרשמה אושרה",
+    confirmedBody:
+      "מעכשיו, כשאני מפרסמת פוסט חדש הוא יגיע אליכם למייל - שתי פסקאות ראשונות וקישור לקריאה כאן באתר.",
+    confirmedArchive: "בינתיים יש כאן {count} פוסטים לקרוא.",
+    confirmedToPosts: "לכל הפוסטים",
+    confirmedToHome: "לדף הבית",
+    badLinkTitle: "הקישור לא תקין",
+    badLinkBody:
+      "יכול להיות שהוא נחתך בדרך, או שהמייל נפתח במקום שמקצר קישורים. אפשר להירשם שוב ולקבל מייל אישור חדש.",
+    badLinkHelp:
+      'ואם זה ממשיך לא לעבוד, <a href="/contact#message">כתבו לי</a> ואני ארשום אותכם בעצמי.',
+    badLinkCta: "להרשמה מחדש",
+  },
   // The offer is named once per page, in the prose beside the button. Buttons
   // say the action; a noun on a button names a thing and leaves you guessing.
   invitation: {

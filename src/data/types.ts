@@ -105,6 +105,41 @@ export interface PostsContent {
   authorLocation?: string;
 }
 
+/** The newsletter signup box, and the two outcomes of a confirm link. */
+export interface NewsletterContent {
+  /** The box: heading, the line under it, the field and the button. */
+  heading: string;
+  blurb: string;
+  /** The shorter one, for the homepage hero card's narrow column. */
+  blurbShort: string;
+  /** The compact mid-article strip says it in one line instead. */
+  panelLine: string;
+  fieldLabel: string;
+  placeholder: string;
+  button: string;
+  /** After a successful submit — the confirmation mail is on its way. */
+  sentTitle: string;
+  sentBody: string;
+  errorEmail: string;
+  errorGeneric: string;
+  /** Shown only with JavaScript off, where the form cannot work. */
+  noscript: string;
+  noscriptLink: string;
+  /** /newsletter/confirm — the brown label over both states. */
+  confirmLabel: string;
+  confirmedTitle: string;
+  confirmedBody: string;
+  /** `{count}` is filled in from the collection. */
+  confirmedArchive: string;
+  confirmedToPosts: string;
+  confirmedToHome: string;
+  badLinkTitle: string;
+  badLinkBody: string;
+  /** Holds a link, so it is rendered as HTML. */
+  badLinkHelp: string;
+  badLinkCta: string;
+}
+
 /** One link in the white nav bar. */
 export interface NavLink {
   label: string;
@@ -161,6 +196,8 @@ export interface SiteData {
   posts?: PostsContent;
   /** Hebrew only — English still uses the numbered-menu homepage. */
   home?: HomeContent;
+  /** Hebrew only — the signup box and the confirm page. */
+  newsletter?: NewsletterContent;
   /** English-only: Hebrew has no writing section. */
   writing?: WritingListContent;
   contact: ContactPageContent;

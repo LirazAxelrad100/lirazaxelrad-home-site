@@ -1,0 +1,161 @@
+---
+import { getCollection } from "astro:content";
+import { Resend } from "resend";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { he } from "../../data/site.he";
+import { verifySubscription } from "../../lib/newsletter";
+
+/** On demand: it reads the token out of the link and writes to Resend. */
+export const prerender = false;
+
+const copy = he.newsletter!;
+const token = Astro.url.searchParams.get("t");
+
+const secret = import.meta.env.BOOKING_SECRET;
+const apiKey = import.meta.env.RESEND_API_KEY;
+const segmentId = import.meta.env.RESEND_SEGMENT_ID;
+
+/*
+ * A valid signature is the subscription: it can only have come from a link this
+ * site generated and mailed to that address. So the page follows the signature,
+ * not the write — if Resend is down or misconfigured, telling a real subscriber
+ * their link is broken would be both wrong and unrecoverable. Instead the
+ * failure is logged and mailed to her, so the address is never just lost.
+ */
+let confirmed = false;
+let stored = false;
+
+if (!secret) {
+  console.error("BOOKING_SECRET is not set — a confirm link cannot be checked.");
+} else {
+  const verdict = verifySubscription(token, secret);
+  if (!verdict.ok) {
+    console.warn("Newsletter confirm link refused:", verdict.reason);
+  } else {
+    confirmed = true;
+    const email = verdict.email;
+
+    if (!apiKey || !segmentId) {
+      console.error("RESEND_API_KEY or RESEND_SEGMENT_ID is not set — contact NOT added.", {
+        email,
+      });
+    } else {
+      try {
+        const { error } = await new Resend(apiKey).contacts.create({
+          email,
+          // Resets the flag for someone who unsubscribed once and came back.
+          unsubscribed: false,
+          segments: [{ id: segmentId }],
+        });
+        if (error) {
+          // An address already in the segment lands here too, which is fine.
+          console.warn("Resend did not create the contact", { error, email });
+        }
+        stored = true;
+      } catch (err) {
+        console.error("Adding the contact to Resend failed", err);
+      }
+    }
+
+    if (!stored && apiKey) {
+      // Last resort: she gets the address by mail and can add it by hand, so a
+      // real subscriber is never lost to a configuration mistake.
+      await new Resend(apiKey).emails
+        .send({
+          from: `${he.name} <noreply@lirazaxelrad.com>`,
+          to: he.footer.email,
+          subject: "הרשמה לניוזלטר שלא נשמרה",
+          text: `האישור עבד, אבל ההוספה ל-Resend נכשלה.\n\nכתובת: ${email}\n\nכדאי להוסיף אותה ידנית ל-segment.`,
+        })
+        .catch((err) => console.error("Could not even warn about the failed add", err));
+    }
+  }
+}
+
+const postCount = (await getCollection("writingHe")).length;
+const archiveLine = copy.confirmedArchive.replace("{count}", String(postCount));
+---
+
+<SiteLayout
+  site={he}
+  title={`${confirmed ? copy.confirmedTitle : copy.badLinkTitle} — ${he.name}`}
+  description={copy.heading}
+  alternateHref={null}
+  noindex
+  invitation={false}
+>
+  <div class="reading-card prose-he">
+    <p class="label">{copy.confirmLabel}</p>
+
+    {
+      confirmed ? (
+        <Fragment>
+          <h1>{copy.confirmedTitle}</h1>
+          <p>{copy.confirmedBody}</p>
+          <p>{archiveLine}</p>
+          <div class="actions">
+            <a href="/posts" class="primary">{copy.confirmedToPosts}</a>
+            <a href="/" class="secondary">{copy.confirmedToHome}</a>
+          </div>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <h1>{copy.badLinkTitle}</h1>
+          <p>{copy.badLinkBody}</p>
+          <p set:html={copy.badLinkHelp} />
+          <div class="actions">
+            <a href="/" class="primary">{copy.badLinkCta}</a>
+          </div>
+        </Fragment>
+      )
+    }
+  </div>
+</SiteLayout>
+
+<style>
+  /* Brown labels what a thing is — see the rule in global.css. */
+  .label {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: var(--color-label);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: 0 26px;
+    border-radius: 6px;
+    font-family: var(--font-rubik);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+
+  .primary:hover {
+    background: var(--color-accent-hover);
+    color: var(--color-surface);
+  }
+
+  .secondary {
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .secondary:hover {
+    background: var(--color-accent);
+    color: var(--color-surface);
+  }
+</style>

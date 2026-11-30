@@ -1,5 +1,7 @@
 ---
 import { formatDate, isoDate, postHref, type Post } from "../../lib/posts";
+import SubscribeBox from "../SubscribeBox.astro";
+import type { NewsletterContent } from "../../data/types";
 
 interface Props {
   post: Post;
@@ -7,9 +9,11 @@ interface Props {
   readMoreLabel: string;
   /** Plain text, markdown already stripped. */
   excerpt: string;
+  /** The signup lives inside this card, under the read-more button. */
+  newsletter?: NewsletterContent;
 }
 
-const { post, label, readMoreLabel, excerpt } = Astro.props;
+const { post, label, readMoreLabel, excerpt, newsletter } = Astro.props;
 const href = postHref(post);
 ---
 
@@ -38,6 +42,8 @@ const href = postHref(post);
     <div>
       <a href={href} class="cta">{readMoreLabel}</a>
     </div>
+
+    {newsletter && <SubscribeBox copy={newsletter} variant="hero" />}
   </div>
 </article>
 

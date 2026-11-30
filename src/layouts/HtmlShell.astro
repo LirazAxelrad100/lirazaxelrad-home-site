@@ -123,6 +123,20 @@ const preloadFonts =
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />}
+
+    {/*
+      A reader who arrived from the newsletter is already subscribed, so the
+      signup box is not shown to them. The flag has to be set here, in <head>,
+      or the box paints and then vanishes — SubscribeBox.astro has the rule
+      that reads it.
+    */}
+    <script is:inline>
+      try {
+        if (new URLSearchParams(location.search).get("utm_source") === "newsletter") {
+          document.documentElement.setAttribute("data-newsletter-reader", "");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body class="min-h-full antialiased">
     <slot />
