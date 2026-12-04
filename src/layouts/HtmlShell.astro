@@ -4,6 +4,29 @@ import "../styles/global.css";
 import type { Direction, Locale } from "../data/types";
 
 /*
+ * Umami, alongside Vercel's own analytics rather than instead of it.
+ *
+ * Vercel's Hobby plan keeps one month of data, which is the whole reason this
+ * is here: Umami's free plan keeps six, and shows each post separately rather
+ * than collapsing them into /posts/[slug]. No cookies, so it needs no banner —
+ * the same reason Google Analytics was turned down in 2026-09.
+ *
+ * Inert until PUBLIC_UMAMI_WEBSITE_ID is set, so this ships safely before the
+ * account exists. The src is a variable because Umami Cloud serves it from a
+ * different host per region, and the dashboard's own snippet is the truth.
+ */
+const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
+const umamiSrc = import.meta.env.PUBLIC_UMAMI_SRC || "https://cloud.umami.is/script.js";
+
+/*
+ * ⚠️ `data-domains` is what keeps `npm run dev` out of her statistics. Umami
+ * records whatever sends to it, so without this every local page she opens
+ * while writing a post lands in the dashboard as a real visit — and at this
+ * site's traffic, her own development would be a visible share of it.
+ */
+const umamiDomains = import.meta.env.PUBLIC_UMAMI_DOMAINS || "lirazaxelrad.com";
+
+/*
  * The four font files the site actually uses, imported for their built URLs so
  * they can be preloaded. Without this the browser only discovers them after it
  * has downloaded and parsed the CSS, which is ~50ms too late: the page paints
@@ -141,5 +164,16 @@ const preloadFonts =
   <body class="min-h-full antialiased">
     <slot />
     <Analytics />
+    {
+      umamiId && (
+        <script
+          is:inline
+          defer
+          src={umamiSrc}
+          data-website-id={umamiId}
+          data-domains={umamiDomains}
+        />
+      )
+    }
   </body>
 </html>

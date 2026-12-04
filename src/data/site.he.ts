@@ -78,6 +78,7 @@ export const he: SiteData = {
     allNote: "הכל כאן, מהחדש לישן.",
     authorImage: "/assets/about-liraz.jpeg",
     authorLocation: "ברלין",
+    readersLabel: "{count} קוראים",
   },
   // The newsletter. Her posts are her only marketing, so the box sits in the
   // homepage hero card, mid-article, at the foot of every post and on /posts.

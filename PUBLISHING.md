@@ -129,3 +129,30 @@ node scripts/send-broadcast.mjs --dry-run
 - **If a signup ever fails**, you get a different mail, `הרשמה לניוזלטר שלא
   נשמרה`, with the address and the reason. Nobody is lost silently; you can
   add them by hand in Resend.
+
+---
+
+## Seeing how a post did
+
+Three places, and they answer different questions.
+
+- **Umami** (cloud.umami.is) — the one to open day to day. Each post listed
+  separately, where readers came from, last six months.
+- **Vercel → Analytics → the Pages tab** — same idea, last month only. Note the
+  **Pages** tab, not **Routes**: Routes lumps every post together as
+  `/posts/[slug]`, which is why it looked like it was telling you nothing.
+- **The number on the post itself** — lifetime readers, on the line with the
+  date. It only appears once a post has passed 25 readers, because a small
+  number under an article reads as "nobody is reading this".
+
+To see every post's totals, including the quiet ones:
+
+```bash
+node scripts/post-counts.mjs
+```
+
+Two words that mean different things there: **views** is every time a page was
+opened, so one person reading twice counts twice. **readers** counts a person
+once a day — which is close to "how many people", but someone who comes back on
+another day counts again. Neither number counts Facebook's link preview or
+Google's crawler.

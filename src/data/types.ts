@@ -103,6 +103,12 @@ export interface PostsContent {
   /** Byline: her photo, and where she writes from. */
   authorImage: string;
   authorLocation?: string;
+  /**
+   * Lifetime readers, on the byline's brown line, e.g. "{count} קוראים".
+   * Hidden until the post has enough readers to be worth saying — see
+   * SHOW_FROM in lib/counter.ts.
+   */
+  readersLabel?: string;
 }
 
 /** The newsletter signup box, and the two outcomes of a confirm link. */

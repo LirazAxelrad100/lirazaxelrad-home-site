@@ -494,6 +494,53 @@ Liraz rewrote the PM page in the canvas and asked for it to go back into the fil
 ### Fonts
 **Rubik** (name, headings, menu) + **Heebo** (body, forms) — unchanged from the live site, identical on every artboard. ⚠️ **`global.css` imports `@fontsource/david-libre` in three weights and nothing uses it** — every visitor downloads three font files for nothing. Delete when building.
 
+## Analytics — three layers, built 2026-12-03 (NOT yet live)
+
+Liraz asked for per-post numbers: Vercel's dashboard was "just not enough". It turned out to be two separate problems, and they want different answers.
+
+- ⚠️ **She already had per-post numbers and was on the wrong tab.** Vercel's **Routes** tab deliberately groups every post as `/posts/[slug]`; the **Pages** tab shows each real URL. Nothing to build — say this first if it ever comes up again.
+- **The real ceiling is retention.** Vercel Hobby keeps **one month** (50k events); Pro keeps twelve. So a post's history is gone before she can ask how it did. That, not the breakdown, is what "not enough" meant.
+
+So: **Umami for the reading, a counter of our own for the remembering.**
+
+### Moving to Cloudflare was considered and rejected (2026-12-03)
+She asked. It does not help, for three reasons worth keeping:
+- **Its analytics keeps less, not more.** Workers Analytics Engine retains ~90 days (one source says 3 on free); Cloudflare Web Analytics is somewhere between 7 days and 6 months depending who you ask. Both lose to Umami's 6.
+- ⚠️ **`/api/slots` would break.** Free Workers allow **10ms CPU per request**; parsing her 2.2MB calendar feed measures **~700ms** (see the caching note under Booking). That is 70× over — she would need Workers Paid at $5/month, so the "free" move is not free.
+- It would mean redoing the 48 redirects, the `vercel.json` cache headers that got CLS to 0, and re-verifying email, booking and the newsletter — on a site that is finished and working.
+- **The one real point for Cloudflare:** its free plan permits commercial use and **Vercel's Hobby plan does not**. Her site sells mentoring and takes bookings, so she is technically in breach and Vercel may remove a Hobby deployment at its discretion. Vercel Pro ($20/mo) fixes it too. Flagged to her 2026-12-03; no decision yet.
+
+### Umami (`PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_UMAMI_SRC`)
+One `<script>` in `HtmlShell.astro`, **inert until the env var is set**, so it shipped safely before her account existed. Free plan: 1 site, 100k events/mo, **6 months**. No cookies, so no banner — the same reason GA4 was turned down in 2026-09. `PUBLIC_UMAMI_SRC` exists because Umami Cloud serves the script from a different host per region; **the dashboard's own snippet is the truth**.
+
+⚠️ **`data-domains="lirazaxelrad.com"` is what keeps `npm run dev` out of her statistics.** Umami records whatever sends to it, so without it every local page she opens while writing a post lands in the dashboard as a real visit — and at this site's traffic her own development would be a visible share of it. Overridable with `PUBLIC_UMAMI_DOMAINS`. Her website id is `fbaafc74-5694-49e1-9726-fa1df2dd284d` and the src is the default `cloud.umami.is`, so no `PUBLIC_UMAMI_SRC` is needed.
+
+⚠️ **`PUBLIC_*` variables are inlined at BUILD time**, not read at runtime. So this one must be in Vercel *before* the build that is meant to carry it — the same ordering trap as every other env var here, but with a sharper edge: a push made before the variable exists produces pages with no Umami tag at all, and looks like the code is broken.
+
+### The lifetime counter (`/api/hit` + Upstash Redis)
+Two numbers per post that never expire, which no free plan gives her.
+
+- ⚠️ **This is the first thing on the site that needs storage.** Booking and the newsletter both dodged a database by hiding the data in an HMAC-signed link — nothing had to be remembered between two moments. Counting *is* remembering, so there is no signing trick here. Don't go looking for one.
+- **`readers` is a HyperLogLog** (`PFADD`/`PFCOUNT`): distinct readers in ~12KB per post regardless of count. That is what makes "forever" cost nothing. Three commands per view against a free tier of 500k/month — well under 1%.
+- ⚠️ **The reader mark uses a DAILY-rotating salt** (`sha256(day + secret + ip + ua)`), the way Plausible does it, so nothing identifies anyone and no cookie banner is needed. **The cost: someone reading the same post on two days counts as two readers.** The number is honestly "readers", never "distinct humans" — don't relabel it.
+- **`facebookexternalhit` is the bot that matters**, not Googlebot: she shares every post on Facebook and Instagram and Meta fetches each link for its preview card, which would inflate exactly the posts she promotes hardest.
+- ⚠️ **Slugs are validated against the real collection**, not a regex, so a script cannot invent keys and fill the database.
+- **`flooding()` in `lib/counter.ts` is NOT `rateLimited()` from `lib/antispam.ts`.** The forms allow 5 per 10 min, which is right for sending a message and wrong for reading — a visitor who opens six posts would be cut off at the fifth. This one allows 60.
+- **No form token and no honeypot here, deliberately.** Those stop a bot *sending* something; nothing is sent, and the realistic abuse is inflating a count. A token would mean a second request on every page view to defend two integers.
+- **Fails open and silent**, like the calendar feed: no Upstash variables, no numbers, no error. The site worked before this and works without it.
+- **`SHOW_FROM = 25`.** Below that the page shows nothing — "3 קוראים" under an article is worse than silence. The counter still runs from day one; only the display waits. The threshold is decided **server-side** so it lives in one place.
+- **Where it shows:** on the byline's existing brown metadata line, after the date and `ברלין`. Verified it is the same `#84573F` as the date, one line at both 1280px and 375px, no overflow. Brown is right here by the standing rule — it is metadata, not clickable, not body text, not a heading.
+- **`node scripts/post-counts.mjs`** prints every post's totals, which is how she sees posts that are below the display threshold. ⚠️ **Numbers first, title last** — a terminal has no RTL mode, so a Hebrew title in a middle column drags the rest of the line out of alignment (same root cause as the `##` subheading conversion).
+
+### Verified 2026-12-03, and what is NOT
+`astro check` 0 errors, build clean, sitemap still 68, `/api/hit` is an on-demand function. Tested end to end against a **local stand-in for Upstash's REST API** (`/pipeline` with INCR/PFADD/PFCOUNT — the SDK speaks HTTP, so this works and is worth rebuilding if these are ever changed): repeat views counted once per reader, separate posts separate, Facebook's fetcher and Googlebot refused, invented slugs refused, the 60-per-window limit exact, and the threshold flipping to `show: true` at 25. Driven in a real browser at desktop and phone width.
+
+✅ **VERIFIED AGAINST THE REAL UPSTASH, 2026-12-04.** Database `lirazaxelrad-post-counts`, **Frankfurt (eu-central-1)**, free plan, **eviction OFF** — ⚠️ that last one matters: eviction would silently drop the oldest posts' counts when the database filled, which is the opposite of what "lifetime" means. Persistence is on by default. Real hits through `/api/hit` produced the right views/readers, `scripts/post-counts.mjs` read them back, Facebook's fetcher was refused — **and the four test keys were then deleted**, so her real counts start at zero. `curl $URL/keys/*` confirmed the database empty afterwards.
+
+⚠️ **Still not deployed.** The three variables must be in Vercel **before** the push — `PUBLIC_UMAMI_WEBSITE_ID` especially, since `PUBLIC_*` is inlined at build time, not read at runtime.
+
+⚠️ **Her Vercel function region has never been checked** and no `regions` key is set in `vercel.json`, so it is whatever the project defaults to. Frankfurt was chosen for Redis on the assumption the functions are nearby. If Vercel turns out to run them in the US, the counter still works — the beacon is fire-and-forget and nobody waits for it — but the database can be re-created in another region in two minutes while it holds almost nothing.
+
 ## Publishing routine
 
 **`PUBLISHING.md` at the repo root is Liraz's own step-by-step** for publishing a post and mailing it: write the `.md`, check it at `localhost:3000`, push (which IS the release), then `node scripts/send-broadcast.mjs` to create a draft she sends by hand. Written 2026-11-30 at her request. Keep it current when any of that changes — it is the one document in this repo written for her rather than for Claude, so keep it short and free of jargon.
@@ -502,7 +549,27 @@ Liraz rewrote the PM page in the canvas and asked for it to go back into the fil
 
 ## What's next
 
-### ⛳ START HERE (written 2026-11-30, end of session)
+### ⛳ START HERE (written 2026-12-03, end of session)
+
+**Analytics is written but NOT live, and it is waiting on two signups only Liraz can do.** Read the **"Analytics — three layers"** section above first; everything below assumes it.
+
+The working tree holds an **uncommitted** change: `src/lib/counter.ts`, `src/pages/api/hit.ts`, `scripts/post-counts.mjs`, plus edits to `PostContent.astro`, `[slug].astro`, `HtmlShell.astro`, `site.he.ts`, `types.ts`, `.env.example` and `package.json` (`@upstash/redis`). It was left uncommitted on purpose so she reviews the diff first. It is safe to ship as is: with no env vars set, the Umami script is not emitted and the counter records nothing.
+
+Her two morning steps, one dashboard at a time — **Umami first, finish it, then Upstash**, because she loses the thread when two are open at once:
+
+1. **Umami** — sign up at cloud.umami.is, add `lirazaxelrad.com`, copy the two values out of its tracking snippet into `.env` and Vercel (`PUBLIC_UMAMI_WEBSITE_ID`, and `PUBLIC_UMAMI_SRC` only if the snippet's host is not `cloud.umami.is`).
+2. **Upstash** — create a free Redis database (region: Frankfurt, closest to Vercel's `fra1` and to her readers), copy the REST URL and token into `.env` and Vercel.
+
+Then: push (which **is** the release), and check a post's byline shows a reader count once it passes 25. `node scripts/post-counts.mjs` prints the totals for every post, including the quiet ones.
+
+Still open from 2026-11-30, both untouched:
+
+1. **Open the live site on her actual phone.** Still never done, in any session. Her readers arrive from Facebook and Instagram straight onto a post. Only emulated 375px has been checked.
+2. **Watch Search Console.** The 44 old post URLs should move to "Page with redirect" — that is the success state, not an error. One freshly broken URL is expected: `/posts/reading-group-and-berlin-sublet`, deleted on purpose.
+
+Also newly flagged to her: **Vercel's Hobby plan is non-commercial only** and her site sells mentoring. See the Cloudflare note in the analytics section.
+
+### Previous session (2026-11-30)
 
 **The Hebrew site is finished.** The newsletter — the last unbuilt feature — shipped today and is proven end to end on production: signup, confirmation mail, click, contact in Resend. Commits today: `cfec7d1` (the feature), `0c551e8` and `b200959` (the two bugs her own first signups found), `a686175`, `b926f79` (Gmail right-to-left plus `PUBLISHING.md`), `d4a9308`, `7a72f4f` (the new-subscriber mail). Working tree clean.
 

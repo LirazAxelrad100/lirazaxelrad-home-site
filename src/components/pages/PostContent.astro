@@ -18,6 +18,10 @@ interface Props {
   location?: string;
   /** Signup: a compact strip mid-article, and the full box after it. */
   newsletter?: NewsletterContent;
+  /** The post's own slug, so it can be counted. Omit and nothing is counted. */
+  slug?: string;
+  /** Reader count, e.g. "{count} קוראים". Needs `slug` to appear. */
+  readersLabel?: string;
 }
 
 const {
@@ -32,6 +36,8 @@ const {
   authorHref,
   location,
   newsletter,
+  slug,
+  readersLabel,
 } = Astro.props;
 
 /*
@@ -66,9 +72,13 @@ function render(paragraph: string): string {
     <img src={authorImage} alt="" />
     <div>
       <div class="who"><a href={authorHref}>{authorName}</a></div>
-      <time class="when" datetime={isoDate(date)}>
-        {formatDate(date)}{location ? ` · ${location}` : ""}
-      </time>
+      <div class="when">
+        <time datetime={isoDate(date)}>{formatDate(date)}</time>{location ? ` · ${location}` : ""}{
+          slug && readersLabel && (
+            <span class="readers" data-readers data-slug={slug} data-label={readersLabel} hidden />
+          )
+        }
+      </div>
     </div>
   </div>
 
@@ -82,7 +92,52 @@ function render(paragraph: string): string {
   }
 </article>
 
+{
+  /*
+   * Counts this read, and shows the running total if the post has enough of
+   * them to be worth showing. Deliberately after the article rather than in
+   * the head: nothing on the page waits for it, and a post still reads
+   * perfectly if it never answers.
+   *
+   * The same request both records and reports, so the number a visitor sees
+   * is the one they have just joined.
+   */
+}
+<script is:inline>
+  (function () {
+    var el = document.querySelector("[data-readers]");
+    if (!el) return;
+
+    fetch("/api/hit", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: el.getAttribute("data-slug") }),
+      // Survives the reader navigating away mid-flight.
+      keepalive: true,
+    })
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (counts) {
+        if (!counts || typeof counts.readers !== "number") return;
+        // The server hides the number below its own threshold by sending
+        // nothing to show; this only renders what it is given.
+        if (!counts.show) return;
+        el.textContent =
+          " · " +
+          el.getAttribute("data-label").replace("{count}", counts.readers.toLocaleString("he-IL"));
+        el.hidden = false;
+      })
+      .catch(function () {});
+  })();
+</script>
+
 <style>
+  /* Same brown metadata line as the date — a fact about the post, not a badge. */
+  .readers[hidden] {
+    display: none;
+  }
+
   /* The cover bleeds to the card's own edges — no in-between width. */
   .cover {
     margin: calc(-1 * var(--card-top-pad)) calc(-1 * var(--card-pad)) 26px;
