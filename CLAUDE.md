@@ -564,10 +564,11 @@ Nothing is outstanding on it. The two numbers only appear on a post once it pass
 
 ⚠️ **The counter starts from 2026-12-04, not from each post's publication date.** A three-year-old post and yesterday's post both start at zero, so for the first months the numbers compare *recent attention*, not lifetime popularity. Worth saying out loud the first time she reads them.
 
-Still open, both untouched for weeks:
+✅ **The phone check is DONE** — and the line that said otherwise was wrong for a week. Liraz pointed out on 2026-12-04 that she had reviewed the live site on her own phone on **2026-11-29**, and the repo agrees: the hamburger menu and the decision to drop the invitation band from the blog both came out of that review. **Don't re-add it to the list.**
 
-1. **Open the live site on her actual phone.** Still never done, in any session. Her readers arrive from Facebook and Instagram straight onto a post. Only emulated 375px has been checked.
-2. **Watch Search Console.** The 44 old post URLs should move to "Page with redirect" — that is the success state, not an error. One freshly broken URL is expected: `/posts/reading-group-and-berlin-sublet`, deleted on purpose.
+Only one thing is still open, and it is a glance rather than a task:
+
+- **Search Console.** The 44 old post URLs should move to "Page with redirect" as Google re-crawls — that is the success state, not an error, and Google's "pages not indexed" emails about them are benign. One freshly broken URL is expected: `/posts/reading-group-and-berlin-sublet`, deleted on purpose. Spot-checked live on 2026-12-04: `/about-me`, `/mbsr`, `/2020/12/05/strolling`, `/page/2` and `/my-mindfulness-offering` all resolve correctly, so there is nothing to fix — only to wait for.
 
 `drafts/stress-addicts-2026.md` is an unpublished draft of hers from 2026-11-30, deliberately left untracked — it is not in `src/content/writing/he/`, so nothing builds it. Ask before committing it.
 
