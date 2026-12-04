@@ -537,9 +537,16 @@ Two numbers per post that never expire, which no free plan gives her.
 
 ✅ **VERIFIED AGAINST THE REAL UPSTASH, 2026-12-04.** Database `lirazaxelrad-post-counts`, **Frankfurt (eu-central-1)**, free plan, **eviction OFF** — ⚠️ that last one matters: eviction would silently drop the oldest posts' counts when the database filled, which is the opposite of what "lifetime" means. Persistence is on by default. Real hits through `/api/hit` produced the right views/readers, `scripts/post-counts.mjs` read them back, Facebook's fetcher was refused — **and the four test keys were then deleted**, so her real counts start at zero. `curl $URL/keys/*` confirmed the database empty afterwards.
 
-⚠️ **Still not deployed.** The three variables must be in Vercel **before** the push — `PUBLIC_UMAMI_WEBSITE_ID` especially, since `PUBLIC_*` is inlined at build time, not read at runtime.
+✅ **LIVE AND VERIFIED ON PRODUCTION, 2026-12-04** (commit `1640a23`). The Umami tag is in the live HTML with `data-domains` attached, and one real POST to `/api/hit` came back `{"views":1,"readers":1,"show":false}` — so the whole path works in production: Vercel function → Upstash Frankfurt → counts returned, and `show:false` because 1 is under the threshold. **Those two test keys were then deleted**, so her real counts still start at zero (`/keys/*` returns `[]`).
 
-⚠️ **Her Vercel function region has never been checked** and no `regions` key is set in `vercel.json`, so it is whatever the project defaults to. Frankfurt was chosen for Redis on the assumption the functions are nearby. If Vercel turns out to run them in the US, the counter still works — the beacon is fire-and-forget and nobody waits for it — but the database can be re-created in another region in two minutes while it holds almost nothing.
+⚠️ The ordering trap held: the three variables went into Vercel **before** the push, which is what let that build carry the Umami tag at all — `PUBLIC_*` is inlined at build time, not read at runtime.
+
+⚠️ **Vercel's "Add Environment Variable" dialog has one Type radio for ALL rows in it**, not one per row — so pasting a block of mixed secret and non-secret variables cannot be saved in one go. `PUBLIC_UMAMI_WEBSITE_ID` must be **Config** (the `PUBLIC_` prefix exposes it to the browser, and Vercel warns if it is marked Secret); the two `UPSTASH_*` must be **Secret**. Clicking the warning's "Change to Config" flips the whole dialog and simply moves the warnings onto the other rows. Pasting a multi-line block also duplicated rows and left blank ones. **Add them one at a time** — it is three small dialogs and no cleanup.
+
+**The function region was checked, and it was wrong: `iad1`, Washington DC.** Changed to **`fra1` (Frankfurt)** in Settings → Functions on 2026-12-04, matching the Redis database. This was worth doing for its own sake, not just for the counter — every on-demand route on this site (`/api/slots`, contact, booking, subscribe) serves readers in Berlin and Israel, and all of them were crossing the Atlantic first.
+  - ⚠️ **Hobby allows exactly one region, and Save stays greyed out while two are ticked.** Ticking Frankfurt is not enough; `iad1` has to be unticked under North America before the button comes alive. Nothing on screen says so.
+  - It takes effect on the next deployment, which was the same push.
+  - Still no `regions` key in `vercel.json` — this is a dashboard setting. If the region ever needs to be guaranteed by the repo, that is where it would go.
 
 ## Publishing routine
 
@@ -549,23 +556,20 @@ Two numbers per post that never expire, which no free plan gives her.
 
 ## What's next
 
-### ⛳ START HERE (written 2026-12-03, end of session)
+### ⛳ START HERE (written 2026-12-04)
 
-**Analytics is written but NOT live, and it is waiting on two signups only Liraz can do.** Read the **"Analytics — three layers"** section above first; everything below assumes it.
+**Analytics is DONE and live — 2026-12-04, commit `1640a23`.** Umami is recording, the lifetime counter is recording, and the function region moved from Washington DC to Frankfurt in the same release. Read the **"Analytics — three layers"** section above before touching any of it; the Vercel dialog trap and the one-region rule are both recorded there.
 
-The working tree holds an **uncommitted** change: `src/lib/counter.ts`, `src/pages/api/hit.ts`, `scripts/post-counts.mjs`, plus edits to `PostContent.astro`, `[slug].astro`, `HtmlShell.astro`, `site.he.ts`, `types.ts`, `.env.example` and `package.json` (`@upstash/redis`). It was left uncommitted on purpose so she reviews the diff first. It is safe to ship as is: with no env vars set, the Umami script is not emitted and the counter records nothing.
+Nothing is outstanding on it. The two numbers only appear on a post once it passes **25 readers**, so expect blank bylines for a while — `node scripts/post-counts.mjs` prints the totals for every post including the quiet ones, and Umami's dashboard is where the day-to-day reading happens.
 
-Her two morning steps, one dashboard at a time — **Umami first, finish it, then Upstash**, because she loses the thread when two are open at once:
+⚠️ **The counter starts from 2026-12-04, not from each post's publication date.** A three-year-old post and yesterday's post both start at zero, so for the first months the numbers compare *recent attention*, not lifetime popularity. Worth saying out loud the first time she reads them.
 
-1. **Umami** — sign up at cloud.umami.is, add `lirazaxelrad.com`, copy the two values out of its tracking snippet into `.env` and Vercel (`PUBLIC_UMAMI_WEBSITE_ID`, and `PUBLIC_UMAMI_SRC` only if the snippet's host is not `cloud.umami.is`).
-2. **Upstash** — create a free Redis database (region: Frankfurt, closest to Vercel's `fra1` and to her readers), copy the REST URL and token into `.env` and Vercel.
-
-Then: push (which **is** the release), and check a post's byline shows a reader count once it passes 25. `node scripts/post-counts.mjs` prints the totals for every post, including the quiet ones.
-
-Still open from 2026-11-30, both untouched:
+Still open, both untouched for weeks:
 
 1. **Open the live site on her actual phone.** Still never done, in any session. Her readers arrive from Facebook and Instagram straight onto a post. Only emulated 375px has been checked.
 2. **Watch Search Console.** The 44 old post URLs should move to "Page with redirect" — that is the success state, not an error. One freshly broken URL is expected: `/posts/reading-group-and-berlin-sublet`, deleted on purpose.
+
+`drafts/stress-addicts-2026.md` is an unpublished draft of hers from 2026-11-30, deliberately left untracked — it is not in `src/content/writing/he/`, so nothing builds it. Ask before committing it.
 
 Also newly flagged to her: **Vercel's Hobby plan is non-commercial only** and her site sells mentoring. See the Cloudflare note in the analytics section.
 
