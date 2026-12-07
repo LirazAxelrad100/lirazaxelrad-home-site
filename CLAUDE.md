@@ -510,6 +510,26 @@ She asked. It does not help, for three reasons worth keeping:
 - It would mean redoing the 48 redirects, the `vercel.json` cache headers that got CLS to 0, and re-verifying email, booking and the newsletter — on a site that is finished and working.
 - **The one real point for Cloudflare:** its free plan permits commercial use and **Vercel's Hobby plan does not**. Her site sells mentoring and takes bookings, so she is technically in breach and Vercel may remove a Hobby deployment at its discretion. Vercel Pro ($20/mo) fixes it too. Flagged to her 2026-12-03; no decision yet.
 
+### Bot traffic, and why the numbers looked wrong — 2026-12-07
+
+Liraz saw 134 of 271 page views on `/404` in Vercel's last-7-days, 92% bounce, and traffic from countries with no reason to visit. **It was a scanner sweep, not a broken link.** Checked first and all clean: every live page 200, every internal `/posts/...` link and all 44 redirect targets resolve.
+
+- **The signature is worth memorising**, because it will happen again: Singapore 49% + China 17% + Hong Kong 7%, **100% desktop, 96% Windows**. No real audience is that uniform — her readers come off Facebook and Instagram, so they are mostly mobile. One fixed fake user-agent produces exactly this.
+- **Firewall → Bot Management is where the proof is.** It showed **81.4% of 12k requests in a day were bots**: `ai_scraper` 2.5k, `headless_chrome` 1.4k, `automated_browser` 1k, `http_library` 701, `unknown_crawler` 499.
+- ⚠️ **Only the headless-browser ones reach the analytics.** Vercel Web Analytics and Umami are client-side scripts, so a plain crawler is invisible to them while a headless Chrome is counted as a visitor. That is why the bot share in the Firewall tab (81%) is far higher than the pollution in Analytics.
+- ⚠️ **Vercel labels every 404 as `/404` in the Pages tab**, so it cannot tell you which URL was tried. **Umami records the real path** — use it when this question comes up again.
+- **Vercel's firewall already blocks the classic PHP exploits** (`/xmlrpc.php`, the phpunit one → 403). The generic guesses (`/admin`, `/.env.production`, `/backup.zip`, `/.git/config`) fell through to her 404 page, which loads the analytics script. Nothing was ever at risk — there is no WordPress and no `.env` on the server.
+
+**Fix applied: Bot Protection → Challenge** (Firewall → Bot Management → Configure → Bot Protection → Publish Changes). Liraz set it herself on 2026-12-07; it had been Off.
+
+- **Hobby offers Off / Log / Challenge — there is no Deny.** Custom rules are capped at 3 and were not needed. Verified bots are excluded from the challenge, so Google, Bing and `oai-searchbot` are unaffected.
+- **Verified after the switch:** curl now gets a `Vercel Security Checkpoint` (429), and a real browser loads `/posts` in full with no interstitial. Both were checked.
+- ⚠️ **AI Bots stays on Allow, and both its toggles stay off.** She wants AI retrievers finding her — that decision is from 2026-09-03 and has not changed. Do not "tidy" this while blocking bots.
+- **BotID was skipped**: it needs code and is for protecting checkout-type routes.
+- ⚠️ **The one real risk is Facebook link previews, and it is UNVERIFIED.** Vercel's docs say `facebookexternalhit` is a verified bot and excluded, but several Vercel community threads report Meta's crawler getting 403 on Hobby anyway, attributed to system-level DDoS mitigation that project rules cannot override. Facebook and Instagram are her *only* marketing channel, so **if a shared post stops showing its preview card, set Bot Protection back to Off first and ask questions after.** It reverses in seconds. Note those reports predate this change, so the risk may not be new.
+- **Her biggest verified crawler is `baiduspider` at 468 hits/day** — useless to her, but it runs no JavaScript so it never touched the analytics. Left alone.
+- **The post reader counts were never affected.** `/api/hit` only fires on real post pages, and these bots never reached one.
+
 ### Umami (`PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_UMAMI_SRC`)
 One `<script>` in `HtmlShell.astro`, **inert until the env var is set**, so it shipped safely before her account existed. Free plan: 1 site, 100k events/mo, **6 months**. No cookies, so no banner — the same reason GA4 was turned down in 2026-09. `PUBLIC_UMAMI_SRC` exists because Umami Cloud serves the script from a different host per region; **the dashboard's own snippet is the truth**.
 
@@ -566,7 +586,9 @@ Nothing is outstanding on it. The two numbers only appear on a post once it pass
 
 ✅ **The phone check is DONE** — and the line that said otherwise was wrong for a week. Liraz pointed out on 2026-12-04 that she had reviewed the live site on her own phone on **2026-11-29**, and the repo agrees: the hamburger menu and the decision to drop the invitation band from the blog both came out of that review. **Don't re-add it to the list.**
 
-Only one thing is still open, and it is a glance rather than a task:
+**Bot Protection was switched on 2026-12-07** after she spotted the 404s — see "Bot traffic, and why the numbers looked wrong" above. ⚠️ **The open item there: watch the next post she shares on Facebook.** If the preview card does not appear, set Bot Protection back to Off.
+
+Only one thing else is still open, and it is a glance rather than a task:
 
 - **Search Console.** The 44 old post URLs should move to "Page with redirect" as Google re-crawls — that is the success state, not an error, and Google's "pages not indexed" emails about them are benign. One freshly broken URL is expected: `/posts/reading-group-and-berlin-sublet`, deleted on purpose. Spot-checked live on 2026-12-04: `/about-me`, `/mbsr`, `/2020/12/05/strolling`, `/page/2` and `/my-mindfulness-offering` all resolve correctly, so there is nothing to fix — only to wait for.
 
