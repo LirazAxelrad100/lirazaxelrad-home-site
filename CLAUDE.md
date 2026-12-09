@@ -23,6 +23,7 @@ Two **independent** language versions, not translations: Hebrew (RTL) at `/`, En
 - **She does every dashboard action herself** (Vercel, Resend, Cloudflare, Google), even when Claude offers to do it via API or browser. ⚠️ **Ask before using her browser at all** — she said 2026-12-07 that it feels risky even read-only.
 - **Screen-by-screen, one instruction at a time** on dashboard tasks. She screenshots each screen and asks; answer that screen only, never hand her a checklist. When two dashboards are in play she loses the thread — say "you're done in X, everything left is in Y."
 - ⚠️ **A push to `main` IS a release.** Vercel builds every push; there is no staging.
+- ⚠️ **No pull requests here — commit to `main` and push.** She works alone, so a PR only parks the change and adds a review step with no reviewer. The app's **Create PR** button sent one in 2026-12-09; she had not asked for it, and the branch was merged and deleted. `gh` is not installed on her Mac (nor Homebrew), so a PR cannot be opened from a session anyway.
 - ⚠️ **Don't kill whatever is on port 3000** — it's her `npm run dev`. Point the preview at it (`preview_start` with a `url`, not `name`).
 - **Don't re-attempt a CMS/admin UI.** Keystatic was built and reverted 2026-08-25; she found it confusing and is happy with plain files.
 
