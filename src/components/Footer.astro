@@ -1,5 +1,6 @@
 ---
 import type { FooterContent } from "../data/types";
+import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
   nameLabel: string;
@@ -25,9 +26,20 @@ const { nameLabel, footer, compact = false } = Astro.props;
       <a href={footer.contactHref} class="whitespace-nowrap text-[14px] text-text-muted no-underline transition-colors hover:text-accent">
         {footer.contactLabel}
       </a>
-      {footer.socials.map((s) => (
-        <a href={s.href} class="whitespace-nowrap text-[14px] text-text-muted no-underline transition-colors hover:text-accent">{s.label}</a>
-      ))}
+      <span class="flex items-center gap-4">
+        {footer.socials.map((s) => (
+          <a
+            href={s.href}
+            class="-m-1.5 inline-flex p-1.5 text-text-muted no-underline transition-colors hover:text-accent"
+            aria-label={s.label}
+            title={s.label}
+            target="_blank"
+            rel="noopener"
+          >
+            <SocialIcon network={s.icon} />
+          </a>
+        ))}
+      </span>
       <a href={footer.mirrorHref} class="whitespace-nowrap text-[13px] text-accent no-underline">{footer.mirrorLabel}</a>
     </div>
   </div>

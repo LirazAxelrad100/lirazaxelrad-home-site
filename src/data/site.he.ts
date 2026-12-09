@@ -166,10 +166,9 @@ export const he: SiteData = {
     contactLabel: "צרו קשר",
     contactHref: "/contact#message",
     socials: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/" },
-      { label: "Instagram", href: "https://www.instagram.com/lirazax/" },
-      { label: "Facebook", href: "https://www.facebook.com/liraz.axelrad" },
-      { label: "Substack", href: "https://lirazaxelrad.substack.com/" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/", icon: "linkedin" },
+      { label: "Instagram", href: "https://www.instagram.com/lirazax/", icon: "instagram" },
+      { label: "Facebook", href: "https://www.facebook.com/liraz.axelrad", icon: "facebook" },
     ],
     mirrorHref: "/en",
     mirrorLabel: "English site",

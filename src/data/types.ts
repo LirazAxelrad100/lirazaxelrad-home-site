@@ -160,11 +160,18 @@ export interface InvitationContent {
   text: string;
 }
 
+/** Which brand glyph `SocialIcon.astro` draws for a footer link. */
+export type SocialNetwork = "linkedin" | "instagram" | "facebook";
+
 export interface FooterContent {
   email: string;
   contactLabel: string;
   contactHref: string;
-  socials: { label: string; href: string }[];
+  /**
+   * Shown as logos, not words. `label` is no longer painted — it is the
+   * accessible name on the link, so a screen reader still says "LinkedIn".
+   */
+  socials: { label: string; href: string; icon: SocialNetwork }[];
   mirrorHref: string;
   mirrorLabel: string;
   copyrightText: string;

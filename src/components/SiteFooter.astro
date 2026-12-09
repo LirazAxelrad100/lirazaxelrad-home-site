@@ -1,5 +1,6 @@
 ---
 import type { FooterContent } from "../data/types";
+import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
   footer: FooterContent;
@@ -12,7 +13,20 @@ const { footer } = Astro.props;
   <div class="inner">
     <div class="links">
       <a href={footer.contactHref}>{footer.contactLabel}</a>
-      {footer.socials.map((s) => <a href={s.href}>{s.label}</a>)}
+      <span class="socials">
+        {footer.socials.map((s) => (
+          <a
+            href={s.href}
+            class="social"
+            aria-label={s.label}
+            title={s.label}
+            target="_blank"
+            rel="noopener"
+          >
+            <SocialIcon network={s.icon} />
+          </a>
+        ))}
+      </span>
       <a href={footer.mirrorHref} dir="ltr" lang="en">{footer.mirrorLabel}</a>
     </div>
     <div class="copyright">{footer.copyrightText}</div>
@@ -59,6 +73,32 @@ const { footer } = Astro.props;
     color: var(--color-accent-hover);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  /*
+   * The logos sit closer to each other than the word links do: they read as
+   * one group of three, and at the row's 20px they looked like three separate
+   * items with the same weight as "צרו קשר".
+   */
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /*
+   * An icon link has no text to grow a tap target, so it gets one. The
+   * negative margin keeps that padding from widening the row's own gaps.
+   */
+  .social {
+    display: inline-flex;
+    padding: 6px;
+    margin: -6px;
+  }
+
+  .social:hover {
+    /* The underline rule above has nothing to underline here. */
+    text-decoration: none;
   }
 
   .copyright {

@@ -66,9 +66,9 @@ export const en: SiteDataWithWriting = {
     contactLabel: "Contact",
     contactHref: "/en/contact",
     socials: [
-      { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/" },
-      { label: "Instagram", href: "https://www.instagram.com/lirazax/" },
-      { label: "Facebook", href: "https://www.facebook.com/liraz.axelrad" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/", icon: "linkedin" },
+      { label: "Instagram", href: "https://www.instagram.com/lirazax/", icon: "instagram" },
+      { label: "Facebook", href: "https://www.facebook.com/liraz.axelrad", icon: "facebook" },
     ],
     mirrorHref: "/",
     mirrorLabel: "עברית",
