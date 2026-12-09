@@ -15,15 +15,25 @@ import type { SocialNetwork } from "../data/types";
 interface Props {
   network: SocialNetwork;
   /*
-   * Pixels. 14 against the footer's 14px text, so a logo stands about as tall
-   * as a capital letter. Both footers then sit it ON the text baseline - see
-   * the note beside `align-items: baseline` there, which is the half of this
-   * that actually fixed the row.
+   * Pixels. 11, which is the LETTER height beside it, not the font size.
+   *
+   * ⚠️ Letters do not fill their font size. At 14px Heebo the ascenders of
+   * "English site" reach 10.5px above the baseline and "Contact" about 10.2;
+   * a mark set to 14 therefore stood 3.5px proud of the words, which is what
+   * she saw as "less space above the logos" after the bottoms were already
+   * exact. 11 puts the top of a mark level with those ascenders.
+   *
+   * Hebrew cannot also be matched - "צרו קשר" is only 8px tall, because
+   * Hebrew has no ascenders - so a mark always stands a little above the
+   * Hebrew word. That is the script, not a bug.
+   *
+   * Both footers then sit the mark ON the text baseline; see the note beside
+   * `align-items: baseline` in SiteFooter.astro.
    */
   size?: number;
 }
 
-const { network, size = 14 } = Astro.props;
+const { network, size = 11 } = Astro.props;
 
 const PATHS: Record<SocialNetwork, string> = {
   linkedin:
