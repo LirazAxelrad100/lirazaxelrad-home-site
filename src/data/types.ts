@@ -76,8 +76,6 @@ export interface Offering {
 
 /** The Hebrew homepage: newest post, three more, the offerings. */
 export interface HomeContent {
-  /** Brown label over the newest post. */
-  latestLabel: string;
   readMoreLabel: string;
   moreHeading: string;
   /** `{count}` is filled in from the collection. */
@@ -113,12 +111,12 @@ export interface PostsContent {
 
 /** The newsletter signup box, and the two outcomes of a confirm link. */
 export interface NewsletterContent {
-  /** The box: heading, the line under it, the field and the button. */
+  /** The box: heading, the field and the button. */
   heading: string;
-  blurb: string;
-  /** The shorter one, for the homepage hero card's narrow column. */
-  blurbShort: string;
-  /** The compact mid-article strip says it in one line instead. */
+  /**
+   * The compact mid-article strip has no heading, so this one line is the
+   * whole of what it says. The other variants carry the heading alone.
+   */
   panelLine: string;
   fieldLabel: string;
   placeholder: string;

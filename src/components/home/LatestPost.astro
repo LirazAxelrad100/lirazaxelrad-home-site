@@ -5,7 +5,6 @@ import type { NewsletterContent } from "../../data/types";
 
 interface Props {
   post: Post;
-  label: string;
   readMoreLabel: string;
   /** Plain text, markdown already stripped. */
   excerpt: string;
@@ -13,7 +12,7 @@ interface Props {
   newsletter?: NewsletterContent;
 }
 
-const { post, label, readMoreLabel, excerpt, newsletter } = Astro.props;
+const { post, readMoreLabel, excerpt, newsletter } = Astro.props;
 const href = postHref(post);
 ---
 
@@ -27,9 +26,9 @@ const href = postHref(post);
   }
 
   <div class="text">
+    {/* The date alone. "הפוסט האחרון" over it read as drama, and the date
+        already says how fresh the post is. */}
     <div class="label">
-      <span class="what">{label}</span>
-      <span aria-hidden="true" class="dot">·</span>
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
     </div>
 
@@ -102,15 +101,6 @@ const href = postHref(post);
   }
 
   /* Brown is for time and kind — see the rule in global.css. */
-  .what {
-    color: var(--color-label);
-    font-weight: 500;
-  }
-
-  .dot {
-    color: var(--color-text-muted);
-  }
-
   .label time {
     color: var(--color-label);
   }

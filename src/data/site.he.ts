@@ -28,7 +28,6 @@ export const he: SiteData = {
   navCtaLabel: "לקביעת שיחה",
   navCtaHref: "/contact",
   home: {
-    latestLabel: "הפוסט האחרון",
     readMoreLabel: "להמשך הקריאה",
     moreHeading: "עוד פוסטים",
     allPostsLabel: "כל {count} הפוסטים",
@@ -84,9 +83,6 @@ export const he: SiteData = {
   // homepage hero card, mid-article, at the foot of every post and on /posts.
   newsletter: {
     heading: "לקבל את הפוסטים במייל",
-    blurb:
-      "פוסט חדש מגיע אליכם במייל, שתי פסקאות ראשונות וקישור לקריאה באתר. אפשר להסיר את ההרשמה בכל רגע.",
-    blurbShort: "שתי פסקאות ראשונות וקישור לקריאה באתר. אפשר להסיר את ההרשמה בכל רגע.",
     panelLine: "פוסט חדש, ישר למייל. בלי ספאם.",
     fieldLabel: "כתובת מייל",
     placeholder: "your@email.com",

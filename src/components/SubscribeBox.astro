@@ -37,10 +37,10 @@ const id = `nl-${Math.random().toString(36).slice(2, 9)}`;
         {copy.panelLine}
       </p>
     ) : (
-      <Fragment>
-        <h2 id={`${id}-heading`}>{copy.heading}</h2>
-        <p class="blurb">{variant === "hero" ? copy.blurbShort : copy.blurb}</p>
-      </Fragment>
+      /* The heading alone. The grey line under it only restated what the
+         heading says, and it was clutter in a box that asks for one thing. The
+         `panel` variant keeps its line because it has no heading at all. */
+      <h2 id={`${id}-heading`}>{copy.heading}</h2>
     )
   }
 
@@ -144,8 +144,10 @@ const id = `nl-${Math.random().toString(36).slice(2, 9)}`;
     gap: 14px 20px;
   }
 
+  /* With the grey line gone this margin is the whole gap to the field; it
+     used to be 8px to the line and 18px from the line to the form. */
   .subscribe h2 {
-    margin: 0 0 8px;
+    margin: 0 0 16px;
     font-family: var(--font-rubik);
     font-size: 21px;
     font-weight: 400;
@@ -156,7 +158,7 @@ const id = `nl-${Math.random().toString(36).slice(2, 9)}`;
   .subscribe.hero h2 {
     font-size: 18px;
     font-weight: 500;
-    margin-bottom: 6px;
+    margin-bottom: 14px;
   }
 
   .subscribe .blurb {
