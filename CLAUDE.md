@@ -9,6 +9,7 @@ Personal site for Liraz Axelrad — product management + meditation + migration/
 Two **independent** language versions, not translations: Hebrew (RTL) at `/`, English (LTR) at `/en`. Menu order, item count and copy may all differ. Not Astro's i18n routing (which assumes parity) — plain duplicate route trees.
 
 - **Menu items are content collections**: one `.md` per item per locale, `src/content/menu/{he,en}/*.md`, schema in `src/content.config.ts`. Adding/reordering an item = adding a file or changing its `order`. Each also gets a real page via `src/pages/[item].astro` + `src/pages/en/[item].astro`.
+  - ⚠️ **`unlisted: true` takes an item off the menu WITHOUT deleting it** — out of the homepage menu (`buildMenuItems` filters) and out of the sitemap, but the page is still built and the URL still returns 200. `getStaticPaths` in `en/[item].astro` deliberately does **not** filter; that is what keeps the page alive. Restoring an item is deleting the one line. Use this rather than deleting a `.md`: the copy survives and no link already shared breaks.
 - **The body is just paragraphs.** `firstParagraph()` in `src/lib/menu.ts` pulls the first one out as the homepage teaser; the page shows all of them. No separate excerpt field to keep in sync.
 - **Hebrew blog**: `src/content/writing/he/*.md` (collection `writingHe`), rendered at `/posts` and `/posts/<slug>`. English has its own at `/en/writing` (collection `writingEn`, labelled "Posts" since 2026-09-07 — ⚠️ **the URL is still `/en/writing` on purpose**; renaming a live indexed URL costs redirects for no gain).
 - Short strings (name, tagline, nav labels, footer, contact, newsletter copy) live in `src/data/site.he.ts` / `site.en.ts`, shapes in `src/data/types.ts`.
@@ -31,7 +32,7 @@ Two **independent** language versions, not translations: Hebrew (RTL) at `/`, En
 
 ⚠️ **English is deliberately frozen on the old cream palette and the old layout.** `HtmlShell.astro` sets `data-palette="legacy"` on `<html>` for English, and `global.css` has a matching block restoring every old value. The old `BaseLayout` / `Header` / `Footer` / `MenuItemContent` / `ContactContent` components exist for English only. **Delete the legacy palette block, that attribute and those components together when English is redesigned.** The repositioning plan below is still the plan of record there.
 
-Sitemap is **68 URLs**; the Hebrew archive is **47 posts**.
+Sitemap is **66 URLs**; the Hebrew archive is **47 posts**.
 
 ## Architecture and the rules that govern it
 
@@ -222,7 +223,7 @@ Liraz saw 134 of 271 weekly page views on `/404`, 92% bounce, traffic from count
 
 ## Content
 
-**Every menu item on both locales has real copy.** Hebrew has six (אודותי, ניהול מוצר, תרגול/מדיטציה, הגירה, ברלין, חדשות ועדכונים); English has six (About, PM, Meditation, Migration, Posts, Berlin). ⚠️ **`חדשות ועדכונים` is Hebrew-only** — per the independent-menus design that's expected, not a bug, but it was never confirmed whether English should have an equivalent. It is also where the reading-group invitation lives (six sections: התאריכים, המקום, השקעה, נוכחות, ספר, הרשמה), and she wants it there until she writes something new.
+**Every menu item on both locales has real copy.** Hebrew has six (אודותי, ניהול מוצר, תרגול/מדיטציה, הגירה, ברלין, חדשות ועדכונים); English shows **four** (About, PM, Meditation, Posts). **Migration and Berlin were taken off the English menu 2026-12-09** — her call, "leave only 4 pages for now" — via `unlisted: true`, not deleted: the copy and the URLs are intact. ⚠️ **They are still indexable**: out of the sitemap and unlinked from the site, but the Hebrew הגירה and ברלין pages still point at them with `hreflang`, and anything Google already has stays until it re-crawls. Making them truly invisible to search means `noindex` on unlisted pages — offered 2026-12-09, she did not take it up. ⚠️ **`חדשות ועדכונים` is Hebrew-only** — per the independent-menus design that's expected, not a bug, but it was never confirmed whether English should have an equivalent. It is also where the reading-group invitation lives (six sections: התאריכים, המקום, השקעה, נוכחות, ספר, הרשמה), and she wants it there until she writes something new.
 
 **English menu labels** were reworked 2026-09-03 — `label` and `eyebrow` are identical on all six. ⚠️ The useful test for a comma-list label is *what the comma is doing*: listing genuinely distinct things reads as scope ("Meditation, Buddhism, MBSR"); widening from concrete to emotional reads as voice (Hebrew's "הגירה, מעבר, שינוי"); **three near-synonyms read as hedging or SEO**, which is why "Migration, Relocation, Expats" became "Migration, Transition, Change". English navigation has a bias Hebrew doesn't — comma-lists there are strongly associated with keyword tagging.
 
