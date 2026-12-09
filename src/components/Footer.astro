@@ -42,7 +42,10 @@ const { nameLabel, footer, compact = false } = Astro.props;
           </a>
         ))}
       </span>
-      <a href={footer.mirrorHref} class="whitespace-nowrap text-[13px] text-accent no-underline">{footer.mirrorLabel}</a>
+      {/* 14px, the same as "Contact" at the other end of the row. It was 13px,
+         which is small enough to see and was what still read as crooked after
+         the bottoms were already aligned to the pixel. */}
+      <a href={footer.mirrorHref} class="whitespace-nowrap text-[14px] text-accent no-underline">{footer.mirrorLabel}</a>
     </div>
   </div>
   <div class={`${compact ? "pb-5" : "pb-7"} text-center text-[12px] text-text-faint`}>{footer.copyrightText}</div>
