@@ -15,6 +15,7 @@ export function firstParagraph(body: string): string {
 
 export function buildMenuItems(entries: CollectionEntry<"menuHe" | "menuEn">[]): MenuItem[] {
   return entries
+    .filter((entry) => !entry.data.unlisted)
     .sort((a, b) => a.data.order - b.data.order)
     .map((entry) => ({
       key: entry.id,

@@ -12,14 +12,14 @@ export const GET: APIRoute = async ({ site }) => {
 
   const heRoutes = [
     "/",
-    ...menuHe.map((entry) => entry.data.href),
+    ...menuHe.filter((entry) => !entry.data.unlisted).map((entry) => entry.data.href),
     "/posts",
     ...writingHe.map((post) => `/posts/${post.id}`),
     "/contact",
   ];
   const enRoutes = [
     "/en",
-    ...menuEn.map((entry) => entry.data.href),
+    ...menuEn.filter((entry) => !entry.data.unlisted).map((entry) => entry.data.href),
     "/en/contact",
     ...writingEn.map((post) => `/en/writing/${post.id}`),
     ...allTags(writingEn).map(({ slug }) => `/en/writing/tag/${slug}`),

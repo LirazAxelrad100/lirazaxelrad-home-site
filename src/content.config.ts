@@ -9,6 +9,13 @@ const menuSchema = z.object({
   ctaLabel: z.string(),
   href: z.string(),
   image: z.string().optional(),
+  /*
+   * Off the homepage menu and out of the sitemap, but the page is still built
+   * and the URL still works. This is how an item is taken off the site without
+   * losing its copy or breaking a link somebody already has. Flip it back to
+   * remove the line and the item returns where its `order` puts it.
+   */
+  unlisted: z.boolean().default(false),
 });
 
 // Hebrew posts come from the Substack import: they carry a cover photo and an

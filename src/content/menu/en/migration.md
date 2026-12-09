@@ -5,6 +5,9 @@ eyebrow: "Migration, Transition, Change"
 title: "Migration is complicated"
 ctaLabel: "More on migration"
 href: "/en/migration"
+# Off the English menu since 2026-12-09. The page is still built and the URL
+# still works - delete this line to put it back.
+unlisted: true
 ---
 
 Migration is hard. It's so hard that many of us don't call it migration. We call it relocation. People who leave their home country to live in another country "relocate." I said the same thing when I first came to Berlin fifteen years ago. It wasn't true. Relocation, properly speaking, is when your employer moves you for a fixed time to work out of another one of its offices somewhere in the world. I moved to Berlin on a work visa that SoundCloud arranged for me, for a job they offered me. No fixed term, no agreement on the time frame. 

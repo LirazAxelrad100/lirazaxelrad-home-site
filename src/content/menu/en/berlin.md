@@ -5,6 +5,9 @@ eyebrow: "Berlin, Berlin!"
 title: "Walk with me"
 ctaLabel: "More on Berlin"
 href: "/en/berlin"
+# Off the English menu since 2026-12-09. The page is still built and the URL
+# still works - delete this line to put it back.
+unlisted: true
 ---
 
 Almost everyone I know in Berlin doesn't like Berlin. I have many friends who want to leave the city. Friends who are planning to leave the city. Friends who complain about the city. Friends who think they'd be better off somewhere else. I don't share that feeling.
