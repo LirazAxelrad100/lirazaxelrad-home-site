@@ -14,11 +14,21 @@ import type { SocialNetwork } from "../data/types";
 
 interface Props {
   network: SocialNetwork;
-  /** Pixels. 20 reads level with the 14px footer text. */
+  /*
+   * Pixels. 16 against the footer's 14px text.
+   *
+   * These are solid shapes: a logo's ink fills its whole box, where a word's
+   * only fills its cap height - about 10px at 14px Heebo. At 20px the logos
+   * were twice the height of the letters beside them, and a row with nothing
+   * to line up on reads as badly aligned even when it is centred to the pixel
+   * (measured: every ink midpoint within 1.3px, and the two words share a
+   * baseline exactly). 16 puts the logos near 1.5x the cap height, which is
+   * where a mixed row of words and marks settles into one line.
+   */
   size?: number;
 }
 
-const { network, size = 20 } = Astro.props;
+const { network, size = 16 } = Astro.props;
 
 const PATHS: Record<SocialNetwork, string> = {
   linkedin:
