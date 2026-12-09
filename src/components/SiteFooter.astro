@@ -56,10 +56,20 @@ const { footer } = Astro.props;
     font-size: 14px;
   }
 
+  /*
+   * ⚠️ BASELINE, not center. A word's box carries empty space under the
+   * baseline for descenders, and neither "צרו קשר" nor "English site" has
+   * one, so centring the boxes drops the logos into space the letters never
+   * use - 3.5px below the line they sit on, which is what reads as crooked.
+   * Aligned this way a logo's bottom edge lands on the text baseline, because
+   * an icon link holds no text and a flex item without text takes its
+   * baseline from its bottom margin edge (the negative margin below puts that
+   * edge exactly at the glyph).
+   */
   .links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: 20px;
   }
 

@@ -22,7 +22,9 @@ const { nameLabel, footer, compact = false } = Astro.props;
         {footer.email}
       </a>
     </div>
-    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-start md:gap-5">
+    {/* items-baseline, not items-center - see the note in SiteFooter.astro: centring
+       hangs the logos 3.5px below the line the words sit on. */}
+    <div class="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 md:justify-start md:gap-5">
       <a href={footer.contactHref} class="whitespace-nowrap text-[14px] text-text-muted no-underline transition-colors hover:text-accent">
         {footer.contactLabel}
       </a>
