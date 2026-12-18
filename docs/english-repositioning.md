@@ -118,3 +118,18 @@ How it was settled matters, because nothing else that day worked: she stopped th
 **The two offer boxes are both white, capped by a 3px clay bar.** ⚠️ The second box used to be tinted; she disliked it, and there is a second reason not to restore it: a tinted box beside a white one says the one-to-one offers are a lesser class of thing. The boxes are defined by their edge, not their fill.
 
 **Each offer row carries a small hand-drawn SVG mark**, and each means something: a speaker for the talk, **eight dots for the eight weeks of MBSR**, a repeating beat for the weekly sessions, a dot with a dashed line continuing for starting or keeping going, two points joined for mentoring, an open book for the reading group. ⚠️ **Drawn, not taken from an icon set** — a row of stock icons is one of the things that makes a page look like every other page, and no icon set can say "eight weeks" with eight dots.
+
+### Building it in Astro: the plan, not yet started
+
+The design is settled and the next session builds it. Decided with her 2026-12-18: **do the wording in Astro, not in the mockup**, because copy lives in content files there, she can edit it herself, and editing the mockup means making every change twice.
+
+1. **Routes.** `src/pages/en/index.astro` becomes the one-pager. ⚠️ **Decide with her what happens to `/en/about`, `/en/pm`, `/en/meditation` and `/en/writing`** — real indexed URLs that one page replaces. Recommendation: redirect all four to `/en` in `astro.config.mjs`, alongside the 48 redirects already there. `unlisted: true` is not enough: those pages still build and still return 200.
+2. **Copy out of the markup.** Hero, offers and the band lines into `site.en.ts` or a content collection; the About prose into a `.md`. The point is that she can change a sentence without touching a component.
+3. **Components.** The mockup's CSS belongs in `global.css` under its own class names, the way `.reading-card` and `.prose-he` do, not in a long Tailwind class string.
+4. **The social links become `SocialIcon.astro`**, which exists and both footers already use. She asked for marks rather than words; in the mockup they are words only because a standalone file cannot reach the component.
+5. **Contact and booking** point at the real `api/slots`, `api/book` and `api/contact`. ⚠️ The three antispam layers must be re-tested in a real browser afterwards: a broken form-token flow silently 400s every genuine visitor.
+6. **Delete the legacy palette** block in `global.css`, `data-palette="legacy"` in `HtmlShell.astro`, and the English-only `BaseLayout`, `Header`, `Footer`, `MenuItemContent` and `ContactContent`. ⚠️ **All together** — see CLAUDE.md.
+7. **Photographs** move from `design/english-2026/img/` to `public/assets/`, and the four `alt` texts get written. These are new images with no backlog, so there is no reason to repeat the empty-alt problem the Hebrew archive has.
+8. **Her own `alt` and captions.** The four captions in the mockup are Claude's placeholders.
+
+⚠️ **Building it is not publishing it.** It is reviewed at `localhost:3000/en`; a push to `main` is the release.
