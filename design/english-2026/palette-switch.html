@@ -8,8 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ground:#EFF2F3; --ink:#1A2328; --muted:#5C6971; --accent:#C2561F;
-    --hair:#DBE1E3; --panel:#E3E8EA; --pad:44px;
+    --ground:#FBFAF7; --ink:#2A2724; --muted:#67625B; --accent:#B0533A;
+    --accent-dark:#8E4129; --hair:#E8E3DA; --panel:#F2EBE3;
+    --card:#FFFFFF; --card2:#FBF7F2; --pad:44px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth;background:var(--ground)}
@@ -20,6 +21,9 @@
   a{color:inherit}
   .eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
     margin:0 0 28px;font-weight:500}
+  .eb::before{content:"";display:block;width:30px;height:3px;background:var(--accent);
+    margin:0 0 14px}
+  .heroA .eb::before{margin-left:0}
 
   header.bar{display:flex;align-items:baseline;gap:26px;padding:22px var(--pad);
     border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:9;
@@ -37,7 +41,7 @@
   .acts{margin:42px 0 0;display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
   .acts a{font-size:14.5px;text-decoration:none}
   .b1{background:var(--accent);color:var(--ground);padding:13px 22px}
-  .b1:hover{background:#A6481A}
+  .b1:hover{background:var(--accent-dark)}
   .b2{border-bottom:1px solid var(--hair);padding-bottom:3px}
   .b2:hover{border-color:var(--ink)}
 
@@ -45,6 +49,7 @@
   .heroA{padding:92px var(--pad) 80px;text-align:center}
   .heroA h1{max-width:17ch;margin:0 auto}
   .heroA .pr{margin:36px auto 0;max-width:50ch}
+  .heroA .eb::before{margin:0 auto 14px}
   .heroA .acts{justify-content:center}
   .wide{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0}
   .wide img{width:100%;height:auto;display:block;aspect-ratio:2.15/1;object-fit:cover;
@@ -91,7 +96,7 @@
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;
     grid-template-rows:auto auto auto auto}
-    .col{background:var(--card);border:1px solid var(--hair);padding:30px 34px 28px;
+  .col{background:var(--card);border:1px solid var(--hair);padding:30px 34px 28px;
     display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
   .col:last-child{background:var(--card2)}
   .col .eb{margin-bottom:22px}
@@ -105,15 +110,19 @@
   .d,.m{grid-column:2}
   .d{display:block;font-size:15px;color:var(--muted);margin-top:7px}
   .m{display:block;font-size:13px;color:var(--muted);margin-top:11px}
+  .col .eb::before{width:24px;height:2px}
 
 
-  .contact{background:var(--ground);padding:76px var(--pad)}
+  .contact{background:var(--panel);padding:76px var(--pad);
+    border-top:1px solid var(--hair)}
   .contact h2{font-size:clamp(24px,2.8vw,32px);margin:0 0 36px}
   .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
   .day{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
     margin:24px 0 6px;font-weight:500}
-  .slot{display:inline-block;margin:4px 6px 0 0;padding:9px 15px;border:1px solid var(--hair);
-    background:var(--card);font-size:14px}
+  .slot{display:inline-block;margin:4px 6px 0 0;padding:9px 15px;
+    border:1px solid color-mix(in srgb, var(--accent) 34%, var(--hair));
+    background:var(--card);font-size:14px;color:var(--ink)}
+  .slot:hover{border-color:var(--accent);color:var(--accent)}
   .field{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--hair);
     background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;font-weight:300}
   .field::placeholder{color:#93A0A6}
@@ -144,13 +153,12 @@
   }
 
   /* ---- swappable palettes ---- */
-  :root{--card:#fff;--card2:#F7F9F9}
+  html[data-pal="harbour"]{--ground:#EFF2F3;--ink:#1A2328;--muted:#5C6971;--accent:#C2561F;
+    --accent-dark:#A6481A;--hair:#DBE1E3;--panel:#E3E8EA;--card:#fff;--card2:#F7F9F9}
   html[data-pal="legacy"]{--ground:#FFFBEB;--ink:#3A3734;--muted:#6B6560;--accent:#BB4D00;
-    --hair:#ECE4CF;--panel:#FEF3C7;--card:#fff;--card2:#FFFDF4}
+    --accent-dark:#8F3B00;--hair:#ECE4CF;--panel:#FEF3C7;--card:#fff;--card2:#FFFDF4}
   html[data-pal="hebrew"]{--ground:#F4EFE1;--ink:#2E2822;--muted:#5F5A4E;--accent:#1F3A5C;
-    --hair:#E2DAC7;--panel:#EAE3D2;--card:#fff;--card2:#FAF7F0}
-  html[data-pal="offwhite"]{--ground:#FBFAF7;--ink:#2A2724;--muted:#67625B;--accent:#B0533A;
-    --hair:#E8E3DA;--panel:#F3EFE8;--card:#fff;--card2:#FCFAF5}
+    --accent-dark:#16293F;--hair:#E2DAC7;--panel:#EAE3D2;--card:#fff;--card2:#FAF7F0}
   .swatchbar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;
     display:flex;gap:0;background:#15181B;padding:5px;border-radius:999px;
     box-shadow:0 6px 24px rgba(0,0,0,.26);font-family:Rubik,system-ui,sans-serif}
@@ -280,10 +288,10 @@
 </footer>
 
 <div class="swatchbar" role="group" aria-label="Palette">
-  <button data-p="" aria-pressed="true">Harbour (now)</button>
-  <button data-p="legacy" aria-pressed="false">English site</button>
+  <button data-p="" aria-pressed="true">Off-white and clay</button>
   <button data-p="hebrew" aria-pressed="false">Hebrew site</button>
-  <button data-p="offwhite" aria-pressed="false">Off-white</button>
+  <button data-p="legacy" aria-pressed="false">English site</button>
+  <button data-p="harbour" aria-pressed="false">Harbour</button>
 </div>
 <script>
 document.querySelectorAll('.swatchbar button').forEach(function (b) {
