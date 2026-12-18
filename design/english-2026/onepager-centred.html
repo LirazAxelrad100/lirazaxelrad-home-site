@@ -96,21 +96,21 @@
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;
     grid-template-rows:auto auto auto auto}
-  .col{background:var(--card);border:1px solid var(--hair);padding:30px 34px 28px;
+  .col{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--accent);
+    padding:30px 34px 28px;
     display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
-  .col:last-child{background:var(--card2)}
+
   .col .eb{margin-bottom:22px}
   ol.offers{list-style:none;margin:0;padding:0;display:contents}
   ol.offers li{padding:20px 0 22px;border-top:1px solid var(--hair);
     display:grid;grid-template-columns:26px 1fr;gap:0 14px}
   ol.offers li:first-of-type{border-top:0;padding-top:0}
-  ol.offers li::before{content:"";width:11px;height:11px;border-radius:50%;
-    background:var(--accent);margin-top:9px}
+  ol.offers li>svg{width:21px;height:21px;color:var(--accent);margin-top:4px}
   .t2{display:block;font-size:20px;font-weight:400}
   .d,.m{grid-column:2}
   .d{display:block;font-size:15px;color:var(--muted);margin-top:7px}
   .m{display:block;font-size:13px;color:var(--muted);margin-top:11px}
-  .col .eb::before{width:24px;height:2px}
+  .col .eb::before{display:none}
 
 
   .contact{background:var(--panel);padding:76px var(--pad);
@@ -212,13 +212,13 @@
     <div class="col">
       <p class="eb" id="companies">For companies and teams</p>
       <ol class="offers">
-        <li><span class="t2">A talk</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h3l4-3.5v11L7 14H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 7.5a5 5 0 0 1 0 5M16.5 5a8.5 8.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="t2">A talk</span>
           <span class="d">Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.</span>
           <span class="m">One session · 20 to 200 people</span></li>
-        <li><span class="t2">Eight-week MBSR</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="3" cy="7" r="1.6" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="16" cy="7" r="1.6" fill="currentColor"/><circle cx="3" cy="13" r="1.6" fill="currentColor"/><circle cx="7" cy="13" r="1.6" fill="currentColor"/><circle cx="12" cy="13" r="1.6" fill="currentColor"/><circle cx="16" cy="13" r="1.6" fill="currentColor"/></svg><span class="t2">Eight-week MBSR</span>
           <span class="d">The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.</span>
           <span class="m">8 weeks · up to 20</span></li>
-        <li><span class="t2">Guided sessions</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13.5h2.6M8.2 13.5h2.6M13.4 13.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.5h2.6M8.2 7.5h2.6M13.4 7.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg><span class="t2">Guided sessions</span>
           <span class="d">A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.</span>
           <span class="m">Weekly · 30 to 60 minutes</span></li>
       </ol>
@@ -226,13 +226,13 @@
     <div class="col">
       <p class="eb" id="individuals">For individuals</p>
       <ol class="offers">
-        <li><span class="t2">Starting, or keeping going</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="currentColor"/><path d="M8.5 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 3"/></svg><span class="t2">Starting, or keeping going</span>
           <span class="d">If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one.</span>
           <span class="m">1:1 · ongoing or a few sessions</span></li>
-        <li><span class="t2">PM mentoring</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="14" r="2.2" fill="currentColor"/><path d="M6.6 7.6 13.4 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="t2">PM mentoring</span>
           <span class="d">Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next.</span>
           <span class="m">1:1 · Product League and Give &amp; Tech alumni</span></li>
-        <li><span class="t2">Reading and practice group</span>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.5C8.5 5.2 6 5 3.5 5.4v9.2C6 14.2 8.5 14.4 10 15.7c1.5-1.3 4-1.5 6.5-1.1V5.4C14 5 11.5 5.2 10 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 6.5v9.2" stroke="currentColor" stroke-width="1.5"/></svg><span class="t2">Reading and practice group</span>
           <span class="d">If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta.</span>
           <span class="m">Small group · by invitation</span></li>
       </ol>
