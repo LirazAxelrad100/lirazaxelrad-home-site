@@ -72,3 +72,35 @@ Still nothing built in Astro. The mockup is a standalone HTML reference file; `d
 
 **Image pipeline.** `sips` on this machine cannot write WebP and there is no `cwebp` or Python PIL, but **`sharp` is available through Astro's `node_modules`** and is what to use. Her photographs arrive as HEIC (the iPhone default) and must be converted for any browser but Safari. Final files are 1200px wide at quality 58 for the hero, 800px for the strip. ⚠️ **Dense foliage does not compress**: at the post images' usual settings these came out at 800KB each, so the numbers in this folder are not a guide for ordinary photographs.
 - ⚠️ **`design/english-2026/photos/` and `photos-web/` are gitignored.** The originals are hers and live in her own library; only the four optimised files in `img/` are committed.
+
+### What the page is, after the long design session of 2026-12-18
+
+Two files, identical but for the hero's alignment: `design/english-2026/onepager.html` (hero left) and `onepager-centred.html` (hero centred). **She prefers centred**, and her reason is the right one: once the photograph moved out of the hero, left-aligned text left a dead area on the right.
+
+**Running order:** hero text, doves full width, the manager section with the suit beside the whole block of text, the shop window full width, About with her portrait floated into the text, the saris full width, the two offer boxes, contact.
+
+- **About is third, not seventh**, merged with the credentials. The page used to answer "who is this person" twice, once as a credentials band high up and once as About low down, so About arrived as an appendix. One section now: her three paragraphs, then *"I know what that costs. I've done it longer than most."* introducing the three facts that prove it.
+- **The two offer boxes are grid items of one parent and take their rows from it with `subgrid`.** ⚠️ This is what keeps the rules between offers aligned across the two boxes; without it they sit at different heights because the texts differ in length, and she spotted it immediately. Padding nudges would not survive an edit; this does.
+- ⚠️ **No numbers on the offers.** 01 to 06 running across two side-by-side boxes reads as one sequence when it is two separate ladders. A filled accent dot marks each instead.
+- **Equal-width boxes.** An asymmetric split was tried, to keep companies ahead of the one-to-one work; she asked for equal and that is what reads.
+
+**Four photographs, all untouched.** Doves over a Berlin street, the suit standing in the bushes, the nutcracker shop window, women dancing in saris. ⚠️ **Do not swap one for another** when adding: she lost the shop window that way and asked for both, correctly, since it was already colourful and already working.
+- The shop window sits straight after the manager section on purpose: wooden soldiers standing to attention, against the paragraph about people going quiet.
+- ⚠️ **A square photograph cannot be a full-width band.** The dog-walker picture (nine dogs, tangled leads, the best single image of the page's argument) is 3120x3119. Cropped to a strip it lost the street and the man and became just dogs, and stretched edge to edge on a large screen it went soft. She rejected it on both counts. It needs a slot shaped for it, or none. The same is true of the man sharing a bench with a heron, the funniest of her pictures and the best fit for *"they just get quieter"*.
+- Full-width images are re-encoded at 1700px. ⚠️ **Scaling a 1200px file to fill a wide screen looks soft** and she will see it.
+
+**Captions are placeholders in Claude's voice**, there to show where the dry lines go: *"Berlin, on the way to work. He is fine. He said so."*, *"Everyone standing to attention, nobody breathing."*, *"Christmas morning, Berlin. Not everyone is having the same week you are."* Hers would be better.
+
+### Directions that were tried and rejected, so they are not tried again
+
+She asked for bolder and more colourful several times, and every bolder answer was refused. The refusals were consistent and worth keeping:
+
+- ⚠️ **Duotoning her photographs** into the palette: "it makes everything weak and, well, tint". The reason it was wrong: a dyed photograph stops reading as a photograph and starts reading as a design effect. Her pictures are worth having because they are real and hers.
+- ⚠️ **A collage of bordered boxes** in six colours: "too much boxes, not flow".
+- ⚠️ **Eight palettes to choose from**, in the flat-fields layout: refused outright. ⚠️ Every sample carried the same decorative circle behind the headline, which she named as weird; a comparison is worthless if every option shares a fault.
+- ⚠️ **Huge type as the whole idea**, and **the flat colour-field layout**: of the four bold studies she said "the best one is version 1, and I don't like the colors", so the shape of Block survives and its palette does not.
+- **What she did accept** came from inside the quiet page: real edges on the two offer boxes, her portrait small with text around it, photographs that carry the colour themselves, and section-level background bands so a reader can tell where one part ends.
+
+⚠️ **The colour question is still open and is the one thing repeated guessing has not solved.** She was asked for one or two reference sites whose look she likes and had not sent them when the session paused. **Ask for a reference before inventing a ninth palette.**
+
+**Nothing is built in Astro.** These are standalone files in `design/`, which is never built into the site.
