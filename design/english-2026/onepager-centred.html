@@ -47,7 +47,9 @@
   .heroA .pr{margin:36px auto 0;max-width:50ch}
   .heroA .acts{justify-content:center}
   .wide{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0}
-  .wide img{width:100%;height:clamp(300px,52vh,560px);object-fit:cover;display:block}
+  .wide img{width:100%;height:auto;display:block;aspect-ratio:2.15/1;object-fit:cover;
+    object-position:50% 74%}
+  .wide.whole img{aspect-ratio:auto;object-fit:contain}
   .wide figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
 
   /* hero B: centred, photo as a band below */
