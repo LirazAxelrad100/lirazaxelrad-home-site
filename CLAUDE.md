@@ -55,6 +55,7 @@ Hebrew pages use `SiteLayout`, `ReadingCard`, `SiteNav`, `SiteFooter`, `ContactC
 - ⚠️ **Markdown bullet lists need a blank line before the first `-`**, or `marked` won't start a list block.
 - ⚠️ **Frontmatter is hand-written YAML — watch for Hebrew gershayim `״` closing a straight `"`.** Looks identical, breaks the glob loader with "can not read a block mapping entry". Check this first on any YAML load error.
 - **Item body text is parsed as Markdown in both places it appears** — `marked.parse()` on the page, `marked.parseInline()` in the homepage teaser panel.
+- ⚠️ **No dashes in copy, in either language.** Her rule, 2026-12-18: never an em-dash or en-dash as punctuation, anywhere a reader sees it. Use a full stop, a comma or a colon instead; number ranges are "20 to 200", not "20–200". Hyphens *inside* a compound word are not dashes and stay (`eight-week`, `30-minute`, `Mindfulness-Based`). This replaces the older Hebrew-only version of the rule.
 - ⚠️ **Hebrew is never italic.** Browsers fake it by slanting. Her overheard-on-the-street lines are quote blocks; `cite` carries `font-style: normal`.
 
 ### Design rules (settled with her word by word — don't re-litigate)
@@ -250,11 +251,11 @@ Liraz saw 134 of 271 weekly page views on `/404`, 92% bounce, traffic from count
 
 ## Repositioning the English site
 
-**English is parked.** The plan of record — the line, the positioning statement, the offer ladder and the buyer analysis — is in [`docs/english-repositioning.md`](docs/english-repositioning.md). Decided 2026-09-07, nothing built. Read that file when the English redesign starts; it is deliberately out of this one so it doesn't load into every session.
+**English is at the design stage, no longer parked** (2026-12-18): a one-page design with settled hero copy, mocked up at `design/english-2026/onepager.html`, nothing built in Astro yet. The plan of record — the line, the positioning statement, the offer ladder and the buyer analysis — is in [`docs/english-repositioning.md`](docs/english-repositioning.md). Decided 2026-09-07 and extended 2026-12-18. Read that file before any English work; it is deliberately out of this one so it doesn't load into every session.
 
 ## What's next
 
-**Nothing is outstanding.** The Hebrew site is finished; English is parked while she thinks about it.
+**Nothing is outstanding on Hebrew**, which is finished. English is in design: see the repositioning doc for what is settled and what is still open.
 
 Two things to glance at, neither a task:
 
