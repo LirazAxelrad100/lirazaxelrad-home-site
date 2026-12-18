@@ -82,39 +82,45 @@ h1,h2,h3,p{margin:0}
 
 /* ============ 4. BOXES ============ */
 .d4{--grn:#0B4034;--pop:#EC5B1C;--yel:#F7C21B;--sky:#2E86A8;--plum:#B5305C;--cream:#FFF3DC;
+  --blu:#14457C;--red:#D4321F;
   --lt:#E9F0EA;--line:#0B1F1A;
   background:var(--lt);color:var(--line);font-family:Rubik,system-ui,-apple-system,sans-serif;padding:0 0 76px}
-.d4 .duo4{position:relative;background:var(--grn);overflow:hidden}
+.d4 .duo4{position:relative;overflow:hidden;background:var(--grn)}
 .d4 .duo4 img{filter:grayscale(1) contrast(1.12) brightness(1.06);mix-blend-mode:screen}
-.d4 .duo4::after{content:"";position:absolute;inset:0;background:var(--yel);
-  mix-blend-mode:multiply;opacity:.8;pointer-events:none}
+.d4 .duo4::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;
+  opacity:.8;pointer-events:none;background:var(--yel)}
+.d4 .duoB{background:var(--blu)}.d4 .duoB::after{background:#F6D98B;opacity:.74}
+.d4 .duoR{background:#5A1008}.d4 .duoR::after{background:var(--red);opacity:.9}
 .d4 .in{max-width:1180px;margin:0 auto;padding:0 34px}
 .d4 .box{border:1.5px solid var(--line);background:#fff;padding:36px 38px;position:relative}
 .d4 .mark{position:absolute;top:-14px;left:28px;background:var(--pop);color:#fff;
   font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;padding:6px 13px}
 .d4 .mark.g{background:var(--grn)}
-.d4 .mark.s{background:var(--sky);color:var(--line)}
+.d4 .mark.s{background:var(--sky);color:#fff}
+.d4 .mark.b{background:var(--blu);color:#fff}
+.d4 .mark.r{background:var(--red);color:#fff}
+.d4 .mark.y{background:var(--yel);color:var(--line)}
 
-.d4 .hero{border:1.5px solid var(--line);background:var(--grn);color:#EAF2EF;
+.d4 .hero{border:1.5px solid var(--line);background:var(--blu);color:#E8F0F8;
   margin-top:46px;display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}
 .d4 .hero .t{padding:52px 44px 46px}
 .d4 .hero .eb{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--line);
   font-weight:500;background:var(--yel);display:inline-block;padding:7px 13px;margin-bottom:26px}
 .d4 .hero h1{font-size:clamp(38px,5.4vw,70px);font-weight:400;line-height:1.03;letter-spacing:-.03em}
-.d4 .hero .sub{margin-top:26px;max-width:40ch;font-size:16.5px;line-height:1.6;color:#AFC9C1}
+.d4 .hero .sub{margin-top:26px;max-width:40ch;font-size:16.5px;line-height:1.6;color:#AEC4DE}
 .d4 .hero .btn{display:inline-block;margin-top:32px;background:var(--yel);color:var(--line);
   padding:14px 24px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--line)}
-.d4 .hero .ph{border-left:1.5px solid var(--line);overflow:hidden;min-height:400px;background:var(--grn)}
+.d4 .hero .ph{border-left:1.5px solid var(--line);overflow:hidden;min-height:400px}
 .d4 .hero .ph img{width:100%;height:100%;min-height:400px;object-fit:cover;display:block}
 
-.d4 .quote{margin:-26px 0 0 auto;width:min(620px,86%);background:var(--pop);color:#fff;
+.d4 .quote{margin:-26px 0 0 auto;width:min(620px,86%);background:var(--red);color:#fff;
   border:1.5px solid var(--line);padding:34px 36px;transform:rotate(-.8deg);position:relative;z-index:4}
 .d4 .quote p{font-size:clamp(24px,3.1vw,38px);font-weight:400;line-height:1.12;letter-spacing:-.02em}
 
 .d4 .why{margin-top:40px;display:grid;grid-template-columns:1.45fr .72fr 1fr;gap:24px;align-items:start}
 .d4 .why .box:first-child{background:var(--yel)}
-.d4 .why .box:last-child{margin-top:62px;background:var(--sky);color:#EAF6FA}
-.d4 .why .box:last-child .mark{background:var(--plum);color:#fff}
+.d4 .why .box:last-child{margin-top:62px;background:var(--grn);color:#E3F0EB}
+.d4 .why .box:last-child .mark{background:var(--yel);color:var(--line)}
 .d4 .why p+p{margin-top:13px}
 .d4 .why p{font-size:15.5px;line-height:1.6}
 .d4 .suit{margin-top:26px;border:1.5px solid var(--line);overflow:hidden;
@@ -126,14 +132,14 @@ h1,h2,h3,p{margin:0}
 .d4 .two{margin-top:58px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
 .d4 .two .box{padding:38px 34px 30px}
 .d4 .two .co{background:var(--cream)}
-.d4 .two .ind{background:var(--plum);color:#FFE7EE;margin-top:44px}
+.d4 .two .ind{background:var(--sky);color:#E6F4FA;margin-top:44px}
 .d4 .two h2{font-size:22px;font-weight:500;margin:0 0 22px;letter-spacing:-.01em}
 .d4 .two .it{padding:16px 0;border-top:1.5px dashed rgba(11,31,26,.35)}
 .d4 .two .it:first-of-type{border-top:0;padding-top:0}
 .d4 .two .it h3{font-size:17.5px;font-weight:500;margin:0 0 5px}
 .d4 .two .it h3 i{font-style:normal;color:var(--pop);font-size:12px;margin-right:9px;vertical-align:2px}
 .d4 .two .it p{font-size:14.5px;line-height:1.55;color:#4A4034}
-.d4 .two .ind .it p{color:#F6C9D6}
+.d4 .two .ind .it p{color:#BFDFEC}
 .d4 .two .ind .it h3 i{color:var(--yel)}
 
 .d4 .me{margin-top:58px}
@@ -146,7 +152,7 @@ h1,h2,h3,p{margin:0}
 .d4 .me p+p{margin-top:12px}
 .d4 .me h2{font-size:clamp(22px,2.6vw,30px);font-weight:300;margin:0 0 16px;letter-spacing:-.02em}
 
-.d4 .cta{margin-top:58px;border:1.5px solid var(--line);background:var(--pop);color:#fff;
+.d4 .cta{margin-top:58px;border:1.5px solid var(--line);background:var(--red);color:#fff;
   padding:46px 40px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .d4 .cta h2{font-size:clamp(28px,3.9vw,50px);font-weight:400;letter-spacing:-.02em;max-width:18ch}
 .d4 .cta a{background:var(--yel);color:var(--line);border:1.5px solid var(--line);padding:15px 26px;
@@ -168,7 +174,7 @@ h1,h2,h3,p{margin:0}
   font-size:13.5px;line-height:1.35;padding:11px 14px;max-width:215px;z-index:6;
   box-shadow:3px 3px 0 rgba(18,39,34,.16)}
 .d4 .s1{right:-16px;top:-26px;transform:rotate(2.4deg)}
-.d4 .s2{left:-18px;bottom:-30px;transform:rotate(-2.6deg);background:var(--sky);color:#fff}
+.d4 .s2{right:-16px;top:-30px;transform:rotate(-2.2deg);background:var(--red);color:#fff}
 .d4 .cap{font-size:12.5px;color:#9EC0B4;margin-top:9px;line-height:1.45}
 .d4 .nuts{margin-top:30px;border:1.5px solid var(--line);overflow:hidden;transform:rotate(-.7deg)}
 .d4 .nuts img{width:100%;height:230px;object-fit:cover;display:block}
@@ -212,7 +218,7 @@ h1,h2,h3,p{margin:0}
         <p class="sub">Every day, as new. How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us. And that is something we can learn.</p>
         <a class="btn" href="#">Book a free 30-minute call</a>
       </div>
-      <div class="ph duo4"><img src="img/IMG_4736.webp" alt=""></div>
+      <div class="ph duo4 duoB"><img src="img/IMG_4736.webp" alt=""></div>
     </div>
   </div>
   <div class="qband">
@@ -255,29 +261,29 @@ h1,h2,h3,p{margin:0}
       <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us. And that is something we can learn.</p>
       <a class="btn" href="#">Book a free 30-minute call</a>
     </div>
-    <div class="ph duo4"><img src="img/IMG_4736.webp" alt=""></div>
+    <div class="ph duo4 duoB"><img src="img/IMG_4736.webp" alt=""></div>
   </div>
 
   <div class="quote"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
 
   <div class="why">
-    <div class="box"><span class="mark g">If you manage a team</span>
+    <div class="box"><span class="mark b">If you manage a team</span>
       <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
       <p>This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up.</p></div>
-    <div class="suit duo4"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes"><span>Monday. He is fine. He said so.</span></div>
-    <div class="box"><span class="mark">Why me</span>
+    <div class="suit duo4 duoR"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes"><span>Monday. He is fine. He said so.</span></div>
+    <div class="box"><span class="mark r">Why me</span>
       <p>Twenty years as a product manager. A certified MBSR teacher. Fifteen years of Buddhist practice, retreats, three years in India.</p>
       <p>Your team won't have to explain their week to me.</p></div>
   </div>
 
   <div class="two">
-    <div class="box co"><span class="mark g">For companies</span><span class="sticker s1">No incense. No jargon. Nobody sits on the floor.</span>
+    <div class="box co"><span class="mark r">For companies</span><span class="sticker s1">No incense. No jargon. Nobody sits on the floor.</span>
       <h2>Bring it to your team</h2>
       <div class="it"><h3><i>01</i>A talk</h3><p>Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon.</p></div>
       <div class="it"><h3><i>02</i>Eight-week MBSR</h3><p>The standard, evidence-based programme. A weekly group session and a short daily practice, and by week eight a different relationship with load.</p></div>
       <div class="it"><h3><i>03</i>Guided sessions</h3><p>A weekly half-hour that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters.</p></div>
     </div>
-    <div class="box ind"><span class="mark g">For you</span>
+    <div class="box ind"><span class="mark y">For you</span>
       <h2>On your own</h2>
       <div class="it"><h3><i>04</i>Starting, or keeping going</h3><p>A framework that fits your actual life, not an ideal one.</p></div>
       <div class="it"><h3><i>05</i>PM mentoring</h3><p>Strategy, roadmaps, stakeholders, a difficult manager, or somewhere to think out loud.</p></div>
@@ -293,7 +299,7 @@ h1,h2,h3,p{margin:0}
       <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something.</p>
       <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, and lived in India for three years.</p>
       <span class="sticker s2">Twenty years in product. I have sat through the reorg too.</span>
-      <div class="nuts duo4"><img src="img/sm/IMG_4753.webp" alt="Nutcrackers in a shop window"></div>
+      <div class="nuts duo4 duoR"><img src="img/sm/IMG_4753.webp" alt="Nutcrackers in a shop window"></div>
       <p class="cap">A shop window on my street. Everyone standing to attention, nobody breathing.</p></div>
   </div>
 
