@@ -89,19 +89,22 @@
 
   .list{padding:72px var(--pad) 72px;background:var(--panel);
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-  .col{background:#fff;border:1px solid var(--hair);padding:30px 34px 10px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    grid-template-rows:auto auto auto auto}
+  .col{background:#fff;border:1px solid var(--hair);padding:30px 34px 28px;
+    display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
   .col:last-child{background:#F7F9F9}
   .col .eb{margin-bottom:22px}
-  ol.offers{list-style:none;margin:0;padding:0}
-  ol.offers li{display:grid;grid-template-columns:40px 1fr;gap:0 16px;
-    padding:22px 0;border-top:1px solid var(--hair)}
-  ol.offers li:first-child{border-top:0;padding-top:0}
-  ol.offers li:last-child{padding-bottom:22px}
-  .n{font-size:12px;color:var(--accent);padding-top:7px;font-weight:400}
-  .t2{font-size:20px;font-weight:400}
-  .d{grid-column:2;font-size:15px;color:var(--muted);margin-top:7px}
-  .m{grid-column:2;font-size:13px;color:var(--muted);margin-top:11px}
+  ol.offers{list-style:none;margin:0;padding:0;display:contents}
+  ol.offers li{padding:20px 0 22px;border-top:1px solid var(--hair);
+    display:grid;grid-template-columns:26px 1fr;gap:0 14px}
+  ol.offers li:first-of-type{border-top:0;padding-top:0}
+  ol.offers li::before{content:"";width:11px;height:11px;border-radius:50%;
+    background:var(--accent);margin-top:9px}
+  .t2{display:block;font-size:20px;font-weight:400}
+  .d,.m{grid-column:2}
+  .d{display:block;font-size:15px;color:var(--muted);margin-top:7px}
+  .m{display:block;font-size:13px;color:var(--muted);margin-top:11px}
 
 
   .contact{background:var(--ground);padding:76px var(--pad)}
@@ -134,10 +137,9 @@
     .cols{grid-template-columns:1fr}
     .col,.col:last-child{padding:28px 0 0}
     .col:first-child{border-right:0;border-bottom:1px solid var(--hair);padding-bottom:28px}
-    ol.offers li{grid-template-columns:34px 1fr}
     .about img{float:none;width:100%;height:280px;margin:0 0 20px}
-    .cols{grid-template-columns:1fr;gap:20px}
-    .col:last-child{margin-top:0}
+    .cols{grid-template-columns:1fr;gap:20px;grid-template-rows:none}
+    .col{grid-row:auto;grid-template-rows:none}
     .bar nav{display:none}
   }
 </style>
@@ -201,13 +203,13 @@
     <div class="col">
       <p class="eb" id="companies">For companies and teams</p>
       <ol class="offers">
-        <li><span class="n">01</span><span class="t2">A talk</span>
+        <li><span class="t2">A talk</span>
           <span class="d">Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.</span>
           <span class="m">One session · 20 to 200 people</span></li>
-        <li><span class="n">02</span><span class="t2">Eight-week MBSR</span>
+        <li><span class="t2">Eight-week MBSR</span>
           <span class="d">The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.</span>
           <span class="m">8 weeks · up to 20</span></li>
-        <li><span class="n">03</span><span class="t2">Guided sessions</span>
+        <li><span class="t2">Guided sessions</span>
           <span class="d">A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.</span>
           <span class="m">Weekly · 30 to 60 minutes</span></li>
       </ol>
@@ -215,13 +217,13 @@
     <div class="col">
       <p class="eb" id="individuals">For individuals</p>
       <ol class="offers">
-        <li><span class="n">04</span><span class="t2">Starting, or keeping going</span>
+        <li><span class="t2">Starting, or keeping going</span>
           <span class="d">If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one.</span>
           <span class="m">1:1 · ongoing or a few sessions</span></li>
-        <li><span class="n">05</span><span class="t2">PM mentoring</span>
+        <li><span class="t2">PM mentoring</span>
           <span class="d">Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next.</span>
           <span class="m">1:1 · Product League and Give &amp; Tech alumni</span></li>
-        <li><span class="n">06</span><span class="t2">Reading and practice group</span>
+        <li><span class="t2">Reading and practice group</span>
           <span class="d">If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta.</span>
           <span class="m">Small group · by invitation</span></li>
       </ol>
