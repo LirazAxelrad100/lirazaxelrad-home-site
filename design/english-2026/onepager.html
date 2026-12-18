@@ -42,12 +42,12 @@
   .b2:hover{border-color:var(--ink)}
 
   /* hero A: left, photo bleeding right */
-  .heroA{display:grid;grid-template-columns:1fr 42%;align-items:stretch}
-  .heroA .t{padding:86px var(--pad) 82px}
-  .heroA h1{max-width:14ch}
-  .heroA .pr{margin:36px 0 0;max-width:44ch}
-  .heroA .i{overflow:hidden;border-left:1px solid var(--hair);min-height:470px}
-  .heroA .i img{width:100%;height:100%;object-fit:cover;display:block}
+  .heroA{padding:88px var(--pad) 76px}
+  .heroA h1{max-width:16ch}
+  .heroA .pr{margin:36px 0 0;max-width:50ch}
+  .wide{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0}
+  .wide img{width:100%;height:clamp(300px,52vh,560px);object-fit:cover;display:block}
+  .wide figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
 
   /* hero B: centred, photo as a band below */
   .heroB{text-align:center;padding:104px var(--pad) 92px}
@@ -58,13 +58,12 @@
   .heroB-i img{width:100%;height:440px;object-fit:cover;display:block}
 
   .band{padding:66px var(--pad);background:var(--panel);
-    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
-    display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    border-bottom:1px solid var(--hair);
+    display:grid;grid-template-columns:40% 1fr;gap:52px;align-items:start}
   .quote{font-size:clamp(23px,2.6vw,30px);max-width:23ch;margin:0}
-  .suit{margin-top:30px;border:1px solid var(--hair);overflow:hidden;background:#fff}
-  .suit img{width:100%;height:300px;object-fit:cover;display:block}
-  .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45;max-width:34ch}
-  .pause figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
+  .suit{margin:0;border:1px solid var(--hair);overflow:hidden;background:#fff}
+  .suit img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+  .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
   .band p+p{margin-top:16px}
   .pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--accent);font-weight:400}
 
@@ -87,9 +86,9 @@
 
   .list{padding:72px var(--pad) 72px;background:var(--panel);
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
   .col{background:#fff;border:1px solid var(--hair);padding:30px 34px 10px}
-  .col:last-child{background:#F7F9F9;margin-top:34px}
+  .col:last-child{background:#F7F9F9}
   .col .eb{margin-bottom:22px}
   ol.offers{list-style:none;margin:0;padding:0}
   ol.offers li{display:grid;grid-template-columns:40px 1fr;gap:0 16px;
@@ -101,8 +100,6 @@
   .d{grid-column:2;font-size:15px;color:var(--muted);margin-top:7px}
   .m{grid-column:2;font-size:13px;color:var(--muted);margin-top:11px}
 
-  .pause{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .pause img{width:100%;height:clamp(300px,46vh,520px);object-fit:cover;display:block}
 
   .contact{background:var(--ground);padding:76px var(--pad)}
   .contact h2{font-size:clamp(24px,2.8vw,32px);margin:0 0 36px}
@@ -123,8 +120,9 @@
 
   @media (max-width:900px){
     :root{--pad:24px}
-    .heroA,.band,.cgrid,.about .top{grid-template-columns:1fr;gap:34px}
-    .heroA .i{border-left:0;border-top:1px solid var(--hair);min-height:0;height:250px}
+    .band,.cgrid{grid-template-columns:1fr;gap:28px}
+    .wide img{height:250px}
+    .suit img{min-height:260px;height:260px}
     .heroB{padding:72px var(--pad) 64px}
     .heroB-i img{height:260px}
     .proof .row{grid-template-columns:1fr}
@@ -137,7 +135,6 @@
     .about img{float:none;width:100%;height:280px;margin:0 0 20px}
     .cols{grid-template-columns:1fr;gap:20px}
     .col:last-child{margin-top:0}
-    .suit img{height:240px}
     .bar nav{display:none}
   }
 </style>
@@ -153,21 +150,17 @@
   <a class="cta" href="#contact">Book a call</a>
 </header>
 
-<section class="heroA" id="top">
-  <div class="t"><p class="eb">An invitation for people with stressful jobs</p><h1>A big part of a long career is showing up. Every day, as new.</h1><p class="pr">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.<br><span>And that is something we can learn.</span></p><p class="acts"><a class="b1" href="#contact">Book a free 30-minute call</a><a class="b2" href="#companies">What this looks like</a></p></div>
-  <div class="i"><img src="img/IMG_4736.webp" alt="Birds over a Berlin street"></div>
-</section>
+<section class="heroA" id="top"><div class="t"><p class="eb">An invitation for people with stressful jobs</p><h1>A big part of a long career is showing up. Every day, as new.</h1><p class="pr">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.<br><span>And that is something we can learn.</span></p><p class="acts"><a class="b1" href="#contact">Book a free 30-minute call</a><a class="b2" href="#companies">What this looks like</a></p></div></section>
+<figure class="wide"><img src="img/IMG_4736.webp" alt="Birds over a Berlin street"></figure>
 
 <section class="band">
+  <figure class="suit"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes">
+    <figcaption class="cap">Berlin, on the way to work. He is fine. He said so.</figcaption></figure>
   <div>
     <p class="eb">If you manage a team</p>
     <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
-    <figure class="suit"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes"></figure>
-    <p class="cap">Berlin, on the way to work. He is fine. He said so.</p>
-  </div>
-  <div>
-    <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
-    <p>This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
+    <p style="margin-top:26px">Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
+    <p style="margin-top:16px">This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
     <p class="pull">Your team won't have to explain their week to me.</p>
   </div>
 </section>
@@ -193,6 +186,9 @@
     </div>
   </div>
 </section>
+
+<figure class="wide"><img src="img/wide/IMG_4753.webp" alt="A shop window in Berlin">
+  <figcaption>A shop window on my street. Everyone standing to attention, nobody breathing.</figcaption></figure>
 
 <section class="list">
   <div class="cols">
@@ -227,8 +223,6 @@
   </div>
 </section>
 
-<figure class="pause"><img src="img/wide/IMG_4753.webp" alt="A shop window in Berlin">
-  <figcaption>A shop window on my street. Everyone standing to attention, nobody breathing.</figcaption></figure>
 
 <section class="contact" id="contact">
   <p class="eb">Get in touch</p>
