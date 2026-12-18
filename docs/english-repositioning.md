@@ -50,3 +50,25 @@ Still nothing built in Astro. The mockup is a standalone HTML reference file; `d
 - ⚠️ **A hand-set `<br>` in the hero is a desktop decision.** `.wide-break` is `display:none` below 860px, or the line strands a word on a phone, and it needs a space beside it or the words run together when it is hidden.
 
 **Still open:** the near-duplicate between "I know what that costs" and the pull quote "Your team won't have to explain their week to me", now about a screen apart; where skilful/unskilful goes; the we/you seam; what happens to `/en/about`, `/en/pm`, `/en/meditation` and `/en/writing` when this becomes one page (redirect to `/en`, probably); and whether the reading group belongs on an English page at all.
+
+### The visual design, settled 2026-12-18
+
+**Palette: "Harbour", and it was taken from a photograph rather than chosen.** Ground `#EFF2F3`, ink `#1A2328`, muted `#5C6971`, accent `#C2561F`, hairline `#DBE1E3`, panel `#E3E8EA`. The ground is the sky in her own photograph of birds over a Berlin street (`IMG_4736`, whose dominant colour measures `#D5D9DA` across 22% of the frame) and the accent is the hi-vis orange worn by the workers in the same picture. That is why the photograph sits in the page instead of on it.
+
+- ⚠️ **No warm cream, ever.** Her verdict 2026-12-18: "not this same yellow brownish background, I can't see it anymore." The first four directions all used one (`#F2EEE8`, `#F5F2EA`, `#EFEDE5`) and she spotted that the only thing I had actually varied was the accent. Warm off-white is also the current house style of AI-generated pages, so it fails twice. ⚠️ **Not black either.** A dark direction was tried (deep green `#13302A` with gold) and lost to Harbour because its green fought the grey sky in the photographs.
+- **Typeface is Rubik throughout**, one family at three weights, large sizes at 300. ⚠️ **This is not a rule and carries no meaning**: she said explicitly that the English site does not have to resemble the Hebrew one, and that she is considering a different URL for it. Do not justify any choice here by what the Hebrew site does.
+
+**The de-templating moves, which matter more than the palette.** She asked how to make it "less like one more site that Claude designed". The tells that were removed, and must not come back:
+
+- ⚠️ **No rows of three equal cards.** Both card rows became a numbered list, `01` to `06`, hairline between rows, four columns: number, name, description, who it is for. This is the single loudest template signal and the page used it twice.
+- ⚠️ **The hero is left-aligned, not centred.** A centred hero over a dark band with two pill buttons is the default composition of every landing page since 2022.
+- **No pills and no rounded corners.** Square button, square photo edges, hairlines instead of filled boxes and shadows.
+- **No stat row.** The credentials were big accent numerals over small labels, which is SaaS marketing furniture; they are now three plain columns divided by hairlines.
+- **The photograph bleeds off the right edge of the hero** rather than sitting in a frame.
+
+**Photography: not landscapes.** ⚠️ Her first batch was eighteen nature photographs and she asked herself whether that was interesting. It was not, for two reasons worth keeping: calm water and meadows are the single most predictable imagery in this category, and more seriously **nature imagery says escape, while the whole pitch says stay**. The page argues that you can keep your judgment inside a demanding job; a page of forests quietly takes the other side.
+- The set that works is **mixed and urban**: `IMG_4736` birds over a Berlin street (hero), `IMG_4753` nutcrackers in a shop window, `IMG_4540` a headless figure in a suit standing in bushes, `IMG_4782` a snowed-on statue. A set that varies looks like one person's eye; a set that is all one thing looks like a mood board.
+- ⚠️ **`IMG_4540` is the risk worth revisiting.** A suit with no head, on a page for people with stressful jobs, is a good joke that could also read as cynical about the buyer. Flagged to her, not resolved.
+
+**Image pipeline.** `sips` on this machine cannot write WebP and there is no `cwebp` or Python PIL, but **`sharp` is available through Astro's `node_modules`** and is what to use. Her photographs arrive as HEIC (the iPhone default) and must be converted for any browser but Safari. Final files are 1200px wide at quality 58 for the hero, 800px for the strip. ⚠️ **Dense foliage does not compress**: at the post images' usual settings these came out at 800KB each, so the numbers in this folder are not a guide for ordinary photographs.
+- ⚠️ **`design/english-2026/photos/` and `photos-web/` are gitignored.** The originals are hers and live in her own library; only the four optimised files in `img/` are committed.

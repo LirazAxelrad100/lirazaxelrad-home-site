@@ -3,350 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Liraz Axelrad — English one-pager mockup</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Liraz Axelrad: English one-pager mockup</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#15323B;          /* deep teal-ink: anchor */
-    --ink-soft:#24505C;
-    --paper:#FBF8F3;        /* base */
-    --sand:#F2E7D2;         /* warm band */
-    --clay:#C1603C;         /* warm accent — the "colour" */
-    --sage:#7F9A8A;         /* cool accent */
-    --body:#3A4A50;
-    --muted:#6E7C80;
-    --hair:#E3DACA;
-    --white:#fff;
-    --maxw:1080px;
-    --read:620px;
+    --ground:#EFF2F3;   /* cool grey, taken from the sky in IMG_4736 */
+    --ink:#1A2328;
+    --muted:#5C6971;
+    --accent:#C2561F;   /* the hi-vis orange in the same photograph */
+    --hair:#DBE1E3;
+    --panel:#E3E8EA;
+    --pad:44px;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0; background:var(--paper); color:var(--body);
-    font-family:Inter,system-ui,-apple-system,sans-serif;
-    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-family:Fraunces,Georgia,serif; color:var(--ink); line-height:1.15; margin:0; font-weight:500}
+  html{scroll-behavior:smooth;background:var(--ground)}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:Rubik,system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.62;
+    font-weight:300;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:300;margin:0;line-height:1.1;letter-spacing:-.02em}
   a{color:inherit}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
-  .eyebrow{
-    font-size:13px; letter-spacing:.09em; text-transform:uppercase;
-    font-weight:600; color:var(--clay); margin:0 0 18px;
-  }
+  .eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 28px;font-weight:500}
 
-  /* ---------- nav ---------- */
-  nav{
-    position:sticky; top:0; z-index:20; background:rgba(251,248,243,.92);
-    backdrop-filter:blur(8px); border-bottom:1px solid var(--hair);
-  }
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px; gap:24px}
-  .brand{font-family:Fraunces,serif; font-size:19px; color:var(--ink); text-decoration:none; white-space:nowrap}
-  .navlinks{display:flex; align-items:center; gap:28px; font-size:15px}
-  .navlinks a{text-decoration:none; color:var(--body); white-space:nowrap}
-  .navlinks a:hover{color:var(--clay)}
-  .btn{
-    display:inline-block; background:var(--clay); color:#fff; text-decoration:none;
-    padding:11px 20px; border-radius:999px; font-size:15px; font-weight:500; white-space:nowrap;
-  }
-  .btn:hover{background:#A94F2F}
-  .btn-ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.45)}
-  .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .lang{font-size:14px; color:var(--muted); text-decoration:none}
+  header.bar{display:flex;align-items:baseline;gap:26px;padding:22px var(--pad);
+    border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:9;
+    background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px)}
+  .nm{font-size:17px;font-weight:500;margin-right:auto;text-decoration:none}
+  .bar nav{display:flex;gap:22px}
+  .bar nav a{font-size:14px;color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--ink)}
+  .bar .cta{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;
+    font-size:14px;text-decoration:none;white-space:nowrap}
 
-  /* ---------- hero ---------- */
-  .hero{background:var(--ink); color:#E8EFEF; padding:110px 0 96px; text-align:center}
-  .hero .eyebrow{color:#E9B48F}
-  .hero h1{
-    color:#fff; font-size:clamp(34px,5.2vw,58px); max-width:16ch; margin:0 auto;
-    letter-spacing:-.01em;
-  }
-  .hero .sig{
-    font-family:Fraunces,serif; font-size:clamp(18px,2.1vw,23px); color:#E9B48F;
-    max-width:34ch; margin:10px auto 0; line-height:1.35;
-  }
-  .hero .sub{
-    max-width:60ch; margin:34px auto 0; font-size:clamp(17px,2vw,19.5px);
-    color:#BBD0D0;
-  }
-  .hero .sub2{display:inline-block; margin-top:14px}
-  .hero .actions{margin-top:40px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .hero{display:grid;grid-template-columns:1fr 42%;align-items:stretch}
+  .hero-t{padding:86px var(--pad) 82px}
+  h1{font-size:clamp(34px,4.4vw,56px);max-width:14ch}
+  .pr{margin:36px 0 0;font-size:16.5px;color:var(--muted);max-width:44ch}
+  .pr span{display:inline-block;margin-top:12px;color:var(--ink)}
+  .acts{margin:42px 0 0;display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
+  .acts a{font-size:14.5px;text-decoration:none}
+  .b1{background:var(--accent);color:var(--ground);padding:13px 22px}
+  .b1:hover{background:#A6481A}
+  .b2{border-bottom:1px solid var(--hair);padding-bottom:3px}
+  .b2:hover{border-color:var(--ink)}
+  .hero-i{overflow:hidden;border-left:1px solid var(--hair);min-height:470px}
+  .hero-i img{width:100%;height:100%;object-fit:cover;display:block}
 
-  /* ---------- problem ---------- */
-  .problem{padding:96px 0 84px}
-  .problem .quote{
-    font-family:Fraunces,serif; font-size:clamp(24px,3.4vw,34px); color:var(--ink);
-    max-width:20ch; line-height:1.25;
-  }
-  .problem .grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start}
-  .problem p{max-width:48ch}
-  .pull{
-    margin-top:28px; padding-left:20px; border-left:3px solid var(--sage);
-    font-size:19px; color:var(--ink); font-weight:500;
-  }
+  .band{padding:66px var(--pad);background:var(--panel);
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+    display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .quote{font-size:clamp(23px,2.6vw,30px);max-width:23ch;margin:0}
+  .band p+p{margin-top:16px}
+  .pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--accent);font-weight:400}
 
-  /* ---------- credentials ---------- */
-  .creds{background:var(--sand); padding:64px 0}
-  .creds .lead{
-    font-family:Fraunces,serif; font-size:clamp(23px,3vw,31px); color:var(--ink);
-    max-width:24ch; margin:0 0 46px; line-height:1.25;
-  }
-  .creds .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:40px}
-  .cred .n{font-family:Fraunces,serif; font-size:38px; color:var(--clay); display:block; line-height:1}
-  .cred h3{font-size:18px; margin:14px 0 6px}
-  .cred p{margin:0; font-size:15px; color:var(--muted)}
+  .creds{padding:72px var(--pad)}
+  .creds .lead{font-size:clamp(22px,2.4vw,27px);max-width:26ch;margin:0 0 44px}
+  .creds .row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair)}
+  .creds .c{padding:24px 30px 4px 0;border-right:1px solid var(--hair)}
+  .creds .c:last-child{border-right:0}
+  .creds .c:not(:first-child){padding-left:30px}
+  .creds h3{font-size:15px;font-weight:500;letter-spacing:0;margin:0 0 8px}
+  .creds p{margin:0;font-size:14.5px;color:var(--muted)}
 
-  /* ---------- offer ---------- */
-  .offer{padding:96px 0}
-  .section-head{max-width:var(--read); margin-bottom:48px}
-  .section-head h2{font-size:clamp(28px,3.8vw,40px)}
-  .section-head p{margin:18px 0 0}
-  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
-  .card{
-    background:#fff; border:1px solid var(--hair); border-radius:14px;
-    padding:30px 26px 28px; display:flex; flex-direction:column;
-  }
-  .card .tag{
-    font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600;
-    color:var(--sage); margin-bottom:14px;
-  }
-  .card h3{font-size:21px; margin-bottom:10px}
-  .card p{margin:0; font-size:15.5px; flex:1}
-  .card .who{
-    margin-top:20px; padding-top:16px; border-top:1px solid var(--hair);
-    font-size:14px; color:var(--muted);
-  }
-  .card.lead{background:var(--ink); border-color:var(--ink)}
-  .card.lead h3,.card.lead p{color:#fff}
-  .card.lead p{color:#C4D6D6}
-  .card.lead .tag{color:#E9B48F}
-  .card.lead .who{border-top-color:rgba(255,255,255,.18); color:#9FB6B6}
+  .list{padding:0 var(--pad) 64px}
+  .list.first{padding-top:8px}
+  ol.offers{list-style:none;margin:0 0 54px;padding:0;border-top:1px solid var(--hair)}
+  ol.offers li{display:grid;grid-template-columns:52px 1.1fr 2fr 1fr;gap:28px;align-items:start;
+    padding:26px 0;border-bottom:1px solid var(--hair)}
+  .n{font-size:12px;color:var(--accent);padding-top:9px;font-weight:400}
+  .t{font-size:21px;font-weight:400}
+  .d{font-size:15px;color:var(--muted)}
+  .m{font-size:13px;color:var(--muted);text-align:right;padding-top:7px}
 
-  /* ---------- also ---------- */
-  .also{background:#fff; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); padding:88px 0}
-  .also .cards{grid-template-columns:repeat(3,1fr)}
-  .also .card{background:var(--paper)}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .strip img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 
-  /* ---------- about ---------- */
-  .about{padding:96px 0}
-  .about .grid{display:grid; grid-template-columns:260px 1fr; gap:60px; align-items:start}
-  .about img{width:260px; height:260px; object-fit:cover; border-radius:50%; border:1px solid var(--hair)}
+  .about{padding:80px var(--pad);display:grid;grid-template-columns:1fr 240px;gap:64px;align-items:start}
+  .about h2{font-size:clamp(24px,2.8vw,32px);max-width:20ch;margin:0 0 24px}
   .about p{max-width:54ch}
-  .about p + p{margin-top:16px}
+  .about p+p{margin-top:16px}
+  .about img{width:240px;height:300px;object-fit:cover;display:block;border:1px solid var(--hair)}
 
-  /* ---------- contact ---------- */
-  .contact{background:var(--ink); color:#D7E3E3; padding:96px 0}
-  .contact h2{color:#fff; font-size:clamp(28px,3.8vw,40px)}
-  .contact .grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; margin-top:44px}
-  .contact p{max-width:44ch}
-  .slot{
-    display:inline-block; margin:6px 8px 0 0; padding:9px 15px; border-radius:8px;
-    border:1px solid rgba(255,255,255,.28); font-size:14px;
-  }
-  .day{font-size:13px; letter-spacing:.07em; text-transform:uppercase; color:#E9B48F; margin:22px 0 2px; font-weight:600}
-  .field{display:block; width:100%; margin-top:12px; padding:12px 14px; border-radius:9px;
-    border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.05); color:#fff;
-    font-family:inherit; font-size:15px}
-  .field::placeholder{color:#8AA3A3}
+  .contact{background:var(--panel);border-top:1px solid var(--hair);padding:76px var(--pad)}
+  .contact h2{font-size:clamp(24px,2.8vw,32px);margin:0 0 36px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .day{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+    margin:24px 0 6px;font-weight:500}
+  .slot{display:inline-block;margin:4px 6px 0 0;padding:9px 15px;border:1px solid var(--hair);
+    background:var(--ground);font-size:14px}
+  .field{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--hair);
+    background:var(--ground);color:var(--ink);font-family:inherit;font-size:15px;font-weight:300}
+  .field::placeholder{color:#93A0A6}
 
-  /* ---------- footer ---------- */
-  footer{padding:40px 0; font-size:14px; color:var(--muted)}
-  footer .wrap{display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap}
+  footer{padding:34px var(--pad);display:flex;gap:24px;justify-content:space-between;
+    align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--muted);
+    border-top:1px solid var(--hair)}
   footer a{text-decoration:none}
-  .social{display:flex; gap:14px; align-items:baseline}
+  footer .soc{display:flex;gap:16px}
 
-  @media (max-width:860px){
-    .problem .grid,.about .grid,.contact .grid{grid-template-columns:1fr; gap:34px}
-    .cards,.creds .grid{grid-template-columns:1fr}
-    .navlinks{display:none}
-    .about img{width:200px;height:200px}
-    .hero{padding:78px 0 70px}
-    .wide-break{display:none}
-    .hero .sub{text-wrap:balance}
+  @media (max-width:900px){
+    :root{--pad:24px}
+    .hero,.band,.cgrid,.about{grid-template-columns:1fr;gap:34px}
+    .hero-i{border-left:0;border-top:1px solid var(--hair);min-height:0;height:250px}
+    .creds .row{grid-template-columns:1fr}
+    .creds .c{border-right:0;border-bottom:1px solid var(--hair);padding:20px 0}
+    .creds .c:not(:first-child){padding-left:0}
+    ol.offers li{grid-template-columns:34px 1fr;gap:4px 16px}
+    .d,.m{grid-column:2}.m{text-align:left;padding-top:10px}
+    .strip{grid-template-columns:1fr}
+    .about img{width:100%;height:280px}
+    .bar nav{display:none}
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">Liraz Axelrad</a>
-    <div class="navlinks">
-      <a href="#offer">For companies</a>
-      <a href="#also">One to one</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="lang" href="/">עברית</a>
-    </div>
-    <a class="btn" href="#contact">Book a call</a>
-  </div>
-</nav>
-
-<!-- HERO: the message, centred -->
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">An invitation for people with stressful jobs</p>
-    <h1>A big part of a long career is showing up. Every day, as new.</h1>
-    <p class="sub">How we meet the pressure in our lives, <br class="wide-break">in beneficial ways or in ways that are not, is up to us.<br><span class="sub2">And that is something we can learn.</span></p>
-    <div class="actions">
-      <a class="btn" href="#contact">Book a free 30-minute call</a>
-      <a class="btn btn-ghost" href="#offer">What this looks like</a>
-    </div>
-  </div>
+<header class="bar">
+  <a class="nm" href="#top">Liraz Axelrad</a>
+  <nav>
+    <a href="#companies">For companies</a>
+    <a href="#individuals">One to one</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="/">עברית</a>
+  </nav>
+  <a class="cta" href="#contact">Book a call</a>
 </header>
 
-<!-- THEIR PROBLEM, in their words -->
-<section class="problem">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">If you manage a team</p>
-      <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
-    </div>
-    <div>
-      <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
-      <p>This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
-      <p class="pull">Your team won't have to explain their week to me.</p>
-    </div>
+<section class="hero" id="top">
+  <div class="hero-t">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h1>A big part of a long career is showing up. Every day, as new.</h1>
+    <p class="pr">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.<br><span>And that is something we can learn.</span></p>
+    <p class="acts">
+      <a class="b1" href="#contact">Book a free 30-minute call</a>
+      <a class="b2" href="#companies">What this looks like</a>
+    </p>
+  </div>
+  <div class="hero-i"><img src="img/IMG_4736.webp" alt="Birds over a Berlin street"></div>
+</section>
+
+<section class="band">
+  <div>
+    <p class="eb">If you manage a team</p>
+    <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
+  </div>
+  <div>
+    <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
+    <p>This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
+    <p class="pull">Your team won't have to explain their week to me.</p>
   </div>
 </section>
 
-<!-- CREDENTIALS -->
 <section class="creds">
-  <div class="wrap">
-    <p class="lead">I know what that costs. I've done it longer than most.</p>
-  </div>
-  <div class="wrap grid">
-    <div class="cred">
-      <span class="n">20+</span>
-      <h3>Years in product</h3>
+  <p class="lead">I know what that costs. I've done it longer than most.</p>
+  <div class="row">
+    <div class="c">
+      <h3>Twenty years in product</h3>
       <p>Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix and others. Nobody will have to explain a reorg, a slipped deadline or a bad quarter to me.</p>
     </div>
-    <div class="cred">
-      <span class="n">MBSR</span>
-      <h3>Certified teacher</h3>
+    <div class="c">
+      <h3>Certified MBSR teacher</h3>
       <p>Mindfulness-Based Stress Reduction, the eight-week course run in hospitals and companies worldwide. A known programme your L&amp;D team can look up, taught in English or Hebrew.</p>
     </div>
-    <div class="cred">
-      <span class="n">15+</span>
-      <h3>Years of practice</h3>
+    <div class="c">
+      <h3>Fifteen years of practice</h3>
       <p>Buddhist insight practice since 2011, retreats, three years living in India. You will be taught by someone who still does this daily, not from a curriculum.</p>
     </div>
   </div>
 </section>
 
-<!-- MAIN OFFERING -->
-<section class="offer" id="offer">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">For companies and teams</p>
-      <h2>Three ways to bring practice into a working week</h2>
-      <p>In your offices or online, in English or Hebrew. Start small if you'd rather: most teams begin with a talk.</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">Start here</span>
-        <h3>A talk</h3>
-        <p>Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.</p>
-        <div class="who">One session · 20 to 200 people</div>
-      </div>
-      <div class="card lead">
-        <span class="tag">The full course</span>
-        <h3>Eight-week MBSR</h3>
-        <p>The standard, evidence-based eight-week programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.</p>
-        <div class="who">8 weeks · up to 20 participants</div>
-      </div>
-      <div class="card">
-        <span class="tag">Ongoing</span>
-        <h3>Guided sessions</h3>
-        <p>A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.</p>
-        <div class="who">Weekly · 30 to 60 minutes</div>
-      </div>
-    </div>
-  </div>
+<section class="list first" id="companies">
+  <p class="eb">For companies and teams</p>
+  <ol class="offers">
+    <li><span class="n">01</span><span class="t">A talk</span>
+      <span class="d">Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.</span>
+      <span class="m">One session · 20 to 200 people</span></li>
+    <li><span class="n">02</span><span class="t">Eight-week MBSR</span>
+      <span class="d">The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.</span>
+      <span class="m">8 weeks · up to 20</span></li>
+    <li><span class="n">03</span><span class="t">Guided sessions</span>
+      <span class="d">A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.</span>
+      <span class="m">Weekly · 30 to 60 minutes</span></li>
+  </ol>
+
+  <p class="eb" id="individuals">For individuals</p>
+  <ol class="offers">
+    <li><span class="n">04</span><span class="t">Starting, or keeping going</span>
+      <span class="d">If you want to practice but don't know how to begin, or how to continue, we'll talk and find a framework that fits your actual life, not an ideal one.</span>
+      <span class="m">1:1 · ongoing or a few sessions</span></li>
+    <li><span class="n">05</span><span class="t">PM mentoring</span>
+      <span class="d">Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud, talk shop and work out what to do next. It doesn't have to be a specific problem.</span>
+      <span class="m">1:1 · Product League and Give &amp; Tech alumni</span></li>
+    <li><span class="n">06</span><span class="t">Reading and practice group</span>
+      <span class="d">If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta alongside sitting practice.</span>
+      <span class="m">Small group · by invitation</span></li>
+  </ol>
 </section>
 
-<!-- SUB-OFFERINGS -->
-<section class="also" id="also">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">For individuals</p>
-      <h2>One to one, and in small groups</h2>
-      <p>You don't need your employer's budget for any of these. Each one starts with the same free 30-minute call, to see whether we're a fit.</p>
-    </div>
-    <div class="cards">
-      <div class="card">
-        <span class="tag">Meditation</span>
-        <h3>Starting, or keeping going</h3>
-        <p>If you want to practice but don't know how to begin, or how to continue, we'll talk and find a framework that fits your actual life, not an ideal one.</p>
-        <div class="who">1:1 · ongoing or a few sessions</div>
-      </div>
-      <div class="card">
-        <span class="tag">Product</span>
-        <h3>PM mentoring</h3>
-        <p>Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud, talk shop and work out what to do next. It doesn't have to be a specific problem.</p>
-        <div class="who">1:1 · ongoing · Product League and Give&nbsp;&amp;&nbsp;Tech alumni</div>
-      </div>
-      <div class="card">
-        <span class="tag">Together</span>
-        <h3>Reading &amp; practice group</h3>
-        <p>If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta alongside sitting practice.</p>
-        <div class="who">Small group · by invitation</div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="strip">
+  <img src="img/sm/IMG_4753.webp" alt="">
+  <img src="img/sm/IMG_4540.webp" alt="">
+  <img src="img/sm/IMG_4782.webp" alt="">
+</div>
 
-<!-- ABOUT -->
 <section class="about" id="about">
-  <div class="wrap grid">
-    <img src="about-liraz.jpeg" alt="Liraz Axelrad">
-    <div>
-      <p class="eyebrow">About me</p>
-      <h2>I needed this myself, first.</h2>
-      <p style="margin-top:22px">I'm Liraz. I live in Berlin, I've worked as a product manager for more than twenty years, and I've been practicing Buddhist meditation since long before I had any intention of teaching it.</p>
-      <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something. I spent years disagreeing with him, and then years learning what he meant.</p>
-      <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, walk the city daily, and lived in India for three years.</p>
-    </div>
+  <div>
+    <p class="eb">About me</p>
+    <h2>I needed this myself, first.</h2>
+    <p>I'm Liraz. I live in Berlin, I've worked as a product manager for more than twenty years, and I've been practicing Buddhist meditation since long before I had any intention of teaching it.</p>
+    <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something. I spent years disagreeing with him, and then years learning what he meant.</p>
+    <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, walk the city daily, and lived in India for three years.</p>
   </div>
+  <img src="about-liraz.jpeg" alt="Liraz Axelrad">
 </section>
 
-<!-- CONTACT -->
 <section class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow" style="color:#E9B48F">Get in touch</p>
-    <h2>Let's talk for half an hour.</h2>
-    <div class="grid">
-      <div>
-        <p>Pick a time that suits you. I confirm every request personally, so you'll hear back from me rather than get an automatic booking.</p>
-        <p class="day">Monday 22 December</p>
-        <span class="slot">09:00</span><span class="slot">10:30</span>
-        <p class="day">Tuesday 23 December</p>
-        <span class="slot">14:00</span><span class="slot">15:30</span>
-        <p class="day">Thursday 8 January</p>
-        <span class="slot">09:00</span><span class="slot">10:30</span><span class="slot">14:00</span>
-      </div>
-      <div>
-        <p>Or send a message and I'll reply by email.</p>
-        <input class="field" placeholder="Your name">
-        <input class="field" placeholder="you@example.com">
-        <select class="field"><option>What are you interested in?</option><option>A talk for my team</option><option>Eight-week MBSR</option><option>Weekly guided sessions</option><option>Meditation, one to one</option><option>PM mentoring</option></select>
-        <textarea class="field" rows="4" placeholder="Tell me a bit…"></textarea>
-        <a class="btn" style="margin-top:16px" href="#">Send</a>
-      </div>
+  <p class="eb">Get in touch</p>
+  <h2>Let's talk for half an hour.</h2>
+  <div class="cgrid">
+    <div>
+      <p>Pick a time that suits you. I confirm every request personally, so you'll hear back from me rather than get an automatic booking.</p>
+      <p class="day">Monday 22 December</p>
+      <span class="slot">09:00</span><span class="slot">10:30</span>
+      <p class="day">Tuesday 23 December</p>
+      <span class="slot">14:00</span><span class="slot">15:30</span>
+      <p class="day">Thursday 8 January</p>
+      <span class="slot">09:00</span><span class="slot">10:30</span><span class="slot">14:00</span>
+    </div>
+    <div>
+      <p>Or send a message and I'll reply by email.</p>
+      <input class="field" placeholder="Your name">
+      <input class="field" placeholder="you@example.com">
+      <select class="field">
+        <option>What are you interested in?</option>
+        <option>A talk for my team</option>
+        <option>Eight-week MBSR</option>
+        <option>Weekly guided sessions</option>
+        <option>Meditation, one to one</option>
+        <option>PM mentoring</option>
+      </select>
+      <textarea class="field" rows="4" placeholder="Tell me a bit…"></textarea>
+      <p class="acts"><a class="b1" href="#">Send</a></p>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Liraz Axelrad</span>
-    <div class="social">
-      <a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Facebook</a>
-    </div>
-    <a href="/">עברית</a>
-  </div>
+  <span>© 2026 Liraz Axelrad</span>
+  <span class="soc"><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Facebook</a></span>
+  <a href="/">עברית</a>
 </footer>
 
 </body>
