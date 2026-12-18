@@ -251,7 +251,7 @@ Liraz saw 134 of 271 weekly page views on `/404`, 92% bounce, traffic from count
 
 ## Repositioning the English site
 
-**English is at the design stage, no longer parked** (2026-12-18): a one-page design with settled hero copy, mocked up at `design/english-2026/onepager.html`, nothing built in Astro yet. The plan of record — the line, the positioning statement, the offer ladder and the buyer analysis — is in [`docs/english-repositioning.md`](docs/english-repositioning.md). Decided 2026-09-07 and extended 2026-12-18. Read that file before any English work; it is deliberately out of this one so it doesn't load into every session.
+**English is at the design stage, no longer parked** (2026-12-18): a one-page design with settled hero copy and four of her own photographs, mocked up at `design/english-2026/onepager-centred.html` (**she prefers the centred hero**; `onepager.html` is the same page with the hero left-aligned). Nothing is built in Astro yet. ⚠️ **A long session of bolder alternatives was refused one after another** (duotoned photographs, a collage of coloured boxes, eight palettes, oversized type) and the reasons are written down; read them before proposing a look. ⚠️ **The colour question is open and guessing has repeatedly failed: ask her for a reference site before inventing another palette.** The plan of record — the line, the positioning statement, the offer ladder and the buyer analysis — is in [`docs/english-repositioning.md`](docs/english-repositioning.md). Decided 2026-09-07 and extended 2026-12-18. Read that file before any English work; it is deliberately out of this one so it doesn't load into every session.
 
 ## What's next
 
