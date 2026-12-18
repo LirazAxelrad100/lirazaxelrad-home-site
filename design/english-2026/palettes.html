@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palettes for the block layout</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15181B;font-family:Rubik,system-ui,-apple-system,sans-serif;font-weight:300}
+h1,h2,h3,p{margin:0}
+.hdr{color:#E7EAEC;padding:26px 30px 6px;font-size:15px;line-height:1.5;max-width:70ch}
+.hdr b{font-weight:500}
+.hdr span{color:#8C959C;font-size:13.5px;display:block;margin-top:6px}
+.lab{color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+  padding:30px 30px 10px}
+.lab i{font-style:normal;color:#79838B;letter-spacing:0;text-transform:none;font-size:13px;margin-left:10px}
+.s{display:grid;grid-template-columns:1.3fr 1fr;margin:0 30px;overflow:hidden}
+.s .l{background:var(--dk);padding:38px 34px 34px;position:relative;overflow:hidden}
+.s .l::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;
+  border-radius:50%;background:var(--pop);opacity:.95}
+.eb{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--pop);
+  font-weight:500;margin-bottom:18px;position:relative;z-index:2}
+.s h2{color:#fff;font-size:30px;line-height:1.05;letter-spacing:-.025em;max-width:13ch;
+  font-weight:300;position:relative;z-index:2}
+.s .sub{color:var(--soft);font-size:14px;line-height:1.55;margin-top:16px;max-width:34ch;
+  position:relative;z-index:2}
+.s .btn{display:inline-block;margin-top:22px;background:var(--pop);color:var(--popink);
+  padding:11px 19px;font-size:13.5px;font-weight:500;position:relative;z-index:2}
+.s .r{background:var(--pop);color:var(--popink);padding:34px 30px;display:flex;align-items:center}
+.s .r p{font-size:21px;line-height:1.12;letter-spacing:-.02em;max-width:16ch}
+.foot{background:var(--lt);margin:0 30px 8px;padding:20px 34px;display:flex;gap:26px;
+  align-items:baseline;border-top:0}
+.foot b{font-weight:500;font-size:14.5px;color:var(--dk)}
+.foot em{font-style:normal;font-size:13.5px;color:#55606B}
+.foot u{text-decoration:none;font-size:13px;color:var(--dk);border-bottom:2px solid var(--pop);padding-bottom:2px}
+@media(max-width:820px){.s{grid-template-columns:1fr}.s .r{padding:26px 24px}}
+.pA{--dk:#0D2847;--pop:#FF6F59;--lt:#F4F3F0;--soft:#9FB3CC;--popink:#0D2847}
+.pB{--dk:#1B3FD1;--pop:#FFD60A;--lt:#FFFFFF;--soft:#B9C7F5;--popink:#10237A}
+.pC{--dk:#331240;--pop:#F0518A;--lt:#F7F1F6;--soft:#C4A3CE;--popink:#331240}
+.pD{--dk:#5A1618;--pop:#F0A08E;--lt:#F6F0EE;--soft:#D8A9A4;--popink:#5A1618}
+.pE{--dk:#0C3A44;--pop:#C7E24F;--lt:#F2F5EE;--soft:#9FBCC0;--popink:#0C3A44}
+.pF{--dk:#13223A;--pop:#49B6E0;--lt:#F2F4F6;--soft:#9AA9BE;--popink:#13223A}
+.pG{--dk:#2E3A48;--pop:#F2A65A;--lt:#F4F2EF;--soft:#AEB7C2;--popink:#2E3A48}
+.pH{--dk:#2A1B38;--pop:#6FD6A8;--lt:#F4F1F5;--soft:#B6A4C0;--popink:#2A1B38}
+</style></head><body>
+<div class="hdr"><b>Same layout as Direction 1, eight different palettes.</b>
+<span>Only the colours change. The shape, the type and the words are identical in every one, so whatever you react to here is the colour and nothing else.</span></div>
+<p class="lab">A <i>Midnight & coral &nbsp;·&nbsp; #0D2847 + #FF6F59</i></p>
+<div class="s pA">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pA"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">B <i>Cobalt & lemon &nbsp;·&nbsp; #1B3FD1 + #FFD60A</i></p>
+<div class="s pB">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pB"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">C <i>Plum & pink &nbsp;·&nbsp; #331240 + #F0518A</i></p>
+<div class="s pC">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pC"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">D <i>Oxblood & rose &nbsp;·&nbsp; #5A1618 + #F0A08E</i></p>
+<div class="s pD">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pD"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">E <i>Petrol & lime &nbsp;·&nbsp; #0C3A44 + #C7E24F</i></p>
+<div class="s pE">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pE"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">F <i>Ink & sky &nbsp;·&nbsp; #13223A + #49B6E0</i></p>
+<div class="s pF">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pF"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">G <i>Slate & apricot &nbsp;·&nbsp; #2E3A48 + #F2A65A</i></p>
+<div class="s pG">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pG"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+<p class="lab">H <i>Aubergine & mint &nbsp;·&nbsp; #2A1B38 + #6FD6A8</i></p>
+<div class="s pH">
+  <div class="l">
+    <p class="eb">An invitation for people with stressful jobs</p>
+    <h2>A big part of a long career is showing up. Every day, as new.</h2>
+    <p class="sub">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.</p>
+    <span class="btn">Book a free 30-minute call</span>
+  </div>
+  <div class="r"><p>Your best people don't tell you they're running out. They just get quieter.</p></div>
+</div>
+<div class="foot pH"><b>Eight-week MBSR</b><em>The standard, evidence-based programme.</em><u>Read more</u></div>
+</body></html>
