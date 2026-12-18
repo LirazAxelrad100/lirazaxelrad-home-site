@@ -61,15 +61,21 @@
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
     display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   .quote{font-size:clamp(23px,2.6vw,30px);max-width:23ch;margin:0}
+  .suit{margin-top:30px;border:1px solid var(--hair);overflow:hidden;background:#fff}
+  .suit img{width:100%;height:300px;object-fit:cover;display:block}
+  .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45;max-width:34ch}
+  .pause figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
   .band p+p{margin-top:16px}
   .pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--accent);font-weight:400}
 
   .about{padding:80px var(--pad) 0}
-  .about .top{display:grid;grid-template-columns:1fr 250px;gap:64px;align-items:start}
+  .about .top{overflow:hidden}
   .about h2{font-size:clamp(24px,2.8vw,32px);max-width:20ch;margin:0 0 24px}
   .about p{max-width:54ch}
   .about p+p{margin-top:16px}
-  .about img{width:250px;height:312px;object-fit:cover;display:block;border:1px solid var(--hair)}
+  .about img{float:right;width:188px;height:234px;object-fit:cover;display:block;
+    border:1px solid var(--hair);margin:6px 0 16px 30px;shape-outside:margin-box}
+  .about .top p{max-width:none}
   .proof{margin-top:56px}
   .proof .lead{font-size:clamp(20px,2.2vw,25px);max-width:26ch;margin:0 0 34px}
   .proof .row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair)}
@@ -81,15 +87,15 @@
 
   .list{padding:72px var(--pad) 72px;background:var(--panel);
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .cols{display:grid;grid-template-columns:1.35fr 1fr;border-top:1px solid var(--hair)}
-  .col{padding:30px 46px 0 0}
-  .col:first-child{border-right:1px solid var(--hair)}
-  .col:last-child{padding:30px 0 0 46px}
+  .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+  .col{background:#fff;border:1px solid var(--hair);padding:30px 34px 10px}
+  .col:last-child{background:#F7F9F9;margin-top:34px}
   .col .eb{margin-bottom:22px}
   ol.offers{list-style:none;margin:0;padding:0}
   ol.offers li{display:grid;grid-template-columns:40px 1fr;gap:0 16px;
     padding:22px 0;border-top:1px solid var(--hair)}
-  ol.offers li:first-child{border-top:0;padding-top:4px}
+  ol.offers li:first-child{border-top:0;padding-top:0}
+  ol.offers li:last-child{padding-bottom:22px}
   .n{font-size:12px;color:var(--accent);padding-top:7px;font-weight:400}
   .t2{font-size:20px;font-weight:400}
   .d{grid-column:2;font-size:15px;color:var(--muted);margin-top:7px}
@@ -128,7 +134,10 @@
     .col,.col:last-child{padding:28px 0 0}
     .col:first-child{border-right:0;border-bottom:1px solid var(--hair);padding-bottom:28px}
     ol.offers li{grid-template-columns:34px 1fr}
-    .about img{width:100%;height:300px}
+    .about img{float:none;width:100%;height:280px;margin:0 0 20px}
+    .cols{grid-template-columns:1fr;gap:20px}
+    .col:last-child{margin-top:0}
+    .suit img{height:240px}
     .bar nav{display:none}
   }
 </style>
@@ -153,6 +162,8 @@
   <div>
     <p class="eb">If you manage a team</p>
     <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
+    <figure class="suit"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes"></figure>
+    <p class="cap">Berlin, on the way to work. He is fine. He said so.</p>
   </div>
   <div>
     <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
@@ -163,14 +174,12 @@
 
 <section class="about" id="about">
   <div class="top">
-    <div>
       <p class="eb">About me</p>
       <h2>I needed this myself, first.</h2>
+      <img src="about-liraz.jpeg" alt="Liraz Axelrad">
       <p>I'm Liraz. I live in Berlin, I've worked as a product manager for more than twenty years, and I've been practicing Buddhist meditation since long before I had any intention of teaching it.</p>
       <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something. I spent years disagreeing with him, and then years learning what he meant.</p>
       <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, walk the city daily, and lived in India for three years.</p>
-    </div>
-    <img src="about-liraz.jpeg" alt="Liraz Axelrad">
   </div>
   <div class="proof">
     <p class="lead">I know what that costs. I've done it longer than most.</p>
@@ -218,7 +227,8 @@
   </div>
 </section>
 
-<div class="pause"><img src="img/wide/IMG_4753.webp" alt="A shop window in Berlin"></div>
+<figure class="pause"><img src="img/wide/IMG_4753.webp" alt="A shop window in Berlin">
+  <figcaption>A shop window on my street. Everyone standing to attention, nobody breathing.</figcaption></figure>
 
 <section class="contact" id="contact">
   <p class="eb">Get in touch</p>
