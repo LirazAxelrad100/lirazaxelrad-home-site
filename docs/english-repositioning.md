@@ -104,3 +104,17 @@ She asked for bolder and more colourful several times, and every bolder answer w
 ⚠️ **The colour question is still open and is the one thing repeated guessing has not solved.** She was asked for one or two reference sites whose look she likes and had not sent them when the session paused. **Ask for a reference before inventing a ninth palette.**
 
 **Nothing is built in Astro.** These are standalone files in `design/`, which is never built into the site.
+
+### The palette, settled 2026-12-18
+
+**Off-white `#FBFAF7` with a clay accent `#B0533A`.** Ink `#2A2724`, muted `#67625B`, hairline `#E8E3DA`, warm sand panel `#F2EBE3`, cards white, accent hover `#8E4129`.
+
+How it was settled matters, because nothing else that day worked: she stopped the search for a look and asked for **the same page, colour only, switched live**. `design/english-2026/palette-switch.html` is that page, with her four candidates on a bar at the foot: this one, the Hebrew site's warm paper and navy, the current English site's cream and burnt orange, and the grey Harbour it replaces. ⚠️ **If the colour is ever reopened, reach for that file, not a fresh set of mockups.** Eight abstract palettes in a stripped-down layout told her nothing; the real page with one variable told her at once.
+
+- **Why this one.** Her three words were clear, reading-friendly and warm. The cream is warm but it is the exact background she said she can no longer look at; Harbour is clear and cold; the Hebrew navy is arguably the best-looking of the four. It lost on identity, not on looks: choosing it makes the two sites siblings, which she had explicitly left open, and she may put English on a different address. ⚠️ **That is a decision to put to her, not one to make.**
+- **It also leaves her photographs alone.** The saris and the shop window carry strong colour; a yellow ground pulls everything towards it. This matters more here than on the Hebrew site, where the photographs are mostly grey Berlin.
+- ⚠️ **Off-white sits close to Harbour in lightness, so it only works if the accent does real work.** A short clay rule opens every section (which also answers her older complaint that a reader cannot tell where one part ends), and the marks, the booking chips, the pull quote, the buttons and the sand bands all carry it. **Reduce the clay to three buttons and the page goes straight back to the verdict of boring.**
+
+**The two offer boxes are both white, capped by a 3px clay bar.** ⚠️ The second box used to be tinted; she disliked it, and there is a second reason not to restore it: a tinted box beside a white one says the one-to-one offers are a lesser class of thing. The boxes are defined by their edge, not their fill.
+
+**Each offer row carries a small hand-drawn SVG mark**, and each means something: a speaker for the talk, **eight dots for the eight weeks of MBSR**, a repeating beat for the weekly sessions, a dot with a dashed line continuing for starting or keeping going, two points joined for mentoring, an open book for the reading group. ⚠️ **Drawn, not taken from an icon set** — a row of stock icons is one of the things that makes a page look like every other page, and no icon set can say "eight weeks" with eight dots.
