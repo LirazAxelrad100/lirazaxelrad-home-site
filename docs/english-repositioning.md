@@ -124,7 +124,9 @@ She asked for bolder and more colourful several times, and every bolder answer w
 
 **Nothing is built in Astro.** These are standalone files in `design/`, which is never built into the site.
 
-### The palette, settled 2026-12-18
+### The palette, settled 2026-12-18, OVERTURNED 2026-12-20
+
+⚠️ **This section is kept for the method, not the colours. The colours below are dead.** See "The palette, really settled" further down.
 
 **Off-white `#FBFAF7` with a clay accent `#B0533A`.** Ink `#2A2724`, muted `#67625B`, hairline `#E8E3DA`, warm sand panel `#F2EBE3`, cards white, accent hover `#8E4129`.
 
@@ -284,3 +286,36 @@ It helped me. I stayed on the job and progressed further up the ladder. This is 
 - ⚠️ **The fallback matters.** If she is away for the whole window the cut would leave an empty list under a lead saying "pick a time", which reads as broken rather than as busy, so an empty window falls back to the first two day groups.
 - The link carries the `underline` class, which both locales' restyling rules exclude, so it stays a link rather than becoming a slot chip.
 - `moreDates` in `BookingContent` is **optional**, and without it the link never renders even when days are hidden.
+
+---
+
+## The palette, really settled 2026-12-20
+
+**Ground `#f7f8f9`, second surface `#e9edf2`, hairline `#d8dfe8`, accent navy `#1f3a5c`, hover `#16293f`, ink `#222a33`, muted `#5e6873`, cards white.** The contact band is `#16293f` with a lifted `#9dc0e3` for anything clickable on it.
+
+**Why the clay died.** It had been settled two days earlier on `palette-switch.html` and looked right there. Seen on the finished Astro page it did not: *"something less common, like the hebrew site maybe, not the sand brownish like all sites made by claude"*, then *"tired of those, show me options without them"*. ⚠️ **The lesson is about the test, not the colour.** A mockup page with placeholder copy is not the real page. The palette only failed once her own words, her own photographs and the real offer boxes were under it. **Settle colour on the finished page, not on the way to it.**
+
+**How this one was settled.** Her method a third time: the real page, one variable, a switcher at the foot. Five alternatives, all cool or neutral, no beige anywhere: navy, stone green, slate violet, oxblood, and the whole page dark.
+
+**What lost, and why it matters more than what won:**
+
+- ⚠️ **Stone green was a genuine contender and lost on POSITIONING, not looks.** Green signals meditation, and her line leads with the twenty years in product: the credibility comes from the working half and the meditation is the surprise. Green sells the wrong half, and sells it into the more crowded market. **Do not re-propose it as "the warmer option".**
+- ⚠️ **The whole-dark page was the one she was drawn to** ("i like the dark because it's different but maybe i am losing focus") and was argued down on four counts: her photographs are pale, so each one glows out of a dark ground and the page becomes a row of lightboxes; it undoes her own decision from the same day that contact is the ONE dark band, which only works because the page around it is pale; dark reads as tech product against a page about meeting pressure; and her About is five paragraphs of personal prose, the worst thing to read on dark. **"Different" was never the goal — "not machine-made" was.** Dark personal sites are a different cliché, not an escape from one. If she asks again, it is a real project: the contact band needs its own new colour, the photographs need a darkening treatment, and the accent needs testing against her pictures.
+- **Navy won on identity.** It is the Hebrew site's own accent, so a visitor who sees both pages sees one person, and it is the colour of the working world rather than of wellness.
+
+⚠️ **Warm paper is now a dead end for English, permanently.** She has named it twice as the thing that makes a page look machine-made. Hebrew keeps its warm paper and its navy; English is the cold one. The two sites share the accent, not the ground.
+
+## The credential boxes under About, settled 2026-12-20
+
+**Two panels in the second surface, each capped by a 3px accent bar, no visual inside.**
+
+Her complaint was that the section was not interesting or eye-catching, and she asked about borders, a background, or a visual per box. The borders and the background worked. ⚠️ **Four visuals were built and rejected in one sitting:**
+
+1. A drawn mark over each heading at 26px: *"adds nothing, it's too small and placed without correlation to the text"*.
+2. The same mark beside the text at 44px: *"same issue, now it's on the side... also it very generic"*.
+3. Two of her own photographs, square, beside the text at 76px, sized to three lines as she asked: *"no this is wired"*.
+4. A meditation cushion and a tool icon, which she proposed herself and which were argued down before building: they are the stock images of those two worlds and would have failed exactly as the drawings did.
+
+⚠️ **The conclusion is structural: the weight has to come from the BOX.** Two hairline columns could not carry the section whatever was placed beside the words. ⚠️ **Also still true: no big accent numerals over small labels.** "20" and "15" set large is the obvious move and it is the SaaS stat row that was cut from this section at the design stage.
+
+**One real bug came out of it.** The round-portrait rule was written `.en-about img`, which is every image in the section, so the credential photographs were floated right and clipped to circles, coming out as tall ovals outside their own grid column. It is `.en-about-top > img` now. **The section also had zero bottom padding** — invisible while it ended in a small text link, obvious the moment the boxes had a fill, because their edge sat flush on the photograph band below. It is 56px.

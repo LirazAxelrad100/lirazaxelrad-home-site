@@ -89,22 +89,36 @@
  * page with one variable told her in minutes.
  */
 :root[data-palette="en2026"] {
-  --color-bg: #fbfaf7;
+  /*
+   * ⚠️ Cool, not warm. This was off-white and clay, settled on a mockup and
+   * then rejected on the real page 2026-12-20: "not the sand brownish like
+   * all sites made by claude", "tired of those". Navy, stone green, slate
+   * violet, oxblood and a fully dark page were compared live; navy won.
+   *
+   * ⚠️ Do not reintroduce beige, sand, clay or brown here. She has named warm
+   * paper twice as the thing that makes a page look machine-made. The Hebrew
+   * site keeps its warm paper; English is deliberately the cold one.
+   *
+   * The accent is the Hebrew site's own navy, so the two languages read as
+   * one person. Green was the runner-up and was dropped because it signals
+   * meditation, while her positioning leads with the twenty years in product.
+   */
+  --color-bg: #f7f8f9;
   --color-surface: #ffffff;
-  --color-panel: #f2ebe3; /* warm sand band */
-  --color-border: #e8e3da;
-  --color-panel-divider: #e8e3da;
+  --color-panel: #e9edf2; /* cool second surface */
+  --color-border: #d8dfe8;
+  --color-panel-divider: #d8dfe8;
 
-  --color-accent: #b0533a; /* clay: everything clickable */
-  --color-accent-hover: #8e4129;
+  --color-accent: #1f3a5c; /* navy: everything clickable */
+  --color-accent-hover: #16293f;
 
-  --color-text-primary: #2a2724;
-  --color-text-body: #2a2724;
-  --color-text-body-soft: #67625b;
-  --color-text-muted: #67625b;
-  --color-text-muted-soft: #67625b;
-  --color-text-faint: #8d877f;
-  --color-label: #b0533a;
+  --color-text-primary: #222a33;
+  --color-text-body: #222a33;
+  --color-text-body-soft: #5e6873;
+  --color-text-muted: #5e6873;
+  --color-text-muted-soft: #5e6873;
+  --color-text-faint: #868f9a;
+  --color-label: #1f3a5c;
 
   /*
    * Rubik throughout, one family at three weights. The shared React forms ask
@@ -824,7 +838,14 @@ body {
  * readers: only the band above is flagged for the manager.
  */
 .en-about {
-  padding: 80px var(--en-pad) 0;
+  /*
+   * ⚠️ The bottom padding is NOT in the mockup, which had zero. It did not
+   * show there because the section ended in a small text link, but the
+   * credential boxes' own bottom edge then sat exactly on the photograph band
+   * below with no gap at all. Every other band on this page is padded on both
+   * sides of its content.
+   */
+  padding: 80px var(--en-pad) 56px;
 }
 
 /*
@@ -861,7 +882,14 @@ body {
  * white rim left. shape-outside wraps the prose round the curve rather than
  * round the box.
  */
-.en-about img {
+/*
+ * ⚠️ The child combinator is load-bearing. This was `.en-about img`, which is
+ * every image anywhere in the section, so when the credential boxes below
+ * gained a photograph each they were floated right and clipped to a circle,
+ * coming out as tall ovals outside their own grid column. Only the portrait
+ * is a direct child of `.en-about-top`.
+ */
+.en-about-top > img {
   float: right;
   width: 300px;
   height: 300px;
@@ -903,27 +931,40 @@ body {
   margin: 0 0 34px;
 }
 
-/* ⚠️ Two plain columns divided by hairlines, NOT a stat row. Big accent
-   numerals over small labels is SaaS marketing furniture. */
+/*
+ * Two sand boxes, each capped by a clay bar. Chosen live against the plain
+ * hairline columns this started as and against the clay bar alone, 2026-12-20.
+ *
+ * ⚠️ NOT a stat row. Big accent numerals over small labels was removed from
+ * this section once already: it is SaaS marketing furniture.
+ *
+ * ⚠️ NO VISUAL INSIDE THE BOX. Four were built and rejected in one sitting: a
+ * drawn mark over the heading at 26px ("adds nothing, too small, placed
+ * without correlation to the text"), the same mark beside the text at 44px
+ * ("same issue... very generic"), and two of her own square photographs beside
+ * the text at 76px ("this is weird"). A meditation cushion and a tool icon
+ * came up and were argued down: they are the stock images of those two worlds
+ * and would have failed the same way. The lesson is that the weight has to
+ * come from the BOX. Hairline columns could not carry the section whatever was
+ * put beside the words.
+ *
+ * This matters more than it looks. The design doc records that if the page
+ * feels like it is not selling, the credentials are too quiet, not the
+ * pictures. This section IS that.
+ */
 .en-proof-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid var(--color-border);
+  gap: 24px;
 }
 
 .en-proof-cell {
-  padding: 24px 30px 0 0;
-  border-right: 1px solid var(--color-border);
+  padding: 26px 28px 24px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
   display: flex;
   flex-direction: column;
-}
-
-.en-proof-cell:not(:first-child) {
-  padding-left: 30px;
-}
-
-.en-proof-cell:last-child {
-  border-right: 0;
 }
 
 .en-proof-cell h3 {
@@ -943,7 +984,7 @@ body {
 .en-proof-more {
   margin-top: auto;
   padding-top: 16px;
-  padding-bottom: 4px;
+  padding-bottom: 0;
 }
 
 .en-proof-more a {
@@ -1126,7 +1167,7 @@ body {
    * about a whole-page dark DIRECTION in a different palette. One closing band
    * is a different question, and it was put to her as one.
    */
-  background: #2a2724;
+  background: #16293f;
   /*
    * ⚠️ `color` as well as the variables below. `.en-home` higher up already
    * resolved var(--color-text-primary) to the dark ink and the heading
@@ -1137,19 +1178,19 @@ body {
    * these redefinitions apply to this element too, so the var would resolve to
    * the new light value and the band would come out off-white.
    */
-  color: #fbfaf7;
-  --color-text-primary: #fbfaf7;
-  --color-text-muted: #c4bdb4;
-  /* The clay has to lift to stay legible on dark. */
-  --color-accent: #e08c6e;
-  --color-border: #4a443e;
+  color: #f4f7fa;
+  --color-text-primary: #f4f7fa;
+  --color-text-muted: #aebccd;
+  /* The navy has to lift right off itself to stay legible on the band. */
+  --color-accent: #9dc0e3;
+  --color-border: #33475f;
   /* Chips and fields read as outlines rather than as white blocks. */
   --color-surface: transparent;
 }
 
-/* The lifted clay is pale, so the button's own label goes dark on it. */
+/* The lifted blue is pale, so the button's own label goes dark on it. */
 .en-contact button[type="submit"] {
-  color: #2a2724;
+  color: #16293f;
 }
 
 .en-contact h2 {
@@ -1314,13 +1355,7 @@ body {
   }
 
   .en-proof-cell {
-    border-right: 0;
-    border-bottom: 1px solid var(--color-border);
-    padding: 20px 0;
-  }
-
-  .en-proof-cell:not(:first-child) {
-    padding-left: 0;
+    padding: 22px 22px 20px;
   }
 
   /* subgrid has nothing to align to once the columns stack. */
@@ -1350,7 +1385,7 @@ body {
     border-bottom: 1px solid var(--color-border);
   }
 
-  .en-about img {
+  .en-about-top > img {
     float: none;
     /* 300px leaves almost no gutter at 375px, so the portrait goes back to
        its smaller size once it is centred on its own line. */
@@ -1366,3 +1401,4 @@ body {
     display: none;
   }
 }
+
