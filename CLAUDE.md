@@ -259,7 +259,17 @@ Liraz saw 134 of 271 weekly page views on `/404`, 92% bounce, traffic from count
 
 ## What's next
 
-**Nothing is outstanding on Hebrew**, which is finished. **English is built and unpushed**: the one-pager works, every word on it except About is still a placeholder she will rewrite in `src/data/en-home.ts`, and `/en/about` and `/en/writing` have no decision yet. See the repositioning doc.
+**Nothing is outstanding on Hebrew**, which is finished. **English is built and unpushed**: the one-pager works and every word on it except About is still a placeholder she will rewrite in `src/data/en-home.ts`. See the repositioning doc.
+
+**The next English job, agreed 2026-12-20: redesign `/en/pm` and `/en/meditation` in the new design.** They are the last two English pages that matter and the only two still wearing `legacy`.
+
+⚠️ **Three pages are then DELETED, and only then: `/en/contact`, `/en/about`, `/en/writing`.** Her decision, 2026-12-20, with the sequencing explicit: *"let's kill them only after this new one is ready"*. The one-pager carries About in its own section and booking and the message form inline, so a separate English contact page is a second place saying the same thing.
+- ⚠️ **They need 308 redirects in `astro.config.mjs`, not just deletion.** `/en/about` and `/en/writing` are indexed. `/en/contact` → `/en#contact`, the other two → `/en`. A deleted page that 404s throws away whatever standing it has.
+- ⚠️ **The Hebrew `הגירה` and `ברלין` pages still point at the unlisted English pages with `hreflang`** — check what else links to any of the three before removing them.
+
+**The legacy cleanup lands in the same commit as the redesign**: the `legacy` palette block in `global.css`, the fallback in `HtmlShell.astro`, and `BaseLayout`, `Header`, `Footer`, `MenuItemContent` and `ContactContent`. They exist only to serve these pages. ⚠️ **All together, or the build breaks.**
+
+**Copy is hers.** Build the structure with the existing text as placeholder, the way the homepage was done; she rewrites in place afterwards without touching layout.
 
 Two things to glance at, neither a task:
 
