@@ -50,7 +50,6 @@ const { section, booking, contact } = Astro.props;
       />
     </div>
     <div>
-      <p class="en-contact-lead">{section.messageLead}</p>
       <ContactForm client:visible labels={contact.formLabels} />
     </div>
   </div>

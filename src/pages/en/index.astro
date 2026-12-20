@@ -21,6 +21,7 @@ import EnNav from "../../components/en/EnNav.astro";
 import EnFooter from "../../components/en/EnFooter.astro";
 import WidePhoto from "../../components/en/WidePhoto.astro";
 import OfferMark from "../../components/en/OfferMark.astro";
+import EnMark from "../../components/en/EnMark.astro";
 import EnContact from "../../components/en/EnContact.astro";
 import { en } from "../../data/site.en";
 import { enHome, enHomeBooking, enHomeContact } from "../../data/en-home";
@@ -116,8 +117,13 @@ const ladders = [offers.companies, offers.individuals];
           {
             about.credentials.map((c) => (
               <div class="en-proof-cell">
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
+                <div class="en-proof-head">
+                  <EnMark />
+                  <div>
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </div>
+                </div>
                 <p class="en-proof-more">
                   <a href={c.href}>{c.linkLabel}</a>
                 </p>

@@ -307,7 +307,9 @@ It helped me. I stayed on the job and progressed further up the ladder. This is 
 
 ## The credential boxes under About, settled 2026-12-20
 
-**Two panels in the second surface, each capped by a 3px accent bar, no visual inside.**
+**Two mirrored boxes, each capped by a 3px accent bar, each carrying the site's own mark: one empty, one full.**
+
+⚠️ **This heading used to read "no visual inside".** That was true for one afternoon and is the most-reversed line in this document, so what follows is the whole sequence rather than just the answer.
 
 Her complaint was that the section was not interesting or eye-catching, and she asked about borders, a background, or a visual per box. The borders and the background worked. ⚠️ **Four visuals were built and rejected in one sitting:**
 
@@ -319,3 +321,18 @@ Her complaint was that the section was not interesting or eye-catching, and she 
 ⚠️ **The conclusion is structural: the weight has to come from the BOX.** Two hairline columns could not carry the section whatever was placed beside the words. ⚠️ **Also still true: no big accent numerals over small labels.** "20" and "15" set large is the obvious move and it is the SaaS stat row that was cut from this section at the design stage.
 
 **One real bug came out of it.** The round-portrait rule was written `.en-about img`, which is every image in the section, so the credential photographs were floated right and clipped to circles, coming out as tall ovals outside their own grid column. It is `.en-about-top > img` now. **The section also had zero bottom padding** — invisible while it ended in a small text link, obvious the moment the boxes had a fill, because their edge sat flush on the photograph band below. It is 56px.
+
+
+## How the mark finally got in, 2026-12-20
+
+Four visuals had already been refused in these boxes (above), and the conclusion written down at the time was that the weight had to come from the box, not from anything put inside it. That conclusion was right about those four and wrong as a general rule. What changed it:
+
+**It was her idea, and it was the site's own mark.** *"we have the site icon (that is the icon used in the tab) maybe we use that hear as thumbnail, in the size of the text (title and text)"*. Every rejected visual had been a drawing invented for the section or a photograph chosen for it. The tab icon is neither: it already stands for the site, so it is recognised rather than interpreted.
+
+**It was sized to the copy, not to a number.** The earlier attempts were 26px, 44px and 76px, and all three read as something dropped beside the words. Stretching the mark to the exact height of the title and body is what made it look placed rather than added. ⚠️ **If this is ever rebuilt, do not substitute a fixed px size.** That single difference is most of why this one survived.
+
+**Two identical marks were still not enough.** Shown the first version, she said she could not tell and needed to live with it. The honest objection at that point was that the same mark twice carries no information: it does not say which box is product and which is practice, so it is texture. She solved it herself in two messages: *"maybe we try the color change we have with the background and the rules there? one dark one bright?"*, then *"one full one empty? (just this border)"*. The mark now mirrors its own box, so it repeats the signal the fill and the cap already make instead of introducing an unrelated one. Her verdict: *"i like it, it pull the eye there and makes it more interesting"*.
+
+**The alignment mattered as much as the mark.** *"the link in both items need to be in the same spot and the text take the same area, when it's not aligned in disturbes the eye"*. The two boxes are now locked together with `subgrid`, the same mechanism holding the offer ladders below, so the longer block of copy sets the height for both and the two links share a row line. She intends to even the two texts up by hand; the layout no longer depends on her getting that exact.
+
+**The general lesson, replacing the earlier one:** a visual in this section works if it is already hers, if its size is derived from the copy rather than chosen, and if the two boxes differ. Anything failing one of those three has been tried and refused.

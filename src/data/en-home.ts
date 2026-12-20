@@ -211,10 +211,7 @@ export const enHome: EnHomeContent = {
 
   contactSection: {
     eyebrow: "Get in touch",
-    heading: "Let's talk for half an hour.",
-    bookingLead:
-      "Pick a time that suits you. I confirm every request personally, so you'll hear back from me rather than get an automatic booking.",
-    messageLead: "Or send a message and I'll reply by email.",
+    heading: "Let's talk. Pick a time slot that suits you or send me a message.",
   },
 };
 
@@ -227,9 +224,11 @@ export const enHome: EnHomeContent = {
 export const enHomeBooking: BookingContent = {
   tabBook: "Book a call",
   tabWrite: "Send a message",
-  // The lead above the slot list, so it is edited in one place beside the
-  // message form's. BookingPicker drops it once a time is chosen.
-  intro: enHome.contactSection.bookingLead,
+  // ⚠️ Deliberately empty: the section heading above the two columns says it
+  // for both of them, so a lead over the slot list only repeats it. Her call,
+  // 2026-12-20: "to much lines fonts and text". BookingPicker renders no
+  // paragraph at all for "".
+  intro: "",
   loading: "Loading available times…",
   noSlots:
     "No open times just now. Send me a message instead and we'll find one.",

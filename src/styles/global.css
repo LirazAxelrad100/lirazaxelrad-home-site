@@ -969,9 +969,25 @@ body {
  * feels like it is not selling, the credentials are too quiet, not the
  * pictures. This section IS that.
  */
+/*
+ * ⚠️ `subgrid` is what keeps the two boxes aligned to each other, exactly as
+ * it does on the offer ladders below. Two rows: the title-and-body block, then
+ * the "More on..." link. Both cells span both rows and inherit the row lines,
+ * so the taller block of copy sets the height for BOTH and the two links start
+ * on the same line whatever the copy does.
+ *
+ * Her call, 2026-12-20: "the link in both items need to be in the same spot
+ * and the text take the same area, when it's not aligned in disturbes the
+ * eye". She also intends to even the two blocks of copy up by hand; this means
+ * the layout no longer depends on her getting that exact.
+ *
+ * ⚠️ It also makes the two marks the same size, because each stretches to the
+ * shared row height rather than to its own cell's copy.
+ */
 .en-proof-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto;
   gap: 24px;
 }
 
@@ -995,16 +1011,92 @@ body {
 .en-proof-cell {
   padding: 26px 28px 24px;
   background: transparent;
+  /*
+   * ⚠️ The transparent 1px border is load-bearing, not a leftover. The filled
+   * box beside this one carries a real 1px border, and without a matching
+   * invisible one here the two cells have different box metrics and every row
+   * in them sits 1px out, which is visible where the subgrid promises they
+   * line up.
+   */
+  border: 1px solid transparent;
   border-top: 3px solid
     color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  align-content: start;
+  /*
+   * ⚠️ The mark mirrors its own box: EMPTY here, where the box has no fill,
+   * and solid in the box that does. Her call, 2026-12-20, after seeing two
+   * identical discs: "one full one empty? (just this border)". Two identical
+   * marks carried no information and read as texture; one full and one empty
+   * amplifies the signal the boxes already make instead of adding a second,
+   * unrelated one.
+   *
+   * ⚠️ Fill and ring move TOGETHER. The empty mark is navy on the page ground,
+   * so its ring has to be navy too; the full one is a navy disc, so its ring
+   * has to be the surface white or it disappears. Set one without the other
+   * and you get a navy ring on navy, or a white one on nothing.
+   *
+   * ⚠️ These and the `background` on the same box have to stay in step. Flip
+   * which box is filled and these two have to flip with it.
+   */
+  --en-mark-fill: none;
+  --en-mark-ring: var(--color-accent);
 }
 
 .en-proof-cell:last-child {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-accent);
+  --en-mark-fill: var(--color-accent);
+  --en-mark-ring: var(--color-surface);
+}
+
+/*
+ * ⚠️ The mark's height IS the height of the title and body beside it, and that
+ * is the whole idea: `align-self: stretch` takes the flex line's height,
+ * `aspect-ratio: 1` turns it into a square. Her instruction, 2026-12-20: "in
+ * the size of the text (title and text)". Give it a fixed px size and it stops
+ * tracking the copy, which is exactly what made the earlier attempts here read
+ * as decoration dropped beside the words.
+ *
+ * ⚠️ This is why the title and body are wrapped in `.en-proof-head` and the
+ * "More on..." link is NOT inside it: the link is pushed to the foot of the
+ * cell, so including it would make the mark the height of the whole box.
+ *
+ * ⚠️ Four visuals were refused in this exact place (see the note above the
+ * row). This one is HERS and is different in kind: it is the site's own mark,
+ * the browser-tab icon, not a drawing invented for the section and not a
+ * photograph. If it goes, delete `EnMark.astro` with it unless something else
+ * has started using it.
+ *
+ * She said she will even the two blocks of copy up so both marks come out the
+ * same size. Until she does they differ by a line or two, and that is the copy
+ * talking, not a bug.
+ */
+.en-proof-head {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.en-mark circle:first-child {
+  fill: var(--en-mark-fill, var(--color-accent));
+  stroke: var(--color-accent);
+}
+
+.en-mark circle + circle {
+  stroke: var(--en-mark-ring, var(--color-surface));
+}
+
+.en-mark {
+  flex: none;
+  align-self: stretch;
+  aspect-ratio: 1;
+  height: auto;
+  /* Never taller than a short block of copy would justify. */
+  max-height: 104px;
 }
 
 .en-proof-cell h3 {
@@ -1020,11 +1112,17 @@ body {
   color: var(--color-text-muted);
 }
 
-/* Pushed to the foot of the cell, so both links sit on one line. */
+/*
+ * ⚠️ No `margin-top: auto` any more. The link is the subgrid's second row, so
+ * it is placed by the row line the two cells share rather than pushed to the
+ * foot of its own box. Pushing it was what let the two drift apart when one
+ * block of copy ran a line longer.
+ */
 .en-proof-more {
-  margin-top: auto;
+  align-self: end;
   padding-top: 16px;
   padding-bottom: 0;
+  margin: 0;
 }
 
 .en-proof-more a {
@@ -1290,33 +1388,59 @@ body {
   color: var(--color-accent);
 }
 
+/*
+ * ⚠️ The message form is COMPACT here, tighter than the same component is on
+ * the Hebrew contact page, and all of it is done from outside. Her call,
+ * 2026-12-20: "to much lines fonts and text", then "make the form a little
+ * more compact as well". Four labelled fields on a dark band read as a wall
+ * unless the rows are pulled in.
+ *
+ * ⚠️ ContactForm's OWN Tailwind spacing is what these two rules override:
+ * `gap-[18px]` between field groups and `gap-1.5` from a label to its field.
+ * If that component is ever re-spaced, these two numbers are what stops
+ * matching. Nothing in the React was touched, so Hebrew is unchanged.
+ */
+.en-contact form {
+  gap: 12px;
+}
+
+.en-contact form > div {
+  gap: 4px;
+}
+
 /* ⚠️ Square. No rounded corners anywhere on this page. */
 .en-contact input,
 .en-contact select,
 .en-contact textarea {
-  min-height: 46px;
-  padding: 12px 14px;
+  min-height: 40px;
+  padding: 9px 12px;
   border: 1px solid var(--color-border);
   border-radius: 0;
   background: var(--color-surface);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 300;
   color: var(--color-text-primary);
 }
 
+/*
+ * ⚠️ `height` as well as `min-height`: the textarea carries rows={5}, which
+ * sets its height in lines and wins over a min-height alone. `resize-y` still
+ * lets a visitor who needs more room drag it open.
+ */
 .en-contact textarea {
-  min-height: 96px;
+  min-height: 76px;
+  height: 76px;
 }
 
 .en-contact label {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 
 /* Colour comes from the dark-band rule at the top of this section. */
 .en-contact button[type="submit"] {
-  min-height: 46px;
-  padding: 0 26px;
+  min-height: 40px;
+  padding: 0 22px;
   border-radius: 0;
   background: var(--color-accent);
   font-size: 14.5px;
@@ -1396,12 +1520,37 @@ body {
     gap: 28px;
   }
 
+  /* Stacked, there is no second column to align to, and inherited row lines
+     would only pad a short box out to a tall one's height. */
   .en-proof-row {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .en-proof-cell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .en-proof-more {
+    margin-top: auto;
   }
 
   .en-proof-cell {
     padding: 22px 22px 20px;
+  }
+
+  /* Stacked, the copy runs to five or six lines and a square that tall would
+     be the loudest thing on the page. Fixed, and top-aligned to the heading. */
+  .en-proof-head {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .en-mark {
+    align-self: flex-start;
+    width: 54px;
+    max-height: none;
   }
 
   /* subgrid has nothing to align to once the columns stack. */

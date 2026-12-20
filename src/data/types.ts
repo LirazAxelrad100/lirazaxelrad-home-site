@@ -323,7 +323,5 @@ export interface EnHomeContent {
   contactSection: {
     eyebrow: string;
     heading: string;
-    bookingLead: string;
-    messageLead: string;
   };
 }

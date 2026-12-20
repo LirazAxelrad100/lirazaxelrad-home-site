@@ -155,7 +155,12 @@ export function BookingPicker({
   if (selected === null) {
     return (
       <div>
-        <p className="m-0 mb-1 text-[15px] leading-[1.7] text-text-muted">{labels.intro}</p>
+        {/* An empty `intro` renders nothing at all. The English one-pager
+            says it in the heading instead and passes "". Hebrew passes a
+            real line and is unchanged. */}
+        {labels.intro ? (
+          <p className="m-0 mb-1 text-[15px] leading-[1.7] text-text-muted">{labels.intro}</p>
+        ) : null}
         <p className="m-0 mb-6 text-[13px] text-text-muted-soft">{labels.timeZoneNote.replace("{zone}", zone)}</p>
         <div className="flex flex-col gap-6">
           {visibleDays.map(([iso, daySlots]) => (
