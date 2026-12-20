@@ -28,6 +28,7 @@ Christopher said some things that I don’t remember, and then, at the end, he s
 I rebelled internally. I don’t want to change, I thought. And if I do change, I don’t want it to be because things are difficult for me, I thought, because I can’t handle them. That’s not wisdom, I thought. I want both, I thought. I want to work in high-tech and feel at ease. Or, at the very least, I thought, I want to stop waking up at four in the morning arguing with my boss in my head. At least that. For many years, part of my motivation for practicing was to deal better with the pressures of work.
 
 In November of that same year, a little over six months after my first retreat, I left Israel and moved to Berlin. I continued practicing. And my practice grew and expanded and deepened and spread through me like a wildflower garden growing inside my heart.
+
 At some point, in order to deepen my practice, I trained as an MBSR teacher, and I am now a certified teacher. I taught the MBSR course in Hebrew and English at a studio in Prenzlauer Berg. I have led guided meditations at my last three workplaces. I facilitate a reading and practice group around the Satipatthana Sutta. I love practicing, and I want practice to fill every part of my life.
 
 I offer individuals and groups a framework, guidance and support to begin practicing, to continue practicing, and to make practice part of their lives.
