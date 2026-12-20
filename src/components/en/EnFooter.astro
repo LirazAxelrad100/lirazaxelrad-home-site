@@ -1,0 +1,45 @@
+---
+/*
+ * The English one-pager's footer: copyright, the three marks, the Hebrew site.
+ *
+ * The social links are logos rather than words, from the same SocialIcon the
+ * Hebrew footer uses. Three glyphs read as one group; three network names
+ * would compete with the language switch, which is the one link down here
+ * that matters.
+ *
+ * ⚠️ BASELINE, not center, and the marks are 11px, which is the LETTER height
+ * of the 14px words beside them, not their font size. Both halves of that are
+ * load-bearing: centring the boxes drops the logos ~3.5px below the line the
+ * letters sit on, and a mark set to 14px stands proud of the ascenders.
+ * Change either and the row goes crooked. See SocialIcon.astro.
+ */
+import type { FooterContent } from "../../data/types";
+import SocialIcon from "../SocialIcon.astro";
+
+interface Props {
+  footer: FooterContent;
+}
+
+const { footer } = Astro.props;
+---
+
+<footer class="en-foot">
+  <span class="en-foot-copy">{footer.copyrightText}</span>
+  <span class="en-foot-socials">
+    {
+      footer.socials.map((s) => (
+        <a
+          href={s.href}
+          class="en-foot-social"
+          aria-label={s.label}
+          title={s.label}
+          target="_blank"
+          rel="noopener"
+        >
+          <SocialIcon network={s.icon} />
+        </a>
+      ))
+    }
+  </span>
+  <a class="en-foot-mirror" href={footer.mirrorHref} lang="he" dir="rtl">{footer.mirrorLabel}</a>
+</footer>

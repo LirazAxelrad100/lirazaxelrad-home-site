@@ -1,0 +1,35 @@
+---
+/*
+ * The English one-pager's bar. Sticky, hairline under it, name on the left and
+ * the booking link on the right.
+ *
+ * The anchor links are hidden below 900px rather than collapsed behind a
+ * hamburger: on a one-page site every one of them is a section the reader
+ * scrolls through anyway, so a menu would only repeat the page. The Hebrew
+ * link goes with them, which is why the footer carries it too.
+ *
+ * ⚠️ Baseline alignment, as in the Hebrew nav: `align-items: baseline` with
+ * the button pulled back to centre. See global.css.
+ */
+import type { EnHomeContent } from "../../data/types";
+
+interface Props {
+  name: string;
+  nav: EnHomeContent["nav"];
+  navCtaLabel: string;
+  navCtaHref: string;
+  mirrorHref: string;
+  mirrorLabel: string;
+}
+
+const { name, nav, navCtaLabel, navCtaHref, mirrorHref, mirrorLabel } = Astro.props;
+---
+
+<header class="en-bar">
+  <a class="en-bar-name" href="#top">{name}</a>
+  <nav class="en-bar-nav" aria-label="Sections">
+    {nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href={mirrorHref} lang="he" dir="rtl">{mirrorLabel}</a>
+  </nav>
+  <a class="en-bar-cta" href={navCtaHref}>{navCtaLabel}</a>
+</header>

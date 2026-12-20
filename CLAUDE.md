@@ -31,7 +31,9 @@ Two **independent** language versions, not translations: Hebrew (RTL) at `/`, En
 
 **The Hebrew site is finished and live.** Warm-paper palette, white nav bar and reading card, offer panels, the blog at `/posts`, the rebuilt homepage, the contact page, the newsletter and the analytics are all in production and verified there. Reviewed on her own phone 2026-11-29.
 
-⚠️ **English is deliberately frozen on the old cream palette and the old layout.** `HtmlShell.astro` sets `data-palette="legacy"` on `<html>` for English, and `global.css` has a matching block restoring every old value. The old `BaseLayout` / `Header` / `Footer` / `MenuItemContent` / `ContactContent` components exist for English only. **Delete the legacy palette block, that attribute and those components together when English is redesigned.** The repositioning plan below is still the plan of record there.
+**The English homepage is the new one-pager** (built 2026-12-20, on `main`, **not pushed**): off-white and clay at `/en`, copy in `src/data/en-home.ts`, her About prose in `src/content/en-home/about.md`, styles under `.en-*` in `global.css`, components in `src/components/en/`. Booking and the message form are the same shared React components, side by side instead of tabbed. ⚠️ **Contact is the one DARK band on the page** and the footer under it stays pale, both her call; `BookingPicker` takes an optional `daysShown` so English lists one week plus a "More dates" link while **Hebrew, which passes nothing, is unchanged**.
+
+⚠️ **Every other English page is still on the old cream palette and layout.** `HtmlShell.astro` takes a `palette` prop: `/en` passes `"en2026"`, everything else English falls back to `"legacy"`, and `global.css` has a block for each. The old `BaseLayout` / `Header` / `Footer` / `MenuItemContent` / `ContactContent` components are English-only. **`legacy` cannot go yet** — `/en/pm` and `/en/meditation` are staying by her decision and still wear it. Delete the legacy block, the fallback and those components together when they are redesigned. ⚠️ **`/en/about` and `/en/writing` still build and still return 200**, now unlinked from the homepage; whether they redirect to `/en` is **not decided**. The repositioning doc is still the plan of record for English.
 
 Sitemap is **66 URLs**; the Hebrew archive is **47 posts**.
 
@@ -255,7 +257,7 @@ Liraz saw 134 of 271 weekly page views on `/404`, 92% bounce, traffic from count
 
 ## What's next
 
-**Nothing is outstanding on Hebrew**, which is finished. English is in design: see the repositioning doc for what is settled and what is still open.
+**Nothing is outstanding on Hebrew**, which is finished. **English is built and unpushed**: the one-pager works, every word on it except About is still a placeholder she will rewrite in `src/data/en-home.ts`, and `/en/about` and `/en/writing` have no decision yet. See the repositioning doc.
 
 Two things to glance at, neither a task:
 

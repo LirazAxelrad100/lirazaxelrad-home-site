@@ -6,6 +6,15 @@ interface BookingPickerProps {
   topicOptions: ContactPageContent["formLabels"]["topicOptions"];
   topicPlaceholder: string;
   locale: "he" | "en";
+  /*
+   * Only list days within this many days from now, with a link revealing the
+   * rest. The English one-pager passes 7, because its contact section is a
+   * dark band and nine days of free times made it enormous.
+   *
+   * ⚠️ Leave it out and nothing changes: every day is listed, which is what
+   * the Hebrew contact page has always done and still does.
+   */
+  daysShown?: number;
 }
 
 interface SlotsResponse {
@@ -22,11 +31,18 @@ function visitorTimeZone() {
   }
 }
 
-export function BookingPicker({ labels, topicOptions, topicPlaceholder, locale }: BookingPickerProps) {
+export function BookingPicker({
+  labels,
+  topicOptions,
+  topicPlaceholder,
+  locale,
+  daysShown,
+}: BookingPickerProps) {
   const [slots, setSlots] = useState<number[] | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [formToken, setFormToken] = useState("");
+  const [showAllDays, setShowAllDays] = useState(false);
 
   const zone = useMemo(visitorTimeZone, []);
   const intlLocale = locale === "he" ? "he-IL" : "en-GB";
@@ -69,6 +85,22 @@ export function BookingPicker({ labels, topicOptions, topicPlaceholder, locale }
     }
     return [...grouped.entries()];
   }, [slots, zone]);
+
+  /*
+   * The days actually listed. ⚠️ The fallback matters: if she is away for the
+   * whole window, the cut would leave an empty list under a lead that says
+   * "pick a time", which reads as broken rather than as busy. In that case
+   * the first two day groups are shown instead, and the link still reveals
+   * the rest.
+   */
+  const visibleDays = useMemo(() => {
+    if (!daysShown || showAllDays) return days;
+    const cutoff = Date.now() + daysShown * 24 * 60 * 60 * 1000;
+    const withinWindow = days.filter(([, daySlots]) => daySlots[0] < cutoff);
+    return withinWindow.length > 0 ? withinWindow : days.slice(0, 2);
+  }, [days, daysShown, showAllDays]);
+
+  const hiddenDayCount = days.length - visibleDays.length;
 
   const dayLabel = (iso: string) =>
     new Intl.DateTimeFormat(intlLocale, { timeZone: zone, weekday: "long", day: "numeric", month: "long" }).format(
@@ -126,7 +158,7 @@ export function BookingPicker({ labels, topicOptions, topicPlaceholder, locale }
         <p className="m-0 mb-1 text-[15px] leading-[1.7] text-text-muted">{labels.intro}</p>
         <p className="m-0 mb-6 text-[13px] text-text-muted-soft">{labels.timeZoneNote.replace("{zone}", zone)}</p>
         <div className="flex flex-col gap-6">
-          {days.map(([iso, daySlots]) => (
+          {visibleDays.map(([iso, daySlots]) => (
             <div key={iso}>
               <h3 className="m-0 mb-2 font-rubik text-[15px] font-medium text-text-body">{dayLabel(iso)}</h3>
               <div className="flex flex-wrap gap-2">
@@ -143,6 +175,17 @@ export function BookingPicker({ labels, topicOptions, topicPlaceholder, locale }
               </div>
             </div>
           ))}
+          {/* `underline` keeps this a link rather than a slot chip: the
+              restyling rules for both locales exclude that class. */}
+          {hiddenDayCount > 0 && labels.moreDates && (
+            <button
+              type="button"
+              onClick={() => setShowAllDays(true)}
+              className="self-start border-0 bg-transparent p-0 text-[14px] text-accent underline underline-offset-2"
+            >
+              {labels.moreDates}
+            </button>
+          )}
         </div>
       </div>
     );

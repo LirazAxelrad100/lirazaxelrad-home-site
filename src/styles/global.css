@@ -67,6 +67,56 @@
   --color-text-faint: oklch(0.65 0 0);
 }
 
+/*
+ * The English one-pager, redesigned 2026-12: off-white with a clay accent.
+ *
+ * ⚠️ Not the Hebrew palette and not a variation on it. English is an
+ * independent site and she is considering a different address for it, so
+ * nothing here is justified by what Hebrew does.
+ *
+ * ⚠️ No warm cream, ever. Her verdict: "not this same yellow brownish
+ * background, I can't see it anymore." Four earlier directions all used one.
+ *
+ * ⚠️ Off-white sits close to grey in lightness, so this only works if the
+ * accent does real work: a short clay rule opens every section, and the marks,
+ * the booking chips, the pull quote, the buttons and the sand bands all carry
+ * it. Reduce the clay to three buttons and the page goes straight back to her
+ * verdict of boring.
+ *
+ * How it was settled, and the method to reach for if colour is ever reopened:
+ * design/english-2026/palette-switch.html, the real page with four candidates
+ * on a bar at the foot. Eight abstract palettes told her nothing; the real
+ * page with one variable told her in minutes.
+ */
+:root[data-palette="en2026"] {
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-panel: #f2ebe3; /* warm sand band */
+  --color-border: #e8e3da;
+  --color-panel-divider: #e8e3da;
+
+  --color-accent: #b0533a; /* clay: everything clickable */
+  --color-accent-hover: #8e4129;
+
+  --color-text-primary: #2a2724;
+  --color-text-body: #2a2724;
+  --color-text-body-soft: #67625b;
+  --color-text-muted: #67625b;
+  --color-text-muted-soft: #67625b;
+  --color-text-faint: #8d877f;
+  --color-label: #b0533a;
+
+  /*
+   * Rubik throughout, one family at three weights. The shared React forms ask
+   * for --font-heebo, so it is mapped here rather than forked into a second
+   * copy of those components.
+   */
+  --font-heebo: var(--font-rubik);
+
+  /* The side gutter every band on the page uses. */
+  --en-pad: 44px;
+}
+
 @theme inline {
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
@@ -379,7 +429,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.contact-card button:not([type="submit"]):not([aria-selected]):not(.underline):hover {
+.contact-card
+  button:not([type="submit"]):not([aria-selected]):not(.underline):hover {
   background: var(--color-accent);
   color: var(--color-surface);
 }
@@ -462,5 +513,856 @@ body {
   .prose-he p {
     font-size: 17px;
     line-height: 1.85;
+  }
+}
+
+/* ================================================================ *
+ * THE ENGLISH ONE-PAGER  (/en, redesigned 2026-12)
+ *
+ * Every class here is prefixed `en-` and only ever renders under
+ * `:root[data-palette="en2026"]`, so none of it can reach a Hebrew page or
+ * one of the English pages still on the old design.
+ *
+ * The de-templating moves matter more than the palette. She asked how to make
+ * the page "less like one more site that Claude designed", and these are the
+ * tells that were removed. ⚠️ Do not let them back in:
+ *   - NO rows of three equal cards. Both card rows became lists.
+ *   - NO pills and NO rounded corners. Square buttons, square photo edges,
+ *     hairlines instead of filled boxes and shadows.
+ *   - NO stat row. The credentials are plain columns divided by hairlines,
+ *     not big accent numerals over small labels.
+ * ================================================================ */
+
+:root[data-palette="en2026"] {
+  /* Anchor links land below the sticky bar rather than under it. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-palette="en2026"] {
+    scroll-behavior: auto;
+  }
+}
+
+.en-home {
+  font-family: var(--font-rubik);
+  font-size: 16.5px;
+  line-height: 1.62;
+  font-weight: 300;
+  color: var(--color-text-primary);
+}
+
+.en-home h1,
+.en-home h2,
+.en-home h3 {
+  font-weight: 300;
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/*
+ * ⚠️ No blanket `.en-home p { margin: 0 }` here. Tailwind's preflight already
+ * zeroes it, and that selector (class + element) outranks every single-class
+ * rule below it, so it silently ate the eyebrow's gap, the buttons' gap and
+ * the hero promise's `margin: auto` centring.
+ */
+
+/*
+ * The eyebrow over every section, and the short clay rule above it. That rule
+ * is what tells a reader where one part of the page ends, which was her own
+ * complaint about the earlier drafts, and it is most of the work the accent
+ * does on an off-white ground.
+ */
+.en-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 500;
+  margin: 0 0 28px;
+}
+
+.en-eyebrow::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 3px;
+  background: var(--color-accent);
+  margin: 0 0 14px;
+}
+
+/* ---------------------------------------------------------------- *
+ * The bar
+ * ---------------------------------------------------------------- */
+
+/*
+ * ⚠️ BASELINE, not box, as in the Hebrew nav: the name and the links sit on
+ * one line of writing. The booking link is pulled back to centre because it
+ * carries its own underline.
+ */
+.en-bar {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  padding: 22px var(--en-pad);
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.en-bar-name {
+  margin-right: auto;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.en-bar-nav {
+  display: flex;
+  gap: 22px;
+}
+
+.en-bar-nav a {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.en-bar-nav a:hover {
+  color: var(--color-text-primary);
+}
+
+.en-bar-cta {
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-accent);
+  padding-bottom: 2px;
+}
+
+.en-bar-cta:hover {
+  color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* ---------------------------------------------------------------- *
+ * The hero
+ * ---------------------------------------------------------------- */
+
+/*
+ * ⚠️ Centred, her call: once the photograph moved out of the hero, a
+ * left-aligned block left a dead area on the right. (A centred hero over a
+ * dark band with two pill buttons is the default landing page of the last few
+ * years, which is why the left-aligned version was built first. It is still at
+ * design/english-2026/onepager.html.)
+ */
+.en-hero {
+  padding: 92px var(--en-pad) 80px;
+  text-align: center;
+}
+
+.en-hero h1 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  max-width: 17ch;
+  margin: 0 auto;
+}
+
+.en-hero .en-eyebrow::before {
+  margin: 0 auto 14px;
+}
+
+.en-hero-promise {
+  margin: 36px auto 0;
+  max-width: 50ch;
+  font-size: 16.5px;
+  color: var(--color-text-muted);
+}
+
+/* The second sentence is the promise, so it is the darker of the two. */
+.en-hero-promise span {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--color-text-primary);
+}
+
+.en-hero .en-acts {
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------- *
+ * Buttons: square, and there are only two kinds
+ * ---------------------------------------------------------------- */
+
+.en-acts {
+  margin: 42px 0 0;
+  display: flex;
+  gap: 26px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.en-acts a {
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.en-btn {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 13px 22px;
+}
+
+.en-btn:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-bg);
+}
+
+.en-btn-plain {
+  color: var(--color-text-primary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 3px;
+}
+
+.en-btn-plain:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+/* ---------------------------------------------------------------- *
+ * The photograph bands
+ * ---------------------------------------------------------------- */
+
+/*
+ * ⚠️ No aspect-ratio and no object-fit here on purpose. The crop lives in the
+ * file: the first doves band was the whole portrait photograph with CSS
+ * cutting a strip out of the middle, so most of the pixels were never shown
+ * and the ones that were had been downscaled twice.
+ */
+.en-wide {
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.en-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*
+ * ⚠️ What makes a snapshot read as amateur is being treated as decoration,
+ * not the camera. The hairline above and below, one consistent crop and a dry
+ * line underneath are what make these authored rather than stock.
+ */
+.en-wide figcaption {
+  margin: 0;
+  padding: 10px var(--en-pad) 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ---------------------------------------------------------------- *
+ * The band for the person who manages a team
+ * ---------------------------------------------------------------- */
+
+.en-band {
+  padding: 66px var(--en-pad);
+  background: var(--color-panel);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 52px;
+  align-items: start;
+}
+
+/*
+ * The quote does what the photograph used to: gives the eye somewhere to land
+ * before the paragraphs. (The headless-suit picture was in this column and is
+ * out: it sat beside the paragraph about a team going quiet, so the joke
+ * landed on the person reading it. ⚠️ Do not re-propose it for this slot.)
+ */
+.en-band-quote {
+  font-size: clamp(23px, 2.6vw, 30px);
+  max-width: 23ch;
+  margin: 0;
+}
+
+/* Capped, so a 1440px screen doesn't give the paragraphs a 90-character line. */
+.en-band p {
+  max-width: 56ch;
+}
+
+.en-band p + p {
+  margin-top: 16px;
+}
+
+.en-band-pull {
+  margin-top: 26px;
+  padding-left: 18px;
+  border-left: 2px solid var(--color-accent);
+  font-weight: 400;
+}
+
+/* ---------------------------------------------------------------- *
+ * About, with the credentials under it
+ * ---------------------------------------------------------------- */
+
+/*
+ * About is third, not seventh, and merged with the credentials: the page used
+ * to answer "who is this person" twice, once high up and once as an appendix.
+ *
+ * ⚠️ Its job is killing the doubt that stops a booking, which is "does she
+ * understand my world, or is she going to be woo at me?" ⚠️ It speaks to BOTH
+ * readers: only the band above is flagged for the manager.
+ */
+.en-about {
+  padding: 80px var(--en-pad) 0;
+}
+
+/*
+ * Contains the float, so the credentials below can't ride up beside it.
+ *
+ * ⚠️ NO max-width here, and this was tried and rejected. Her own About text
+ * is longer than the mockup's placeholder, so the paragraphs below the
+ * portrait run long; an 800px cap was added to hold the measure near 80
+ * characters and she refused it on sight: "half screen is empty". She is
+ * right, and the reason is this section specifically. The credentials row
+ * directly underneath is full width, so a narrow prose column above it reads
+ * as a mistake rather than as a measure, and the portrait floated inside that
+ * narrow column stranded a second gap to its right.
+ *
+ * ⚠️ The portrait is what controls the measure here, not a cap. At 300px it
+ * shortens four of the five paragraphs and lands level with the credentials
+ * row's right edge. Shrink it back to 210 and the long-line problem returns
+ * with nothing holding the right-hand side. Do not re-propose the cap.
+ */
+.en-about-top {
+  overflow: hidden;
+}
+
+.en-about h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  max-width: 20ch;
+  margin: 0 0 24px;
+}
+
+/*
+ * ⚠️ about-liraz.jpeg is a circular crop on a PURE WHITE square, so shown as a
+ * rectangle it puts four white corners on the off-white ground. The radius
+ * clips them, and the circle in the file is inscribed exactly, so there is no
+ * white rim left. shape-outside wraps the prose round the curve rather than
+ * round the box.
+ */
+.en-about img {
+  float: right;
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  margin: 6px 0 16px 28px;
+  shape-outside: circle();
+  shape-margin: 14px;
+}
+
+/* Her own words. Unmeasured: the text runs round the portrait. */
+.en-prose p {
+  max-width: none;
+}
+
+.en-prose p + p {
+  margin-top: 16px;
+}
+
+.en-proof {
+  margin-top: 56px;
+}
+
+/*
+ * ⚠️ Her line, and it has to reach back to the hero's "showing up, every day,
+ * as new", which is now several bands up the page. The three facts below read
+ * as its evidence; in the hero it was a claim with nothing under it.
+ *
+ * ⚠️ NO max-width: she asked for it on one line, 2026-12-20. It used to be
+ * capped at 26ch, which broke it after "I've done it" and split the two
+ * sentences across lines. It is one short sentence plus one shorter one, not
+ * a paragraph, so the usual measure argument does not apply. It still wraps
+ * on a phone, which is unavoidable.
+ */
+.en-proof-lead {
+  font-size: clamp(20px, 2.2vw, 25px);
+  margin: 0 0 34px;
+}
+
+/* ⚠️ Two plain columns divided by hairlines, NOT a stat row. Big accent
+   numerals over small labels is SaaS marketing furniture. */
+.en-proof-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--color-border);
+}
+
+.en-proof-cell {
+  padding: 24px 30px 0 0;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.en-proof-cell:not(:first-child) {
+  padding-left: 30px;
+}
+
+.en-proof-cell:last-child {
+  border-right: 0;
+}
+
+.en-proof-cell h3 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+}
+
+.en-proof-cell p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+/* Pushed to the foot of the cell, so both links sit on one line. */
+.en-proof-more {
+  margin-top: auto;
+  padding-top: 16px;
+  padding-bottom: 4px;
+}
+
+.en-proof-more a {
+  font-size: 14px;
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-accent) 35%, transparent);
+  padding-bottom: 2px;
+}
+
+.en-proof-more a:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------------- *
+ * The two offer ladders
+ * ---------------------------------------------------------------- */
+
+.en-offers {
+  padding: 72px var(--en-pad);
+  background: var(--color-panel);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/*
+ * ⚠️ 1.5fr and 1fr, NOT equal. Two matching white boxes claimed the two
+ * audiences matter to her equally and they do not: companies are the business.
+ * Her call after seeing both live at design/english-2026/offers-switch.html.
+ * An earlier session settled on equal, so do not "restore" it.
+ */
+.en-offers-cols {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 28px;
+  /* One row per child of a column: the eyebrow, then one per offer. */
+  grid-template-rows: auto auto auto auto;
+}
+
+/*
+ * ⚠️ `subgrid` is what keeps the rules between offers aligned across the two
+ * boxes. Without it they sit at different heights because the texts differ in
+ * length, and she spotted that at once. Padding nudges would not survive an
+ * edit; this does.
+ */
+.en-offers-col {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  align-content: start;
+  padding: 30px 34px 28px;
+  /*
+   * ⚠️ The individuals column has NO fill, which is not the same thing as the
+   * tinted box she rejected: a tinted box beside a white one says the one-to-
+   * one offers are a lesser class of thing. It is defined by its edge.
+   */
+  background: transparent;
+  border-top: 3px solid
+    color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+}
+
+.en-offers-col-main {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
+}
+
+/* The 3px clay bar is the card's top border, so the eyebrow drops its rule. */
+.en-offers-col .en-eyebrow {
+  margin-bottom: 22px;
+}
+
+.en-offers-col .en-eyebrow::before {
+  display: none;
+}
+
+/* `display: contents` is what lets each row take part in the subgrid. */
+.en-offer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: contents;
+}
+
+.en-offer-list li {
+  padding: 20px 0 22px;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 0 14px;
+}
+
+.en-offer-list li:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ⚠️ A drawn mark, not a number. 01 to 06 running across two side-by-side
+   boxes reads as one sequence when it is two separate ladders. */
+.en-offer-list li > svg {
+  width: 21px;
+  height: 21px;
+  color: var(--color-accent);
+  margin-top: 4px;
+}
+
+.en-offer-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.en-offer-body,
+.en-offer-note {
+  grid-column: 2;
+}
+
+.en-offer-body {
+  display: block;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  margin-top: 7px;
+}
+
+.en-offer-note {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 11px;
+}
+
+/* The narrower column is quieter in type as well as in fill. */
+.en-offers-col:not(.en-offers-col-main) .en-offer-title {
+  font-size: 17px;
+}
+
+.en-offers-col:not(.en-offers-col-main) .en-offer-body {
+  font-size: 14.5px;
+}
+
+/* Where she can be. Logistics, which is why it is here and not in About. */
+.en-offers-availability {
+  margin-top: 30px;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+}
+
+/* ---------------------------------------------------------------- *
+ * Contact: the calendar and the message form, side by side
+ *
+ * ⚠️ Restyled from OUTSIDE, because BookingPicker and ContactForm are the same
+ * React components the Hebrew contact page uses and they still post to the
+ * real endpoints with all three antispam layers. Nothing in them was changed,
+ * exactly as `.contact-card` above restyles them for Hebrew. Do not fork them.
+ * ---------------------------------------------------------------- */
+
+.en-contact {
+  padding: 76px var(--en-pad);
+  /*
+   * ⚠️ The one dark band on the page, and it closes it. Her call 2026-12-20,
+   * from a live switcher with five grounds on the real page.
+   *
+   * Why not the sand it used to be: the offers band above is sand too, so the
+   * two read as a single block and the closing ask, the only place on the page
+   * where a reader is meant to DO something, was its quietest section. Her
+   * words: "it has the same background like the part above it and therefore
+   * really does not jump to the eye."
+   *
+   * ⚠️ Zebra (back to the page ground) was the other candidate and lost on the
+   * right grounds: it separates the two sections but emphasises neither, and
+   * the complaint was about emphasis. ⚠️ Pure white lost too: it is two per
+   * cent off the page ground and she could not see it change at all.
+   *
+   * ⚠️ The FOOTER stays pale. "Dark band + dark footer" was offered and she
+   * chose the plain band, so the page goes dark for the ask and returns to
+   * paper to end. Do not carry the dark into the footer without asking her.
+   *
+   * ⚠️ The old note "not black either" in docs/english-repositioning.md was
+   * about a whole-page dark DIRECTION in a different palette. One closing band
+   * is a different question, and it was put to her as one.
+   */
+  background: #2a2724;
+  /*
+   * ⚠️ `color` as well as the variables below. `.en-home` higher up already
+   * resolved var(--color-text-primary) to the dark ink and the heading
+   * inherits that computed value, so redefining the variable alone left the
+   * <h2> dark on dark and invisible.
+   *
+   * ⚠️ And the background above is a LITERAL, not var(--color-text-primary):
+   * these redefinitions apply to this element too, so the var would resolve to
+   * the new light value and the band would come out off-white.
+   */
+  color: #fbfaf7;
+  --color-text-primary: #fbfaf7;
+  --color-text-muted: #c4bdb4;
+  /* The clay has to lift to stay legible on dark. */
+  --color-accent: #e08c6e;
+  --color-border: #4a443e;
+  /* Chips and fields read as outlines rather than as white blocks. */
+  --color-surface: transparent;
+}
+
+/* The lifted clay is pale, so the button's own label goes dark on it. */
+.en-contact button[type="submit"] {
+  color: #2a2724;
+}
+
+.en-contact h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  margin: 0 0 36px;
+}
+
+.en-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.en-contact-lead {
+  margin: 0 0 10px;
+}
+
+/* The day a group of free times belongs to. Clay labels what a thing is. */
+.en-contact h3 {
+  font-family: var(--font-rubik);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 6px;
+}
+
+/*
+ * A free time is a thing you click, so it is outlined in the accent. The
+ * `.underline` exclusion spares the small "change time" link-button, which is
+ * also a plain button but should stay a link. `[aria-selected]` would be a
+ * tab, and this page has none.
+ */
+.en-contact button:not([type="submit"]):not([aria-selected]):not(.underline) {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-accent) 34%, var(--color-border));
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.en-contact
+  button:not([type="submit"]):not([aria-selected]):not(.underline):hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ⚠️ Square. No rounded corners anywhere on this page. */
+.en-contact input,
+.en-contact select,
+.en-contact textarea {
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-surface);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--color-text-primary);
+}
+
+.en-contact textarea {
+  min-height: 96px;
+}
+
+.en-contact label {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Colour comes from the dark-band rule at the top of this section. */
+.en-contact button[type="submit"] {
+  min-height: 46px;
+  padding: 0 26px;
+  border-radius: 0;
+  background: var(--color-accent);
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.en-contact button[type="submit"]:hover {
+  background: var(--color-accent-hover);
+}
+
+/* ---------------------------------------------------------------- *
+ * The footer
+ * ---------------------------------------------------------------- */
+
+/*
+ * ⚠️ BASELINE, not center, and the marks are 11px, which is the LETTER height
+ * of the words beside them rather than their font size. Both halves are
+ * load-bearing: centring drops the logos ~3.5px below the line the letters sit
+ * on, and a mark set to 14px stands proud of the ascenders. She read the
+ * Hebrew footer as crooked twice before this was understood. See
+ * SocialIcon.astro, and never trust canvas font metrics to check it.
+ */
+.en-foot {
+  padding: 34px var(--en-pad);
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.en-foot a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.en-foot a:hover {
+  color: var(--color-accent);
+}
+
+/* Three glyphs read as one group, so they sit closer than the words do. */
+.en-foot-socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* An icon link has no text to grow a tap target, so it gets one. The negative
+   margin keeps that padding out of the row's own gaps - and puts the link's
+   bottom margin edge, which is where a text-less flex item takes its baseline
+   from, exactly at the glyph. */
+.en-foot-social {
+  display: inline-flex;
+  padding: 6px;
+  margin: -6px;
+}
+
+/* ---------------------------------------------------------------- *
+ * Phone and small tablet
+ * ---------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  :root[data-palette="en2026"] {
+    --en-pad: 24px;
+  }
+
+  .en-hero {
+    padding: 72px var(--en-pad) 64px;
+  }
+
+  .en-band,
+  .en-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .en-proof-row {
+    grid-template-columns: 1fr;
+  }
+
+  .en-proof-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 0;
+  }
+
+  .en-proof-cell:not(:first-child) {
+    padding-left: 0;
+  }
+
+  /* subgrid has nothing to align to once the columns stack. */
+  .en-offers-cols {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 20px;
+  }
+
+  .en-offers-col {
+    grid-row: auto;
+    grid-template-rows: none;
+    padding: 28px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  /*
+   * ⚠️ The white card needs its own side padding here. Stripping it from both
+   * columns was invisible while both were white and flush, and wrong as soon
+   * as one of them had an edge.
+   */
+  .en-offers-col-main {
+    padding: 26px 22px 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .en-about img {
+    float: none;
+    /* 300px leaves almost no gutter at 375px, so the portrait goes back to
+       its smaller size once it is centred on its own line. */
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 22px;
+  }
+
+  /* On a one-pager every link in the bar is a section the reader scrolls
+     through anyway, so a hamburger would only repeat the page. The language
+     switch goes with them, which is why the footer carries it too. */
+  .en-bar-nav {
+    display: none;
   }
 }

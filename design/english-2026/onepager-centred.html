@@ -55,6 +55,7 @@
   .wide img{width:100%;height:auto;display:block;aspect-ratio:2.15/1;object-fit:cover;
     object-position:50% 50%}
   .wide.whole img{aspect-ratio:auto;object-fit:contain}
+  .wide.tall img{aspect-ratio:1.9/1}
   .wide figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
 
   /* hero B: centred, photo as a band below */
@@ -69,9 +70,7 @@
     border-bottom:1px solid var(--hair);
     display:grid;grid-template-columns:40% 1fr;gap:52px;align-items:start}
   .quote{font-size:clamp(23px,2.6vw,30px);max-width:23ch;margin:0}
-  .suit{margin:0;border:1px solid var(--hair);overflow:hidden;background:var(--card)}
-  .suit img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
-  .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
+  .band p{max-width:56ch}
   .band p+p{margin-top:16px}
   .pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--accent);font-weight:400}
 
@@ -80,13 +79,19 @@
   .about h2{font-size:clamp(24px,2.8vw,32px);max-width:20ch;margin:0 0 24px}
   .about p{max-width:54ch}
   .about p+p{margin-top:16px}
-  .about img{float:right;width:188px;height:234px;object-fit:cover;display:block;
-    border:1px solid var(--hair);margin:6px 0 16px 30px;shape-outside:margin-box}
+  .about img{float:right;width:210px;height:210px;object-fit:cover;display:block;
+    border-radius:50%;border:1px solid var(--hair);margin:6px 0 16px 28px;
+    shape-outside:circle();shape-margin:14px}
   .about .top p{max-width:none}
   .proof{margin-top:56px}
   .proof .lead{font-size:clamp(20px,2.2vw,25px);max-width:26ch;margin:0 0 34px}
-  .proof .row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair)}
-  .proof .c{padding:24px 30px 0 0;border-right:1px solid var(--hair)}
+  .proof .row{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hair)}
+  .proof .c{padding:24px 30px 0 0;border-right:1px solid var(--hair);
+    display:flex;flex-direction:column}
+  .proof .more{margin-top:auto;padding-top:16px;padding-bottom:4px}
+  .proof .more a{font-size:14px;color:var(--accent);text-decoration:none;
+    border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent);padding-bottom:2px}
+  .proof .more a:hover{border-bottom-color:var(--accent)}
   .proof .c:last-child{border-right:0}
   .proof .c:not(:first-child){padding-left:30px}
   .proof h3{font-size:15px;font-weight:500;letter-spacing:0;margin:0 0 8px}
@@ -94,7 +99,7 @@
 
   .list{padding:72px var(--pad) 72px;background:var(--panel);
     border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;
+  .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;
     grid-template-rows:auto auto auto auto}
   .col{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--accent);
     padding:30px 34px 28px;
@@ -111,6 +116,10 @@
   .d{display:block;font-size:15px;color:var(--muted);margin-top:7px}
   .m{display:block;font-size:13px;color:var(--muted);margin-top:11px}
   .col .eb::before{display:none}
+  .col:last-child{background:transparent;
+    border-top:3px solid color-mix(in srgb, var(--accent) 45%, var(--hair))}
+  .col:last-child .t2{font-size:17px}
+  .col:last-child .d{font-size:14.5px}
 
 
   .contact{background:var(--panel);padding:76px var(--pad);
@@ -137,7 +146,7 @@
     :root{--pad:24px}
     .band,.cgrid{grid-template-columns:1fr;gap:28px}
     .wide img{height:250px}
-    .suit img{min-height:260px;height:260px}
+    .wide.tall img{height:300px;aspect-ratio:auto}
     .heroB{padding:72px var(--pad) 64px}
     .heroB-i img{height:260px}
     .proof .row{grid-template-columns:1fr}
@@ -145,8 +154,10 @@
     .proof .c:not(:first-child){padding-left:0}
     .cols{grid-template-columns:1fr}
     .col,.col:last-child{padding:28px 0 0}
-    .col:first-child{border-right:0;border-bottom:1px solid var(--hair);padding-bottom:28px}
-    .about img{float:none;width:100%;height:280px;margin:0 0 20px}
+    .col:first-child{border-right:0;border-bottom:1px solid var(--hair);
+      padding:26px 22px 24px}
+    .col:last-child{border-left:0;border-right:0;border-bottom:0}
+    .about img{float:none;width:210px;height:210px;margin:0 auto 22px}
     .cols{grid-template-columns:1fr;gap:20px;grid-template-rows:none}
     .col{grid-row:auto;grid-template-rows:none}
     .bar nav{display:none}
@@ -159,21 +170,21 @@
   <a class="nm" href="#top">Liraz Axelrad</a>
   <nav>
     <a href="#about">About</a><a href="#companies">For companies</a>
-    <a href="#individuals">One to one</a><a href="#contact">Contact</a><a href="/">עברית</a>
+    <a href="#individuals">For individuals</a><a href="#contact">Contact</a><a href="/">עברית</a>
   </nav>
   <a class="cta" href="#contact">Book a call</a>
 </header>
 
 <section class="heroA" id="top"><div class="t"><p class="eb">An invitation for people with stressful jobs</p><h1>A big part of a long career is showing up. Every day, as new.</h1><p class="pr">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.<br><span>And that is something we can learn.</span></p><p class="acts"><a class="b1" href="#contact">Book a free 30-minute call</a><a class="b2" href="#companies">What this looks like</a></p></div></section>
-<figure class="wide"><img src="img/wide/IMG_4736.webp" alt="Birds over a Berlin street"></figure>
+<figure class="wide tall"><img src="img/wide/dovesH.webp" alt="Birds over a Berlin park, the path running out of the picture"></figure>
 
 <section class="band">
-  <figure class="suit"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes">
-    <figcaption class="cap">Berlin, on the way to work. He is fine. He said so.</figcaption></figure>
   <div>
     <p class="eb">If you manage a team</p>
     <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
-    <p style="margin-top:26px">Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
+  </div>
+  <div>
+    <p>Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
     <p style="margin-top:16px">This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
     <p class="pull">Your team won't have to explain their week to me.</p>
   </div>
@@ -190,16 +201,17 @@
       <p>I'm Liraz. I live in Berlin, I've worked as a product manager for more than twenty years, and I've been practicing Buddhist meditation since long before I had any intention of teaching it.</p>
       <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something. I spent years disagreeing with him, and then years learning what he meant.</p>
       <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, walk the city daily, and lived in India for three years.</p>
+      <p>So I am not arriving from somewhere calmer to tell anyone how to live. I have had the bad quarter and the four in the morning. What I teach is the thing that worked on me while I was still in it: plain language, no belief required, in the amount of time people actually have.</p>
   </div>
   <div class="proof">
     <p class="lead">I know what that costs. I've done it longer than most.</p>
     <div class="row">
       <div class="c"><h3>Twenty years in product</h3>
-        <p>Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix and others. Nobody will have to explain a reorg, a slipped deadline or a bad quarter to me.</p></div>
-      <div class="c"><h3>Certified MBSR teacher</h3>
-        <p>Mindfulness-Based Stress Reduction, the eight-week course run in hospitals and companies worldwide. A known programme your L&amp;D team can look up, taught in English or Hebrew.</p></div>
+        <p>Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix and others. Nobody will have to explain a reorg, a slipped deadline or a bad quarter to me.</p>
+        <p class="more"><a href="/en/pm">More on my product management career</a></p></div>
       <div class="c"><h3>Fifteen years of practice</h3>
-        <p>Buddhist insight practice since 2011, retreats, three years living in India. You will be taught by someone who still does this daily, not from a curriculum.</p></div>
+        <p>Buddhist insight practice since 2011, retreats, three years living in India, and a certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. You will be taught by someone who still does this daily, not from a curriculum.</p>
+        <p class="more"><a href="/en/meditation">More on my meditation practice</a></p></div>
     </div>
   </div>
 </section>

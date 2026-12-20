@@ -68,7 +68,7 @@ Still nothing built in Astro. The mockup is a standalone HTML reference file; `d
 
 **Photography: not landscapes.** ⚠️ Her first batch was eighteen nature photographs and she asked herself whether that was interesting. It was not, for two reasons worth keeping: calm water and meadows are the single most predictable imagery in this category, and more seriously **nature imagery says escape, while the whole pitch says stay**. The page argues that you can keep your judgment inside a demanding job; a page of forests quietly takes the other side.
 - The set that works is **mixed and urban**: `IMG_4736` birds over a Berlin street (hero), `IMG_4753` nutcrackers in a shop window, `IMG_4540` a headless figure in a suit standing in bushes, `IMG_4782` a snowed-on statue. A set that varies looks like one person's eye; a set that is all one thing looks like a mood board.
-- ⚠️ **`IMG_4540` is the risk worth revisiting.** A suit with no head, on a page for people with stressful jobs, is a good joke that could also read as cynical about the buyer. Flagged to her, not resolved.
+- ⚠️ **`IMG_4540`, the headless suit, is OUT as of 2026-12-18c.** Her call, and the reason is sharper than the one first flagged: it sat in the left column of the **manager** section, so the joke landed on the person who signs while he was reading the paragraph about his team going quiet. The picture argued against the sentence beside it. ⚠️ **Do not re-propose it for that slot.** The file stays on disk and three other mockup pages still use it.
 
 **Image pipeline.** `sips` on this machine cannot write WebP and there is no `cwebp` or Python PIL, but **`sharp` is available through Astro's `node_modules`** and is what to use. Her photographs arrive as HEIC (the iPhone default) and must be converted for any browser but Safari. Final files are 1200px wide at quality 58 for the hero, 800px for the strip. ⚠️ **Dense foliage does not compress**: at the post images' usual settings these came out at 800KB each, so the numbers in this folder are not a guide for ordinary photographs.
 - ⚠️ **`design/english-2026/photos/` and `photos-web/` are gitignored.** The originals are hers and live in her own library; only the four optimised files in `img/` are committed.
@@ -77,19 +77,38 @@ Still nothing built in Astro. The mockup is a standalone HTML reference file; `d
 
 Two files, identical but for the hero's alignment: `design/english-2026/onepager.html` (hero left) and `onepager-centred.html` (hero centred). **She prefers centred**, and her reason is the right one: once the photograph moved out of the hero, left-aligned text left a dead area on the right.
 
-**Running order:** hero text, doves full width, the manager section with the suit beside the whole block of text, the shop window full width, About with her portrait floated into the text, the saris full width, the two offer boxes, contact.
+**Running order:** hero text, doves full width, the manager section (quote left, prose right), the shop window full width, About with her portrait floated into the text, the saris full width, the two offer boxes, contact.
 
 - **About is third, not seventh**, merged with the credentials. The page used to answer "who is this person" twice, once as a credentials band high up and once as About low down, so About arrived as an appendix. One section now: her three paragraphs, then *"I know what that costs. I've done it longer than most."* introducing the three facts that prove it.
 - **The two offer boxes are grid items of one parent and take their rows from it with `subgrid`.** ⚠️ This is what keeps the rules between offers aligned across the two boxes; without it they sit at different heights because the texts differ in length, and she spotted it immediately. Padding nudges would not survive an edit; this does.
 - ⚠️ **No numbers on the offers.** 01 to 06 running across two side-by-side boxes reads as one sequence when it is two separate ladders. A filled accent dot marks each instead.
-- **Equal-width boxes.** An asymmetric split was tried, to keep companies ahead of the one-to-one work; she asked for equal and that is what reads.
+- ⚠️ **The offer boxes are NOT equal width, as of 2026-12-18b.** See the section below: she chose the uneven pair after seeing both live. An earlier session had settled on equal, so do not "restore" it.
 
-**Four photographs, all untouched.** Doves over a Berlin street, the suit standing in the bushes, the nutcracker shop window, women dancing in saris. ⚠️ **Do not swap one for another** when adding: she lost the shop window that way and asked for both, correctly, since it was already colourful and already working.
+**Three photographs, all untouched** (2026-12-18c, down from four). Doves over a Berlin park, the nutcracker shop window, women dancing in saris, plus her portrait in About. ⚠️ **Do not swap one for another** when adding: she lost the shop window that way and asked for both, correctly, since it was already colourful and already working.
 - The shop window sits straight after the manager section on purpose: wooden soldiers standing to attention, against the paragraph about people going quiet.
+- **With the suit gone, the manager section is two text columns**: eyebrow and the quote *"Your best people don't tell you they're running out"* on the left (40%), the prose and the pull quote on the right. The quote does what the photograph did, which is give the eye somewhere to land before the paragraphs. `.band p` is capped at 56ch. The `.suit` and `.cap` CSS went with it.
 - ⚠️ **A square photograph cannot be a full-width band.** The dog-walker picture (nine dogs, tangled leads, the best single image of the page's argument) is 3120x3119. Cropped to a strip it lost the street and the man and became just dogs, and stretched edge to edge on a large screen it went soft. She rejected it on both counts. It needs a slot shaped for it, or none. The same is true of the man sharing a bench with a heron, the funniest of her pictures and the best fit for *"they just get quieter"*.
-- Full-width images are re-encoded at 1700px. ⚠️ **Scaling a 1200px file to fill a wide screen looks soft** and she will see it.
+- ⚠️ **Full-width bands need 2480px, not 1700.** 1700 was already a correction of 1200 and it is still not enough: a full-width band on her retina screen asks for about twice its CSS width, and at 1700 she read the doves as *"very pixel"*. Re-cut from the original (`photos/*.JPG`, 3024x4032), never upscaled from an existing web file.
+- ⚠️ **Crop in the file, not with `object-fit`.** The first doves band was the whole portrait photograph with CSS cropping a strip out of the middle, so most of the pixels in the file were never shown and the ones that were had been downscaled twice.
 
 **Captions are placeholders in Claude's voice**, there to show where the dry lines go: *"Berlin, on the way to work. He is fine. He said so."*, *"Everyone standing to attention, nobody breathing."*, *"Christmas morning, Berlin. Not everyone is having the same week you are."* Hers would be better.
+
+### 2026-12-18c: the doves band, and her doubts about the photographs
+
+**The doves band is 1.9:1, cut from the original at 2480px** (`img/wide/dovesH.webp`, crop y1500 to y3092 of the rotated 3024x4032 file). It keeps the sky with the birds, the walker with his plastic bag, the benches and the path forking out of the bottom edge.
+
+- **Why not taller.** A 1.35:1 version held more of the scene and she rejected it in one word, *"it is very big"*: at 1440px wide it was about 1070px tall, a whole screenful of photograph straight after the hero.
+- ⚠️ **The geometry is fixed and will come up again.** The photograph is portrait and the band is full width. Its useful content, sky down to path, is about 1.4 times wider than it is tall, so **a full-width band shorter than 1.9:1 has to drop something**: raise it and the road goes, lower it and the sky full of birds goes. The only escape is making the photo narrower than the page, which breaks the full-bleed language every other band uses. Not worth it for one picture.
+- **How it was settled, her method again:** `design/english-2026/doves-crop.html`, the real page with a slider for the band height and three buttons for what shortening eats, sky or road or both. ⚠️ **Reach for that file if the crop is reopened**, the same way `palette-switch.html` settled the colour.
+- Trial crops A to I were deleted. `dovesG.webp` stays only because the slider needs a tall file to crop from.
+
+**Her second thoughts about the photographs, and the answer, because they will return.** She asked whether they look *"amature, out of context, not selling what i want to sell"*. Three separate worries and they do not all hold:
+
+- **Amateur: set it aside.** The alternative is stock, and stock is worse for her specifically: the sunlit office and the hands on the keyboard are the page of every wellbeing vendor her buyer has already refused. Her pictures are the one thing a competitor cannot buy. ⚠️ **What makes a snapshot read as amateur is being treated as decoration**, not the camera: hairline, consistent crop and a line of her own under it make it authored.
+- **Out of context: half true, and the useful half.** The shop window argues the page's case and sits beside the text it comments on. The doves and the saris are atmosphere. ⚠️ **The doves photograph quietly says flight and getting away, while the whole pitch says stay** — the nature-imagery problem in city clothes. Tolerable at three photographs; it was costing too much at four.
+- **Not selling: true, but no photograph was going to.** What answers the buyer's two fears is the institute named in full, twenty years of shipping product, and **how many times she has taught the eight-week course**, which she still owes. ⚠️ **If the page feels like it is not selling, suspect the credentials are too quiet, not the pictures.**
+
+**Order of work, her call 2026-12-18c: build it in Astro first, then write the copy there.** This confirms the plan below rather than changing it. ⚠️ **The photograph question stays open until the copy is hers** — every word on the mockup is Claude's, and some of what reads as wrong in the pictures is the writing underneath them.
 
 ### Directions that were tried and rejected, so they are not tried again
 
@@ -119,11 +138,36 @@ How it was settled matters, because nothing else that day worked: she stopped th
 
 **Each offer row carries a small hand-drawn SVG mark**, and each means something: a speaker for the talk, **eight dots for the eight weeks of MBSR**, a repeating beat for the weekly sessions, a dot with a dashed line continuing for starting or keeping going, two points joined for mentoring, an open book for the reading group. ⚠️ **Drawn, not taken from an icon set** — a row of stock icons is one of the things that makes a page look like every other page, and no icon set can say "eight weeks" with eight dots.
 
+### 2026-12-18b: the offers and About sections, settled live in the browser
+
+Her method again, and it worked again: **both options on one real page with a switcher at the foot**, `design/english-2026/offers-switch.html`. Three layouts were built and two were dropped in minutes, which no static mockup had managed.
+
+**The offers are two uneven columns.** Companies in a wide white card (1.5fr, 698px at 1280), individuals narrower beside it (1fr, 466px) **with no card of its own**: it sits on the warm panel, a paler top rule, titles 17px against 20px.
+- **Why she chose it:** two matching white boxes claimed the two audiences are equally important to her, and they are not. Companies are the business.
+- ⚠️ **This reverses the earlier "equal boxes" decision and also the earlier "do not tint the second box" one.** The old objection was to a *tinted* box; what she accepted is a box with **no fill at all**. Not the same thing.
+- ⚠️ At phone width the white card needs its own side padding (`26px 22px 24px`). The mockup's mobile rule strips side padding from both columns, which was invisible while both were white and flush.
+
+⚠️ **MBSR is a companies offer only.** The session started from "MBSR is for both" and that turned out to be wrong: *"if i offer it to private people i will add it then."* Two layouts built on the for-both premise (a third "In a group" box; MBSR as a full-width card above both columns) are therefore dead. **Do not reintroduce "or join an open course" anywhere.**
+
+**About is two boxes now, not three.** The MBSR box is gone at her request; its credential survives as one clause inside the practice box. Each box ends in a link to the page behind it, `/en/pm` and `/en/meditation`, labelled in her own words: *More on my product management career*, *More on my meditation practice*. Career, not offering: that page opens with her career and keeps mentoring far down, and the mentoring offer is already on this page.
+
+**Her portrait is a circle.** `about-liraz.jpeg` is a circular crop on a **pure white square**, so shown as a rectangle it put four white corners on the off-white ground. 210x210 with `border-radius:50%` clips them; the circle in the file is inscribed exactly, so no white rim is left. `shape-outside:circle()` wraps the text round the curve. Centred, same size, on a phone. This also matches the Hebrew site, where her portrait is already round.
+
+**What the About section is for, agreed with her:** kill the doubt that stops a booking, which is *"does she understand my world, or is she going to be woo at me?"* So: why she practices (the strongest thing she has, she needed it for the reason they do), one clause on Berlin, one human line, credentials in the two boxes rather than the prose, and **no offers**, which are directly underneath.
+
+⚠️ **About speaks to BOTH readers.** A paragraph was added saying "to tell your team how to live" and she caught it at once: the hero addresses the person with the stressful job, only the band is flagged *"If you manage a team"*. The page keeps its two audiences apart by section; About is not one of the places that picks a side.
+
+**Her MBSR certification, from her, 2026-12-18b: the Institute for Mindfulness-Based Approaches (IMA), three semesters, 2019 to 2020, the last one interrupted by covid.** ⚠️ **She gave the years as "I think" and they are not verified against her certificate.** The institute is worth naming in full rather than saying "certified": founded 2001 by Dr Linda Lehrhaupt, it is the oldest training institute for mindfulness-based approaches on the European continent, so an L&D team that looks it up finds something real. Its site is https://www.institute-for-mindfulness.org/.
+
+**What she still has to supply, and nobody else can:** how many times she has taught the eight-week course. She asked what other credentials would help and those are the two a stranger cannot assume. Her teachers by name (Christopher Titmuss, Steve and Rosemary Weitzman) and the three companies are already in her own pages. ⚠️ **Three or four credentials, not six**: more reads as a CV and undoes the tone.
+
+⚠️ **Every word on the one-pager is Claude's placeholder and she knows it.** She will rewrite it herself, **after it is built in Astro**, so that she writes it once into a content file rather than twice into two HTML mockups. ⚠️ **Do not polish the mockup's copy in the meantime**, beyond fixing something wrong like the "your team" slip.
+
 ### Building it in Astro: the plan, not yet started
 
 The design is settled and the next session builds it. Decided with her 2026-12-18: **do the wording in Astro, not in the mockup**, because copy lives in content files there, she can edit it herself, and editing the mockup means making every change twice.
 
-1. **Routes.** `src/pages/en/index.astro` becomes the one-pager. ⚠️ **Decide with her what happens to `/en/about`, `/en/pm`, `/en/meditation` and `/en/writing`** — real indexed URLs that one page replaces. Recommendation: redirect all four to `/en` in `astro.config.mjs`, alongside the 48 redirects already there. `unlisted: true` is not enough: those pages still build and still return 200.
+1. **Routes.** `src/pages/en/index.astro` becomes the one-pager. ⚠️ **Decide with her what happens to `/en/about`, `/en/pm`, `/en/meditation` and `/en/writing`** — real indexed URLs that one page replaces. ⚠️ **Her decision 2026-12-18b: `/en/pm` and `/en/meditation` STAY.** The About boxes link to them and she likes their text as it is; they get the new design later, same words. So the redirect question is only about `/en/about` and `/en/writing`. `unlisted: true` is not enough for a page that is genuinely going: those still build and still return 200.
 2. **Copy out of the markup.** Hero, offers and the band lines into `site.en.ts` or a content collection; the About prose into a `.md`. The point is that she can change a sentence without touching a component.
 3. **Components.** The mockup's CSS belongs in `global.css` under its own class names, the way `.reading-card` and `.prose-he` do, not in a long Tailwind class string.
 4. **The social links become `SocialIcon.astro`**, which exists and both footers already use. She asked for marks rather than words; in the mockup they are words only because a standalone file cannot reach the component.
@@ -133,3 +177,110 @@ The design is settled and the next session builds it. Decided with her 2026-12-1
 8. **Her own `alt` and captions.** The four captions in the mockup are Claude's placeholders.
 
 ⚠️ **Building it is not publishing it.** It is reviewed at `localhost:3000/en`; a push to `main` is the release.
+
+### 2026-12-19: the About copy, in her own words
+
+**She is writing the English copy herself, in chat, ahead of the Astro build.** She asked for the build to wait (weekly token quota), so the text is being shaped in conversation and will go into content files when the build happens. ⚠️ **Claude does not write her sentences here.** It reacts; she writes. She said plainly "i dont like your writing", and she was right about the specific fault she named.
+
+**The fault, and it is now a rule she stated herself: a sentence does one job.** She caught *"I live in Berlin and I worked as a product manager for more than twenty years"* as two unrelated facts joined by "and", which tells the reader neither mattered enough to get its own sentence. ⚠️ The same knife cuts her own opening, *"an ex Senior Product Manager and an MBSR certificate teacher, and an avid meditation participator"*: three things, one "and" chain, and it is why that paragraph reads flat while the rest of her draft does not.
+
+⚠️ **Claude rewrote her paragraphs and labelled them "your words except where marked". Do not do this.** The edit split one of her sentences into three, cut a clause and changed her wording, while claiming two changes. She spotted it. If a line is being changed, show it as a change.
+
+**What survives from her first draft, and it is the best writing on the page:**
+- **Waking at four in the morning arguing with her boss in her head.** Every reader this page wants has done exactly that.
+- **The retreat exchange**: a developer asks how to carry the calm of the retreat back to work, and the teacher answers that it may not be possible, that some jobs do not allow peace of mind, and that sometimes a person needs to change jobs. She refused that internally. ⚠️ **This is the page's whole argument as a story**: the hero says stay, not escape, and this is the scene that proves she means it. ⚠️ **Keep "change jobs" explicit.** The placeholder softened it to "wisdom includes knowing when to change something", which is vaguer and loses the reader's actual fear. ⚠️ **Keep the developer as the one who asks**, so her objection is silent and internal, which is how it really goes in a room.
+
+**What comes out of the About prose:**
+- **The list of her three offers.** They are printed directly below the section.
+- **The credentials.** The two boxes under the prose already carry twenty years, fifteen years of practice and IMA named in full, and they link to `/en/pm` and `/en/meditation`. ⚠️ Prose credentials are a *weaker* second copy, met first. This corrects an earlier note in this session that the credentials were too quiet: in her draft's prose they are, but the section as a whole is not short of them. **Cut, do not add.**
+- ⚠️ **Her closing line "this is what I want to share with you" is too soft** for what the paragraph before it just earned, and "share" is the wrong verb for something she sells.
+
+**Berlin moves out of About and down to the offers and contact, as availability, her call 2026-12-19.** Three reasons:
+1. It is logistics, not biography. A company deciding on an eight week course needs to know she can be in their room, and an English-speaking reader cannot tell from her name whether she is in Tel Aviv, London or Berlin. It answers that question at the moment it is asked.
+2. In the opening line of About it is a fact with no job, which is exactly how it ended up glued to the twenty years with an "and".
+3. ⚠️ **On the Hebrew site Berlin carries migration, a whole subject with its own page. English deliberately dropped migration**, so "I live in Berlin" at the top of About invites a story the page then refuses to tell.
+- ⚠️ **The placeholder says Berlin three times** (the first line, "walk the city daily", Prenzlauer Berg). Too much weight for a fact that only matters at booking time. Wording for the offers is hers to write; the shape is "in Berlin, or online".
+
+**Her English fixes, noted so a reviewer does not re-flag them as style:** participator → participant, expertees → expertise, particing → practising, particpan → participant, "in this site" → "on this site". ⚠️ **"0400" reads as military**; the time of day is the point, not the notation.
+
+### 2026-12-19: the About copy is finished, and it is hers
+
+**This is the About text as she settled it on 2026-12-19: final for now, not frozen.** Her words: "in any case it's not final, just final for now." She wrote it, it is not a placeholder, and she expects to come back to it. ⚠️ **Do not rewrite it, tighten it or "improve" it unasked.** Four rounds of feedback are already in it and the things that look like faults are decisions. Paste it into the content file when the page is built.
+
+```
+Hi, I'm Liraz. I am happy you found your way here.
+
+I started practicing meditation to help myself deal better with the stress I felt while working as a senior product manager in a highly ambitious startup. After waking up at four in the morning arguing with my boss in my head, I realized I needed a better way to deal with my stress levels. So I went on a vipassana retreat.
+
+During the retreat, a group of participants and I met with the teacher for a conversation. One participant, a developer, asked how he could take the calmness he felt after days of meditation to his work life. The teacher said that might not be possible. That there are jobs that don't allow peace of mind and that sometimes one needs to change jobs.
+
+I rebelled internally. I don't want to change jobs, I thought. And if I do change, I don't want it to be because things are difficult for me. I want to find a way to deal better with stress. My way, the way I found that worked for me, includes mindfulness and Buddhist meditation.
+
+It helped me. I stayed on the job and progressed further up the ladder. This is what I teach.
+```
+
+⚠️ **One word differs from what she sent**, with her standing invitation to fix spelling: *"I don't want to change job"* is written here as **change jobs**, which is the English idiom and also the teacher's own words two sentences earlier. Everything else is verbatim, smart quotes and all.
+
+**What she chose to keep, after it was raised and she decided against changing it. Do not raise these again:**
+- ⚠️ **"deal with stress" appears three times**, and **"stress levels"** is one of them. Flagged twice, kept.
+- ⚠️ **"My way, the way I found that worked for me, includes mindfulness and Buddhist meditation"** says one idea twice and "includes" hedges. Flagged twice, kept.
+- ⚠️ **"I rebelled internally"** is not standard English. **Keep it.** It is clear, it has force, and it sounds like a person rather than a website. An earlier attempt to smooth it to "Something in me refused" was wrong.
+- **US spellings throughout** (practicing, realized), used consistently.
+
+**Why it works, so a later edit does not quietly remove the load-bearing parts:**
+- **"waking up at four in the morning arguing with my boss in my head"** is the most credible sentence on the page. Every reader it wants has done exactly that.
+- **The teacher says "change jobs", and three paragraphs later she answers him with "I stayed on the job."** ⚠️ That is the page's whole argument as a story: the hero says stay rather than escape, and this is the scene that proves she means it. **Keep "change jobs" explicit** and **keep the developer as the one who asks**, so her objection is silent and internal.
+- ⚠️ **"and progressed further up the ladder" answers a fear the reader will not say out loud**, which is that the practice makes you softer, slower and less ambitious, that calm is bought by giving something up. It is also the only line where the practice produces a result a finance team recognises. **Do not cut it as immodest.**
+- **"It helped me." stays flat and undramatic on purpose**, right after a teacher told a room it might not be possible. A bigger word undoes the understatement.
+- ⚠️ **"This is what I teach." is the close and nothing follows it.** Present simple, no "want to", no "will", no "you". The offers directly below are where the page addresses the reader.
+
+**The credentials line above the boxes stays exactly as it is: *"I know what that costs. I've done it longer than most."*** Her call, 2026-12-19. She drafted a replacement, *"I know the cost of a long career in tech. I've done it longer than most"*, and decided against it. ⚠️ **Do not re-propose it as a copy fix.** Two things were weighed and are worth keeping on record: the current line's "that" has to reach back to the hero's *showing up, every day, as new*, which is now several bands up the page; and **"in tech" narrows her** to one industry when the hero sells to people with stressful jobs and the offers go to companies generally. ⚠️ **That last point is a positioning decision, not a wording one, and it is OPEN.** She said 2026-12-19 that she is not sure whether she is selling to tech specifically or more broadly, and will decide later. **Keeping the current line is a hold, not a verdict**: it stops the page committing to tech before she has. The "in tech" wording comes back only when that question is answered, and then it is a question about who the whole page is for, not about this sentence.
+
+**Also settled here: Berlin is out of the About prose** (see the entry above) and the About section carries **no offer list and no credentials in the prose**, because the two boxes and the offers sit directly below it.
+
+### 2026-12-20: built in Astro. It is on `main` but NOT pushed.
+
+**The one-pager is real at `localhost:3000/en`** and replaces the old numbered-menu English homepage. ⚠️ **Everything above that says "nothing is built in Astro" is now out of date.** Reviewed in the browser at desktop and 375px: CLS 0, no console errors, `astro check` clean, 66 URLs in the sitemap (unchanged), exactly one `<h1>`.
+
+**Where things live, so a word can be changed without opening a component:**
+- `src/data/en-home.ts` — the hero, the band, the offers, the captions, the alt text, the contact leads, the page title and description, and the booking/message form labels. ⚠️ All still Claude's placeholders and she knows it.
+- `src/content/en-home/about.md` (collection `enHome`) — **her own About prose, verbatim**, with a comment at the top saying not to rewrite it.
+- `src/data/types.ts` — `EnHomeContent` and the small shapes under it.
+- `src/styles/global.css` — one `:root[data-palette="en2026"]` block and every `.en-*` class, with the reasons in comments.
+- `src/components/en/` — `EnNav`, `EnFooter`, `WidePhoto`, `OfferMark` (the six drawn marks), `EnContact`.
+
+**How the palette is switched.** `HtmlShell.astro` now takes a `palette` prop. `/en` passes `"en2026"`; everything else English still defaults to `"legacy"`, so `/en/pm`, `/en/meditation`, `/en/about`, `/en/writing` and `/en/contact` are untouched and still cream. ⚠️ **The legacy block cannot be deleted yet** — `/en/pm` and `/en/meditation` are staying, by her decision, and still wear it.
+- The block also maps `--font-heebo` onto Rubik, so the shared React forms are set in Rubik without forking them, and `/en` preloads **one** font file instead of two.
+
+**Booking and the message form are the SAME components, unchanged**, side by side instead of behind tabs: `BookingPicker` and `ContactForm`, posting to the real `/api/slots`, `/api/book` and `/api/contact` with all three antispam layers. They are restyled from outside by `.en-contact` in `global.css`, exactly the way `.contact-card` restyles them for Hebrew. ⚠️ **Do not fork them.** Verified live: `/api/slots` returned 35 real slots, the chips and the booking form render in the new palette, "Change time" stays a link. Nothing was submitted, so no booking or message was sent.
+
+**Photographs are in `public/assets/en/`.** `doves.webp` is the committed 2480x1306 crop; `shop-window.webp` and `saris.webp` were **re-cut from the originals** at 2480x1153 (2.15:1, centre), because the mockup's files were 1800 and 1700px wide and were being cropped by `object-fit`. Same visible frame, twice the pixels, and the crop is now in the file as the rule requires.
+
+**Three departures from the mockup, all deliberate:**
+1. ⚠️ **The About portrait is 300px, not 210, and the prose is NOT capped.** Her own text is longer than the mockup's placeholder, so the paragraphs below the portrait ran to about 93 characters a line. An 800px cap was tried and **she refused it on sight: "half screen is empty"**, and she was right: the credentials row directly below is full width, so a narrow prose column above it reads as a mistake rather than as a measure, and the floated portrait stranded a second gap to its right. ⚠️ **Do not re-propose the cap.** The portrait is what controls the measure instead: at 300px it shortens four of the five paragraphs and its right edge lands level with the credentials row. It drops back to 210 and centres below 900px, where 300 leaves almost no gutter.
+2. ⚠️ **The credentials lead "I know what that costs. I've done it longer than most." runs on ONE line.** Her call, 2026-12-20. It was capped at 26ch like a paragraph and broke after "I've done it", splitting the two sentences; it is a line, not a measure. **Do not restore the cap.**
+3. **The page title and description are the one-pager's own**, in `en-home.ts`, not `name — tagline`. That tagline is the old English positioning this page replaces, and the composed title carried an em-dash, which her no-dashes rule covers wherever a reader sees it.
+
+**Still open, and none of it was decided here:**
+- ⚠️ **`/en/about` and `/en/writing` still build and still return 200**, now unlinked from the homepage. The plan says redirect them to `/en`; she has not been asked yet. `unlisted: true` is not enough for a page that is genuinely going.
+- The captions and the alt text are Claude's. ⚠️ **The saris caption says "Christmas morning, Berlin" and the photograph looks like Tel Aviv** (Hebrew signage). The alt no longer names a city; the caption is hers to fix.
+- Berlin as availability is one placeholder line under the offers, "In Berlin, in your own offices, or online."
+- How many times she has taught the eight-week course, which only she can supply.
+- The English nav bar has **no hamburger**: below 900px the anchor links and the Hebrew link are hidden, as in the mockup, and the footer carries the language switch.
+
+### 2026-12-20b: the contact band is dark, and the slot list is a week
+
+**Her diagnosis, and it was right:** the offers band and contact were both the sand panel, so they read as one block and *"it has the same background like the part above it and therefore really does not jump to the eye."*
+
+**Settled with a live switcher on the real page**, her method for the third time: five grounds on `/en`, dev-server only, gone now. Sand (the old one), zebra back to the page ground, pure white, a white card on sand, and a dark band; a sixth, dark band plus dark footer, was added after she narrowed it to zebra or dark.
+
+- **She chose the plain dark band**, `#2A2724`, the one dark section on the page. ⚠️ **The FOOTER stays pale** — "Dark + footer" was offered and she turned it down, so the page goes dark for the ask and returns to paper to end. Do not carry the dark into the footer without asking.
+- ⚠️ **Zebra lost on the right grounds**: it separates the two sections but emphasises neither, and her complaint was about emphasis, not separation. **Pure white lost because she could not see it**: `#FFFFFF` is two per cent off the `#FBFAF7` ground, and her words were "i can't test the white option".
+- ⚠️ **The old "not black either" note above was about a whole-page dark DIRECTION in a different palette.** One closing band is a different question and it was put to her as one. It does not overrule this.
+- The clay lifts to `#E08C6E` on dark and the submit button's own label goes dark on it; the chips and fields become outlines. Two traps, both hit: `background: var(--color-text-primary)` resolves to the NEW light value because the redefinitions apply to the same element, so the band must use a literal; and `color` has to be set as well as the variable, because `.en-home` already resolved the dark ink and the `<h2>` inherits that computed value.
+
+**The slot list shows one week, with a "More dates" link.** Her call, in the same breath as the dark band, "to make the bank less fat": nine days of chips made the band enormous.
+- `BookingPicker` takes an optional **`daysShown`**; `/en` passes 7. ⚠️ **Leave it out and nothing changes**, which is what the Hebrew contact page does, so it still lists every day. Verified: Hebrew shows all 10 day groups and no link.
+- ⚠️ **The fallback matters.** If she is away for the whole window the cut would leave an empty list under a lead saying "pick a time", which reads as broken rather than as busy, so an empty window falls back to the first two day groups.
+- The link carries the `underline` class, which both locales' restyling rules exclude, so it stays a link rather than becoming a slot chip.
+- `moreDates` in `BookingContent` is **optional**, and without it the link never renders even when days are hidden.

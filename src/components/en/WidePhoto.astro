@@ -1,0 +1,36 @@
+---
+/*
+ * A full-width photograph band, hairline above and below.
+ *
+ * ⚠️ The crop is in the FILE, not in CSS. An earlier band was the whole
+ * portrait photograph with object-fit cutting a strip out of the middle, so
+ * most of the pixels were never shown and the ones that were had been
+ * downscaled twice. `width`/`height` here are the file's real dimensions, so
+ * the browser reserves the right box and nothing shifts while it loads.
+ *
+ * ⚠️ These files are 2480px wide, not 1700. A full-width band on her retina
+ * screen asks for about twice its CSS width, and at 1700 she read the doves
+ * as "very pixel". Re-cut from the original, never upscaled from a web file.
+ */
+import type { EnPhoto } from "../../data/types";
+
+interface Props {
+  photo: EnPhoto;
+  /** Below the fold, so it can wait. The hero band should not. */
+  lazy?: boolean;
+}
+
+const { photo, lazy = true } = Astro.props;
+---
+
+<figure class="en-wide">
+  <img
+    src={photo.src}
+    alt={photo.alt}
+    width={photo.width}
+    height={photo.height}
+    loading={lazy ? "lazy" : "eager"}
+    decoding="async"
+  />
+  {photo.caption && <figcaption>{photo.caption}</figcaption>}
+</figure>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doves photo: crop comparison</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#FBFAF7; --ink:#2A2724; --muted:#67625B; --accent:#B0533A;
+    --accent-dark:#8E4129; --hair:#E8E3DA; --panel:#F2EBE3;
+    --card:#FFFFFF; --card2:#FBF7F2; --pad:44px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:var(--ground)}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:Rubik,system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.62;
+    font-weight:300;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:300;margin:0;line-height:1.1;letter-spacing:-.02em}
+  a{color:inherit}
+  .eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 28px;font-weight:500}
+  .eb::before{content:"";display:block;width:30px;height:3px;background:var(--accent);
+    margin:0 0 14px}
+  .heroA .eb::before{margin-left:0}
+
+  header.bar{display:flex;align-items:baseline;gap:26px;padding:22px var(--pad);
+    border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:9;
+    background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(8px)}
+  .nm{font-size:17px;font-weight:500;margin-right:auto;text-decoration:none}
+  .bar nav{display:flex;gap:22px}
+  .bar nav a{font-size:14px;color:var(--muted);text-decoration:none}
+  .bar nav a:hover{color:var(--ink)}
+  .bar .cta{color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:2px;
+    font-size:14px;text-decoration:none;white-space:nowrap}
+
+  h1{font-size:clamp(34px,4.4vw,56px)}
+  .pr{font-size:16.5px;color:var(--muted)}
+  .pr span{display:inline-block;margin-top:12px;color:var(--ink)}
+  .acts{margin:42px 0 0;display:flex;gap:26px;align-items:baseline;flex-wrap:wrap}
+  .acts a{font-size:14.5px;text-decoration:none}
+  .b1{background:var(--accent);color:var(--ground);padding:13px 22px}
+  .b1:hover{background:var(--accent-dark)}
+  .b2{border-bottom:1px solid var(--hair);padding-bottom:3px}
+  .b2:hover{border-color:var(--ink)}
+
+  /* hero A: left, photo bleeding right */
+  .heroA{padding:92px var(--pad) 80px;text-align:center}
+  .heroA h1{max-width:17ch;margin:0 auto}
+  .heroA .pr{margin:36px auto 0;max-width:50ch}
+  .heroA .eb::before{margin:0 auto 14px}
+  .heroA .acts{justify-content:center}
+  .wide{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin:0}
+  .wide img{width:100%;height:auto;display:block;aspect-ratio:2.15/1;object-fit:cover;
+    object-position:50% 50%}
+  .wide.whole img{aspect-ratio:auto;object-fit:contain}
+  .wide figcaption{font-size:13px;color:var(--muted);padding:10px var(--pad) 0;margin:0}
+
+  /* hero B: centred, photo as a band below */
+  .heroB{text-align:center;padding:104px var(--pad) 92px}
+  .heroB h1{max-width:17ch;margin:0 auto}
+  .heroB .pr{margin:36px auto 0;max-width:50ch}
+  .heroB .acts{justify-content:center}
+  .heroB-i{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .heroB-i img{width:100%;height:440px;object-fit:cover;display:block}
+
+  .band{padding:66px var(--pad);background:var(--panel);
+    border-bottom:1px solid var(--hair);
+    display:grid;grid-template-columns:40% 1fr;gap:52px;align-items:start}
+  .quote{font-size:clamp(23px,2.6vw,30px);max-width:23ch;margin:0}
+  .suit{margin:0;border:1px solid var(--hair);overflow:hidden;background:var(--card)}
+  .suit img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block}
+  .cap{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
+  .band p+p{margin-top:16px}
+  .pull{margin-top:26px;padding-left:18px;border-left:2px solid var(--accent);font-weight:400}
+
+  .about{padding:80px var(--pad) 0}
+  .about .top{overflow:hidden}
+  .about h2{font-size:clamp(24px,2.8vw,32px);max-width:20ch;margin:0 0 24px}
+  .about p{max-width:54ch}
+  .about p+p{margin-top:16px}
+  .about img{float:right;width:210px;height:210px;object-fit:cover;display:block;
+    border-radius:50%;border:1px solid var(--hair);margin:6px 0 16px 28px;
+    shape-outside:circle();shape-margin:14px}
+  .about .top p{max-width:none}
+  .proof{margin-top:56px}
+  .proof .lead{font-size:clamp(20px,2.2vw,25px);max-width:26ch;margin:0 0 34px}
+  .proof .row{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hair)}
+  .proof .c{padding:24px 30px 0 0;border-right:1px solid var(--hair);
+    display:flex;flex-direction:column}
+  .proof .more{margin-top:auto;padding-top:16px;padding-bottom:4px}
+  .proof .more a{font-size:14px;color:var(--accent);text-decoration:none;
+    border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent);padding-bottom:2px}
+  .proof .more a:hover{border-bottom-color:var(--accent)}
+  .proof .c:last-child{border-right:0}
+  .proof .c:not(:first-child){padding-left:30px}
+  .proof h3{font-size:15px;font-weight:500;letter-spacing:0;margin:0 0 8px}
+  .proof p{margin:0;font-size:14.5px;color:var(--muted)}
+
+  .list{padding:72px var(--pad) 72px;background:var(--panel);
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;
+    grid-template-rows:auto auto auto auto}
+  .col{background:var(--card);border:1px solid var(--hair);border-top:3px solid var(--accent);
+    padding:30px 34px 28px;
+    display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+
+  .col .eb{margin-bottom:22px}
+  ol.offers{list-style:none;margin:0;padding:0;display:contents}
+  ol.offers li{padding:20px 0 22px;border-top:1px solid var(--hair);
+    display:grid;grid-template-columns:26px 1fr;gap:0 14px}
+  ol.offers li:first-of-type{border-top:0;padding-top:0}
+  ol.offers li>svg{width:21px;height:21px;color:var(--accent);margin-top:4px}
+  .t2{display:block;font-size:20px;font-weight:400}
+  .d,.m{grid-column:2}
+  .d{display:block;font-size:15px;color:var(--muted);margin-top:7px}
+  .m{display:block;font-size:13px;color:var(--muted);margin-top:11px}
+  .col .eb::before{display:none}
+  .col:last-child{background:transparent;
+    border-top:3px solid color-mix(in srgb, var(--accent) 45%, var(--hair))}
+  .col:last-child .t2{font-size:17px}
+  .col:last-child .d{font-size:14.5px}
+
+
+  .contact{background:var(--panel);padding:76px var(--pad);
+    border-top:1px solid var(--hair)}
+  .contact h2{font-size:clamp(24px,2.8vw,32px);margin:0 0 36px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .day{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);
+    margin:24px 0 6px;font-weight:500}
+  .slot{display:inline-block;margin:4px 6px 0 0;padding:9px 15px;
+    border:1px solid color-mix(in srgb, var(--accent) 34%, var(--hair));
+    background:var(--card);font-size:14px;color:var(--ink)}
+  .slot:hover{border-color:var(--accent);color:var(--accent)}
+  .field{display:block;width:100%;margin-top:10px;padding:12px 14px;border:1px solid var(--hair);
+    background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;font-weight:300}
+  .field::placeholder{color:#93A0A6}
+
+  footer{padding:34px var(--pad);display:flex;gap:24px;justify-content:space-between;
+    align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--muted);
+    border-top:1px solid var(--hair)}
+  footer a{text-decoration:none}
+  footer .soc{display:flex;gap:16px}
+
+  @media (max-width:900px){
+    :root{--pad:24px}
+    .band,.cgrid{grid-template-columns:1fr;gap:28px}
+    .wide img{height:250px}
+    .suit img{min-height:260px;height:260px}
+    .heroB{padding:72px var(--pad) 64px}
+    .heroB-i img{height:260px}
+    .proof .row{grid-template-columns:1fr}
+    .proof .c{border-right:0;border-bottom:1px solid var(--hair);padding:20px 0}
+    .proof .c:not(:first-child){padding-left:0}
+    .cols{grid-template-columns:1fr}
+    .col,.col:last-child{padding:28px 0 0}
+    .col:first-child{border-right:0;border-bottom:1px solid var(--hair);
+      padding:26px 22px 24px}
+    .col:last-child{border-left:0;border-right:0;border-bottom:0}
+    .about img{float:none;width:210px;height:210px;margin:0 auto 22px}
+    .cols{grid-template-columns:1fr;gap:20px;grid-template-rows:none}
+    .col{grid-row:auto;grid-template-rows:none}
+    .bar nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="nm" href="#top">Liraz Axelrad</a>
+  <nav>
+    <a href="#about">About</a><a href="#companies">For companies</a>
+    <a href="#individuals">For individuals</a><a href="#contact">Contact</a><a href="/">עברית</a>
+  </nav>
+  <a class="cta" href="#contact">Book a call</a>
+</header>
+
+<section class="heroA" id="top"><div class="t"><p class="eb">An invitation for people with stressful jobs</p><h1>A big part of a long career is showing up. Every day, as new.</h1><p class="pr">How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.<br><span>And that is something we can learn.</span></p><p class="acts"><a class="b1" href="#contact">Book a free 30-minute call</a><a class="b2" href="#companies">What this looks like</a></p></div></section>
+<figure class="wide" id="doves"><img id="dovesImg" src="img/wide/dovesG.webp" alt="Birds over a Berlin park"></figure>
+
+<section class="band">
+  <figure class="suit"><img src="img/sm/IMG_4540.webp" alt="A suit standing in the bushes">
+    <figcaption class="cap">Berlin, on the way to work. He is fine. He said so.</figcaption></figure>
+  <div>
+    <p class="eb">If you manage a team</p>
+    <p class="quote">Your best people don't tell you they're running out. They just get quieter.</p>
+    <p style="margin-top:26px">Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.</p>
+    <p style="margin-top:16px">This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.</p>
+    <p class="pull">Your team won't have to explain their week to me.</p>
+  </div>
+</section>
+
+<figure class="wide"><img src="img/wide/IMG_4753.webp" alt="Nutcrackers in a shop window">
+  <figcaption>A shop window on my street. Everyone standing to attention, nobody breathing.</figcaption></figure>
+
+<section class="about" id="about">
+  <div class="top">
+      <p class="eb">About me</p>
+      <h2>I needed this myself, first.</h2>
+      <img src="about-liraz.jpeg" alt="Liraz Axelrad">
+      <p>I'm Liraz. I live in Berlin, I've worked as a product manager for more than twenty years, and I've been practicing Buddhist meditation since long before I had any intention of teaching it.</p>
+      <p>Part of why I started was ordinary and unglamorous: I wanted to stop waking at four in the morning arguing with my boss in my head. I asked a teacher once how to take the calm of a retreat back to work. He said it isn't always possible: that some jobs don't allow peace of mind, and that wisdom includes knowing when to change something. I spent years disagreeing with him, and then years learning what he meant.</p>
+      <p>I trained as an MBSR teacher to deepen my own practice, and ended up teaching the course in Prenzlauer Berg in two languages. I write in Hebrew, bake more than is sensible, walk the city daily, and lived in India for three years.</p>
+      <p>So I am not arriving from somewhere calmer to tell anyone how to live. I have had the bad quarter and the four in the morning. What I teach is the thing that worked on me while I was still in it: plain language, no belief required, in the amount of time people actually have.</p>
+  </div>
+  <div class="proof">
+    <p class="lead">I know what that costs. I've done it longer than most.</p>
+    <div class="row">
+      <div class="c"><h3>Twenty years in product</h3>
+        <p>Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix and others. Nobody will have to explain a reorg, a slipped deadline or a bad quarter to me.</p>
+        <p class="more"><a href="/en/pm">More on my product management career</a></p></div>
+      <div class="c"><h3>Fifteen years of practice</h3>
+        <p>Buddhist insight practice since 2011, retreats, three years living in India, and a certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. You will be taught by someone who still does this daily, not from a curriculum.</p>
+        <p class="more"><a href="/en/meditation">More on my meditation practice</a></p></div>
+    </div>
+  </div>
+</section>
+
+<figure class="wide"><img src="img/wide/PXL_20201225_142323249.webp" alt="Women dancing in saris on a Berlin street">
+  <figcaption>Christmas morning, Berlin. Not everyone is having the same week you are.</figcaption></figure>
+
+<section class="list">
+  <div class="cols">
+    <div class="col">
+      <p class="eb" id="companies">For companies and teams</p>
+      <ol class="offers">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h3l4-3.5v11L7 14H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 7.5a5 5 0 0 1 0 5M16.5 5a8.5 8.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="t2">A talk</span>
+          <span class="d">Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.</span>
+          <span class="m">One session · 20 to 200 people</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="3" cy="7" r="1.6" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/><circle cx="12" cy="7" r="1.6" fill="currentColor"/><circle cx="16" cy="7" r="1.6" fill="currentColor"/><circle cx="3" cy="13" r="1.6" fill="currentColor"/><circle cx="7" cy="13" r="1.6" fill="currentColor"/><circle cx="12" cy="13" r="1.6" fill="currentColor"/><circle cx="16" cy="13" r="1.6" fill="currentColor"/></svg><span class="t2">Eight-week MBSR</span>
+          <span class="d">The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.</span>
+          <span class="m">8 weeks · up to 20</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 13.5h2.6M8.2 13.5h2.6M13.4 13.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 7.5h2.6M8.2 7.5h2.6M13.4 7.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg><span class="t2">Guided sessions</span>
+          <span class="d">A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.</span>
+          <span class="m">Weekly · 30 to 60 minutes</span></li>
+      </ol>
+    </div>
+    <div class="col">
+      <p class="eb" id="individuals">For individuals</p>
+      <ol class="offers">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="2.4" fill="currentColor"/><path d="M8.5 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.6 3"/></svg><span class="t2">Starting, or keeping going</span>
+          <span class="d">If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one.</span>
+          <span class="m">1:1 · ongoing or a few sessions</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="6" r="2.2" fill="currentColor"/><circle cx="15" cy="14" r="2.2" fill="currentColor"/><path d="M6.6 7.6 13.4 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="t2">PM mentoring</span>
+          <span class="d">Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next.</span>
+          <span class="m">1:1 · Product League and Give &amp; Tech alumni</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6.5C8.5 5.2 6 5 3.5 5.4v9.2C6 14.2 8.5 14.4 10 15.7c1.5-1.3 4-1.5 6.5-1.1V5.4C14 5 11.5 5.2 10 6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 6.5v9.2" stroke="currentColor" stroke-width="1.5"/></svg><span class="t2">Reading and practice group</span>
+          <span class="d">If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta.</span>
+          <span class="m">Small group · by invitation</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="contact">
+  <p class="eb">Get in touch</p>
+  <h2>Let's talk for half an hour.</h2>
+  <div class="cgrid">
+    <div>
+      <p>Pick a time that suits you. I confirm every request personally, so you'll hear back from me rather than get an automatic booking.</p>
+      <p class="day">Monday 22 December</p>
+      <span class="slot">09:00</span><span class="slot">10:30</span>
+      <p class="day">Tuesday 23 December</p>
+      <span class="slot">14:00</span><span class="slot">15:30</span>
+      <p class="day">Thursday 8 January</p>
+      <span class="slot">09:00</span><span class="slot">10:30</span><span class="slot">14:00</span>
+    </div>
+    <div>
+      <p>Or send a message and I'll reply by email.</p>
+      <input class="field" placeholder="Your name">
+      <input class="field" placeholder="you@example.com">
+      <select class="field"><option>What are you interested in?</option><option>A talk for my team</option><option>Eight-week MBSR</option><option>Weekly guided sessions</option><option>Meditation, one to one</option><option>PM mentoring</option></select>
+      <textarea class="field" rows="4" placeholder="Tell me a bit…"></textarea>
+      <p class="acts"><a class="b1" href="#">Send</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Liraz Axelrad</span>
+  <span class="soc"><a href="#">LinkedIn</a><a href="#">Instagram</a><a href="#">Facebook</a></span>
+  <a href="/">עברית</a>
+</footer>
+
+
+<div id="sw">
+  <b>Doves photo</b>
+  <label>Height <output id="out">1.70 : 1</output></label>
+  <input id="rng" type="range" min="135" max="260" step="5" value="190">
+  <p id="hint">Shorter means less picture. Choose what the band keeps.</p>
+  <div class="row">
+    <button data-p="0%">keep sky</button>
+    <button data-p="48%" class="on">both</button>
+    <button data-p="100%">keep road</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="inset"> narrower, not full width</label>
+  <span id="px"></span>
+</div>
+<style>
+ #sw{position:fixed;left:16px;bottom:16px;z-index:99;background:#fff;
+   border:1px solid var(--hair);padding:13px 15px;display:flex;flex-direction:column;
+   gap:7px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.09);width:248px}
+ #sw b{font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+   color:var(--accent);margin-bottom:2px}
+ #sw label{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+ #out{color:var(--ink)}
+ #rng{width:100%;margin:0;accent-color:var(--accent)}
+ #hint{font-size:11.5px;line-height:1.45;color:var(--muted);margin:2px 0 4px}
+ #sw .row{display:flex;gap:6px}
+ #sw .row button{flex:1;font:inherit;font-size:12px;background:none;
+   border:1px solid var(--hair);padding:5px 4px;cursor:pointer;color:var(--ink)}
+ #sw .row button:hover{border-color:var(--accent)}
+ #sw .row button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+ #sw .chk{font-size:12px;justify-content:flex-start;gap:7px;align-items:center;cursor:pointer}
+ #px{color:var(--muted);font-size:11.5px}
+ #doves img{height:auto!important;aspect-ratio:var(--dr,1.9)/1;object-position:50% var(--dp,48%)}
+ #doves.inset{max-width:900px;margin:0 auto;border-left:1px solid var(--hair);
+   border-right:1px solid var(--hair)}
+</style>
+<script>
+ const fig=document.getElementById('doves'), rng=document.getElementById('rng'),
+       out=document.getElementById('out'), px=document.getElementById('px'),
+       inset=document.getElementById('inset');
+ function set(r,scroll){
+   fig.style.setProperty('--dr', r);
+   out.textContent=Number(r).toFixed(2)+' : 1';
+
+   requestAnimationFrame(()=>{px.textContent=Math.round(
+     document.getElementById('dovesImg').getBoundingClientRect().height)+'px tall on this screen';});
+   if(scroll) fig.scrollIntoView({block:'center',behavior:'smooth'});
+ }
+ rng.oninput=()=>set(rng.value/100,false);
+ document.querySelectorAll('#sw .row button').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('#sw .row button').forEach(x=>x.classList.remove('on'));
+   b.classList.add('on');
+   fig.style.setProperty('--dp', b.dataset.p);
+   set(rng.value/100,true);});
+ inset.onchange=()=>{fig.classList.toggle('inset',inset.checked);set(rng.value/100,false);};
+ set(1.9,false);
+</script>
+</body>
+</html>

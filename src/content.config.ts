@@ -35,7 +35,20 @@ const writingSchema = z.object({
   tags: z.array(z.string()).default([]),
 });
 
+/*
+ * The English one-pager's prose sections. One file per section, so Liraz can
+ * change a paragraph without opening a component. Currently just about.md,
+ * which is her own writing rather than a placeholder.
+ */
+const enHomeSchema = z.object({
+  title: z.string(),
+});
+
 export const collections = {
+  enHome: defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/en-home" }),
+    schema: enHomeSchema,
+  }),
   menuHe: defineCollection({
     loader: glob({ pattern: "**/*.md", base: "./src/content/menu/he" }),
     schema: menuSchema,

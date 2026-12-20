@@ -1,37 +1,175 @@
 ---
-import { getCollection } from "astro:content";
+/*
+ * The English site, redesigned 2026-12: one page, no blog.
+ *
+ * Order of bands, settled with her: hero, the doves, the manager band, the
+ * shop window, About with her portrait and the two credential boxes, the
+ * saris, the two offer ladders, contact with real booking, footer.
+ *
+ * ⚠️ English is an independent site, not a translation of the Hebrew one, and
+ * nothing here should be justified by what the Hebrew site does. She said so
+ * explicitly, and she is considering a different address for it.
+ *
+ * ⚠️ All the copy except the About prose and the credentials lead is still
+ * Claude's placeholder. She rewrites it in src/data/en-home.ts; do not polish
+ * it in the meantime. docs/english-repositioning.md has the reasons behind
+ * every decision on this page, including the ones that look like faults.
+ */
+import { getEntry, render } from "astro:content";
 import HtmlShell from "../../layouts/HtmlShell.astro";
-import { HomeMenu } from "../../components/HomeMenu";
-import Footer from "../../components/Footer.astro";
+import EnNav from "../../components/en/EnNav.astro";
+import EnFooter from "../../components/en/EnFooter.astro";
+import WidePhoto from "../../components/en/WidePhoto.astro";
+import OfferMark from "../../components/en/OfferMark.astro";
+import EnContact from "../../components/en/EnContact.astro";
 import { en } from "../../data/site.en";
-import { buildMenuItems, firstParagraph } from "../../lib/menu";
-import { sortPostsByDateDesc } from "../../lib/writing";
+import { enHome, enHomeBooking, enHomeContact } from "../../data/en-home";
 import { profilePageSchema, siteOrigin } from "../../lib/seo";
 
-const entries = await getCollection("menuEn");
-const items = buildMenuItems(entries);
 const origin = siteOrigin(Astro.site);
+const { hero, band, about, offers, photos, contactSection } = enHome;
 
-// The homepage panel for "Writing" shows the newest blog post instead of
-// its own static teaser text, so it stays current as new posts are added.
-const [newestPost] = sortPostsByDateDesc(await getCollection("writingEn"));
-const writingItem = items.find((item) => item.key === "writing");
-if (newestPost && writingItem) {
-  writingItem.title = newestPost.data.title;
-  writingItem.body = firstParagraph(newestPost.body ?? "");
-}
+// Her own words, in a file of their own so she can change a sentence without
+// opening a component.
+const aboutEntry = await getEntry("enHome", "about");
+const { Content: AboutProse } = await render(aboutEntry!);
+
+const ladders = [offers.companies, offers.individuals];
+
 ---
 
 <HtmlShell
   lang={en.locale}
   dir={en.dir}
-  title={`${en.name} — ${en.tagline}`}
-  description={en.description}
+  title={enHome.seo.title}
+  description={enHome.seo.description}
   alternateHref="/"
+  palette="en2026"
   jsonLd={profilePageSchema(en, origin)}
 >
-  <div class="flex h-screen flex-col">
-    <HomeMenu client:load name={en.name} tagline={en.tagline} homeHref={en.homeHref} dir={en.dir} items={items} />
-    <Footer nameLabel={en.name} footer={en.footer} compact />
+  <div class="en-home">
+    <EnNav
+      name={en.name}
+      nav={enHome.nav}
+      navCtaLabel={enHome.navCtaLabel}
+      navCtaHref={enHome.navCtaHref}
+      mirrorHref={en.footer.mirrorHref}
+      mirrorLabel={en.footer.mirrorLabel}
+    />
+
+    {/*
+      ⚠️ Three blocks and no more. It briefly had four and she read it as busy
+      at a glance; tightening the spacing did not fix it, only a real cut did.
+      Centred rather than left-aligned, her call: once the photograph moved out
+      of the hero, left-aligned text left a dead area on the right.
+    */}
+    <section class="en-hero" id="top">
+      <p class="en-eyebrow">{hero.eyebrow}</p>
+      <h1>{hero.headline}</h1>
+      <p class="en-hero-promise">
+        {hero.promise}<br /><span>{hero.promiseSecond}</span>
+      </p>
+      <p class="en-acts">
+        <a class="en-btn" href={hero.ctaHref}>{hero.ctaLabel}</a>
+        <a class="en-btn-plain" href={hero.secondaryHref}>{hero.secondaryLabel}</a>
+      </p>
+    </section>
+
+    <WidePhoto photo={photos.doves} lazy={false} />
+
+    {/*
+      The one section that picks a side. The quote on the left does what a
+      photograph used to: gives the eye somewhere to land before the
+      paragraphs. (The headless-suit picture was here and is out; it argued
+      against the sentence beside it.)
+    */}
+    <section class="en-band">
+      <div>
+        <p class="en-eyebrow">{band.eyebrow}</p>
+        <p class="en-band-quote">{band.quote}</p>
+      </div>
+      <div>
+        {band.paragraphs.map((text) => <p>{text}</p>)}
+        <p class="en-band-pull">{band.pull}</p>
+      </div>
+    </section>
+
+    <WidePhoto photo={photos.shopWindow} />
+
+    <section class="en-about" id="about">
+      <div class="en-about-top">
+        <p class="en-eyebrow">{about.eyebrow}</p>
+        <h2>{about.heading}</h2>
+        {/*
+          ⚠️ A circular crop on a pure white square, so a rectangle would put
+          four white corners on the off-white ground. border-radius clips them;
+          the circle in the file is inscribed exactly, so no white rim is left.
+          shape-outside wraps the text round the curve.
+        */}
+        <img src={about.portrait} alt={about.portraitAlt} width="210" height="210" loading="lazy" />
+        <div class="en-prose"><AboutProse /></div>
+      </div>
+
+      <div class="en-proof">
+        <p class="en-proof-lead">{about.credentialsLead}</p>
+        <div class="en-proof-row">
+          {
+            about.credentials.map((c) => (
+              <div class="en-proof-cell">
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+                <p class="en-proof-more">
+                  <a href={c.href}>{c.linkLabel}</a>
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <WidePhoto photo={photos.saris} />
+
+    {/*
+      ⚠️ The two ladders are NOT equal. Companies sit in the wide white card;
+      individuals beside it with no card of its own, on the panel. Two matching
+      white boxes claimed the audiences matter to her equally, and they do not.
+      Her call after seeing both live. Do not "restore" the equal pair.
+
+      ⚠️ `subgrid` is what keeps the rules between offers aligned across the
+      two boxes: without it they sit at different heights because the texts
+      differ in length, and she spotted that immediately. Padding nudges would
+      not survive an edit; this does.
+    */}
+    <section class="en-offers">
+      <div class="en-offers-cols">
+        {
+          ladders.map((group, i) => (
+            <div class={i === 0 ? "en-offers-col en-offers-col-main" : "en-offers-col"}>
+              <p class="en-eyebrow" id={group.id}>
+                {group.eyebrow}
+              </p>
+              <ol class="en-offer-list">
+                {group.offers.map((offer) => (
+                  <li>
+                    <OfferMark mark={offer.mark} />
+                    <span class="en-offer-title">{offer.title}</span>
+                    <span class="en-offer-body">{offer.body}</span>
+                    <span class="en-offer-note">{offer.note}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      {/* Logistics, not biography, which is why Berlin is here and not in About. */}
+      <p class="en-offers-availability">{offers.availability}</p>
+    </section>
+
+    <EnContact section={contactSection} booking={enHomeBooking} contact={enHomeContact} />
+
+    <EnFooter footer={en.footer} />
+
   </div>
 </HtmlShell>

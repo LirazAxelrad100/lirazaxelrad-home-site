@@ -1,0 +1,65 @@
+---
+/*
+ * Contact on the English one-pager: the calendar on the left, the message form
+ * on the right, both at once.
+ *
+ * The Hebrew contact page puts them behind two tabs because the slot picker is
+ * tall enough that stacking would push the form below the fold. Here there is
+ * room side by side, and a one-pager has no second page to send anyone to.
+ *
+ * ⚠️ These are the SAME React components the Hebrew site uses, unchanged, so
+ * they still post to the real /api/slots, /api/book and /api/contact and carry
+ * all three antispam layers (off-screen honeypot, signed form token, per-IP
+ * throttle). They are restyled from outside by `.en-contact` in global.css,
+ * exactly as `.contact-card` restyles them for Hebrew. Do not fork them: a
+ * broken form-token flow silently 400s every genuine visitor.
+ *
+ * Both components fetch /api/form-token on mount, so this page makes two of
+ * those requests instead of one. It is a signed string and nothing else.
+ */
+import { BookingPicker } from "../BookingPicker";
+import { ContactForm } from "../ContactForm";
+import type { BookingContent, ContactPageContent, EnHomeContent } from "../../data/types";
+
+interface Props {
+  section: EnHomeContent["contactSection"];
+  booking: BookingContent;
+  contact: ContactPageContent;
+}
+
+const { section, booking, contact } = Astro.props;
+---
+
+<section class="en-contact" id="contact">
+  <p class="en-eyebrow">{section.eyebrow}</p>
+  <h2>{section.heading}</h2>
+  <div class="en-contact-grid">
+    <div>
+      {/*
+        One week of free times, with a link to the rest. Her call: the contact
+        band is dark, and nine days of chips made it enormous. The Hebrew
+        contact page passes no `daysShown` and still lists every day.
+      */}
+      <BookingPicker
+        client:visible
+        daysShown={7}
+        labels={booking}
+        topicOptions={contact.formLabels.topicOptions}
+        topicPlaceholder={contact.formLabels.topicPlaceholder}
+        locale="en"
+      />
+    </div>
+    <div>
+      <p class="en-contact-lead">{section.messageLead}</p>
+      <ContactForm client:visible labels={contact.formLabels} />
+    </div>
+  </div>
+
+  {/* Both halves need JavaScript, so without it the picker would sit on
+      "loading" forever. Leave a way to reach her that always works. */}
+  <noscript>
+    <p class="en-contact-lead">
+      <a href={`mailto:${contact.directEmailLabel}`}>{contact.directEmailLabel}</a>
+    </p>
+  </noscript>
+</section>

@@ -60,6 +60,11 @@ export interface BookingContent {
   successTitle: string;
   successBody: string;
   errorMessage: string;
+  /*
+   * Reveals the day groups beyond `daysShown`. Optional: without it (Hebrew)
+   * the picker lists every free time it was given, as it always has.
+   */
+  moreDates?: string;
 }
 
 /** One row in the homepage's "בואו נעבוד ביחד" list. */
@@ -214,4 +219,111 @@ export interface SiteData {
   contact: ContactPageContent;
   booking: BookingContent;
   footer: FooterContent;
+}
+
+/* ------------------------------------------------------------------ *
+ * The English one-pager (/en), redesigned 2026-12.
+ *
+ * English is an independent site, not a translation, and since 2026-12-18 it
+ * is a single page: hero, a band for the manager, About, the two offer ladders
+ * and contact. Its copy lives in `src/data/en-home.ts` and the About prose in
+ * `src/content/en-home/about.md`, so a sentence can be changed without
+ * touching a component.
+ *
+ * ⚠️ Everything here except the About prose and the credentials lead is still
+ * Claude's placeholder wording, and Liraz knows it — see
+ * docs/english-repositioning.md. Do not polish it; she rewrites it herself.
+ * ------------------------------------------------------------------ */
+
+/** A full-width photograph band. Captions are hers to write. */
+export interface EnPhoto {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Her photographs are cut to shape in the file, never with object-fit. */
+  width: number;
+  height: number;
+}
+
+/** One row of an offer ladder. `mark` picks a drawn SVG in OfferMark.astro. */
+export interface EnOffer {
+  mark: "talk" | "mbsr" | "weekly" | "starting" | "mentoring" | "reading";
+  title: string;
+  /** The offer in a sentence or two. */
+  body: string;
+  /** The small print: shape, length, who it is for. */
+  note: string;
+}
+
+/** One of the two ladders. Companies are the business; individuals sit beside. */
+export interface EnOfferGroup {
+  /** Anchor id, so the nav can point at this ladder. */
+  id: string;
+  eyebrow: string;
+  offers: EnOffer[];
+}
+
+/** One of the two credential boxes under the About prose. */
+export interface EnCredential {
+  title: string;
+  body: string;
+  linkLabel: string;
+  href: string;
+}
+
+export interface EnHomeContent {
+  /*
+   * The browser tab, the search result and the social card. Placeholder like
+   * the rest, but it cannot simply be `name — tagline` any more: that tagline
+   * is the old English positioning this page replaces, and it carries an
+   * em-dash, which her no-dashes rule covers wherever a reader sees it.
+   */
+  seo: { title: string; description: string };
+  nav: NavLink[];
+  navCtaLabel: string;
+  navCtaHref: string;
+  hero: {
+    eyebrow: string;
+    headline: string;
+    /** Two sentences, the second set off on its own line. */
+    promise: string;
+    promiseSecond: string;
+    ctaLabel: string;
+    ctaHref: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+  };
+  photos: {
+    doves: EnPhoto;
+    shopWindow: EnPhoto;
+    saris: EnPhoto;
+  };
+  /** Addressed to the person who signs, and the only section flagged that way. */
+  band: {
+    eyebrow: string;
+    quote: string;
+    paragraphs: string[];
+    pull: string;
+  };
+  about: {
+    eyebrow: string;
+    heading: string;
+    portrait: string;
+    portraitAlt: string;
+    /** ⚠️ Reaches back to the hero's "showing up, every day, as new". */
+    credentialsLead: string;
+    credentials: EnCredential[];
+  };
+  offers: {
+    companies: EnOfferGroup;
+    individuals: EnOfferGroup;
+    /** Where she can be. Logistics, which is why it is not in About. */
+    availability: string;
+  };
+  contactSection: {
+    eyebrow: string;
+    heading: string;
+    bookingLead: string;
+    messageLead: string;
+  };
 }

@@ -57,6 +57,17 @@ interface Props {
   jsonLd?: unknown;
   /** Keep this page out of search results (still lets crawlers follow its links). */
   noindex?: boolean;
+  /*
+   * Which palette block in global.css this page uses.
+   *
+   * Hebrew pages take the default (warm paper + navy). English is mid-move:
+   * the redesigned one-pager at /en passes "en2026" for off-white and clay,
+   * and the English pages still on the old design fall back to "legacy".
+   * ⚠️ Delete "legacy", its block in global.css and the English-only
+   * BaseLayout / Header / Footer / MenuItemContent / ContactContent together
+   * once no page needs it.
+   */
+  palette?: "en2026" | "legacy";
 }
 
 const {
@@ -69,6 +80,7 @@ const {
   ogType = "website",
   jsonLd,
   noindex = false,
+  palette = lang === "en" ? "legacy" : undefined,
 } = Astro.props;
 
 const alternateLang: Locale = lang === "he" ? "en" : "he";
@@ -89,18 +101,27 @@ const defaultUrl = lang === "he" ? canonicalHref : alternateUrl;
 const ogImage = absolute(image ?? (lang === "he" ? "/og-he.png" : "/og-en.png"));
 const ogLocale = lang === "he" ? "he_IL" : "en_US";
 
-// Hebrew pages need both subsets (her posts quote the odd Latin word); the
-// English pages only ever render Latin.
+/*
+ * Hebrew pages need both subsets (her posts quote the odd Latin word); the
+ * English pages only ever render Latin. The redesigned English page is set in
+ * Rubik throughout, so Heebo would be a file downloaded for nothing: its
+ * palette block maps --font-heebo onto Rubik.
+ */
 const preloadFonts =
-  lang === "he" ? [rubikHebrew, heeboHebrew, rubikLatin, heeboLatin] : [rubikLatin, heeboLatin];
+  lang === "he"
+    ? [rubikHebrew, heeboHebrew, rubikLatin, heeboLatin]
+    : palette === "en2026"
+      ? [rubikLatin]
+      : [rubikLatin, heeboLatin];
 ---
 
 <!--
-  The English site is parked on the old cream palette until it is redesigned;
-  Hebrew gets the warm-paper one. Remove this attribute and the matching
-  `[data-palette="legacy"]` block in global.css together when English moves over.
+  `data-palette` picks the matching block in global.css. Hebrew takes the
+  default warm paper; "legacy" is the old English cream, still worn by the
+  English pages that have not been redesigned yet, and "en2026" is the new
+  off-white and clay on the one-pager at /en.
 -->
-<html lang={lang} dir={dir} class="h-full" data-palette={lang === "en" ? "legacy" : undefined}>
+<html lang={lang} dir={dir} class="h-full" data-palette={palette}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

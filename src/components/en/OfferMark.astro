@@ -1,0 +1,116 @@
+---
+/*
+ * The small mark beside each offer on the English one-pager.
+ *
+ * ⚠️ These are drawn, not taken from an icon set, and each one means
+ * something: a speaker for the talk, EIGHT dots for the eight weeks of MBSR,
+ * a repeating beat for the weekly sessions, a dot with a dashed line
+ * continuing for starting or keeping going, two points joined for mentoring,
+ * an open book for the reading group.
+ *
+ * A row of stock icons is one of the things that makes a page look like every
+ * other page, and no icon set can say "eight weeks" with eight dots. If an
+ * offer is added, draw its mark; don't install an icon library.
+ */
+import type { EnOffer } from "../../data/types";
+
+interface Props {
+  mark: EnOffer["mark"];
+}
+
+const { mark } = Astro.props;
+---
+
+<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+  {
+    mark === "talk" && (
+      <>
+        <path
+          d="M4 10h3l4-3.5v11L7 14H4z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M14 7.5a5 5 0 0 1 0 5M16.5 5a8.5 8.5 0 0 1 0 10"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </>
+    )
+  }
+  {
+    /* Eight dots, one per week of the course. */
+    mark === "mbsr" && (
+      <>
+        <circle cx="3" cy="7" r="1.6" fill="currentColor" />
+        <circle cx="7" cy="7" r="1.6" fill="currentColor" />
+        <circle cx="12" cy="7" r="1.6" fill="currentColor" />
+        <circle cx="16" cy="7" r="1.6" fill="currentColor" />
+        <circle cx="3" cy="13" r="1.6" fill="currentColor" />
+        <circle cx="7" cy="13" r="1.6" fill="currentColor" />
+        <circle cx="12" cy="13" r="1.6" fill="currentColor" />
+        <circle cx="16" cy="13" r="1.6" fill="currentColor" />
+      </>
+    )
+  }
+  {
+    mark === "weekly" && (
+      <>
+        <path
+          d="M3 13.5h2.6M8.2 13.5h2.6M13.4 13.5H16"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+        <path
+          d="M3 7.5h2.6M8.2 7.5h2.6M13.4 7.5H16"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          opacity=".45"
+        />
+      </>
+    )
+  }
+  {
+    mark === "starting" && (
+      <>
+        <circle cx="4" cy="10" r="2.4" fill="currentColor" />
+        <path
+          d="M8.5 10h8"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-dasharray="1.6 3"
+        />
+      </>
+    )
+  }
+  {
+    mark === "mentoring" && (
+      <>
+        <circle cx="5" cy="6" r="2.2" fill="currentColor" />
+        <circle cx="15" cy="14" r="2.2" fill="currentColor" />
+        <path d="M6.6 7.6 13.4 12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </>
+    )
+  }
+  {
+    mark === "reading" && (
+      <>
+        <path
+          d="M10 6.5C8.5 5.2 6 5 3.5 5.4v9.2C6 14.2 8.5 14.4 10 15.7c1.5-1.3 4-1.5 6.5-1.1V5.4C14 5 11.5 5.2 10 6.5z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+        <path d="M10 6.5v9.2" stroke="currentColor" stroke-width="1.5" />
+      </>
+    )
+  }
+</svg>
