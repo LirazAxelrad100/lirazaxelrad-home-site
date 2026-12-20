@@ -1452,6 +1452,133 @@ body {
 }
 
 /* ---------------------------------------------------------------- *
+ * The inner pages: /en/pm, /en/meditation and the rest of the items
+ * ---------------------------------------------------------------- */
+
+/*
+ * An article page in the one-pager's design, 2026-12-20. Her copy unchanged,
+ * only the design adapted.
+ *
+ * ⚠️ The article sits straight on the page ground, NOT on a white card. The
+ * Hebrew site reads out of a white reading card and English deliberately does
+ * not: on this page white is the fill that marks one half of a mirrored pair
+ * (the credential box, the companies ladder), and a page-long white card would
+ * spend that signal on a page that has no pair to make.
+ *
+ * ⚠️ The measure is capped in `ch`, not px. These are long reads, and the
+ * number that matters is characters per line, not the width of the box.
+ */
+.en-article {
+  padding: 72px var(--en-pad) 0;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.en-article-head {
+  margin: 0 0 44px;
+}
+
+/*
+ * ⚠️ The measure sits on the h1, NOT on the header around it. `ch` is read
+ * against the font-size of the element that carries it, so 20ch on the header
+ * meant 20 characters of the 16px body font: the title came out ~190px wide
+ * and "What I did so far, what I hope to do" broke over five lines. On the h1
+ * it means 20 characters of the h1's own size, which is what it looks like it
+ * should mean.
+ */
+.en-article-head h1 {
+  font-size: clamp(30px, 3.6vw, 46px);
+  max-width: 20ch;
+  margin: 0;
+}
+
+.en-article-body {
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-text-body);
+}
+
+.en-article-body p {
+  margin: 0 0 20px;
+}
+
+/*
+ * ⚠️ These come from paragraphs she wrote as `**Now**` and `**Mentoring**`,
+ * promoted to <h2> in EnArticle.astro. The big top margin is what makes them
+ * read as the section breaks they are; the legacy design rendered them as bold
+ * paragraphs and the page had no visible structure at all.
+ */
+.en-article-body h2 {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 52px 0 18px;
+}
+
+.en-article-body h2:first-child {
+  margin-top: 0;
+}
+
+.en-article-body ul {
+  margin: 0 0 20px;
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+
+.en-article-body li {
+  margin-bottom: 6px;
+}
+
+.en-article-body a {
+  color: var(--color-accent);
+  text-decoration: none;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+.en-article-body a:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.en-article-body strong {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Round and after the text, as on the Hebrew about page. */
+.en-article-portrait {
+  display: block;
+  margin: 40px 0 0;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/*
+ * ⚠️ One button, no words, and NOT a dark band: contact is the one dark band
+ * on the one-pager and repeating it here would spend it. The hairline is what
+ * closes the article; without it the button floats.
+ */
+.en-article-close {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px var(--en-pad) 72px;
+}
+
+.en-article-close::before {
+  content: "";
+  display: block;
+  max-width: 68ch;
+  height: 1px;
+  background: var(--color-border);
+  margin: 0 0 44px;
+}
+
+/* ---------------------------------------------------------------- *
  * The footer
  * ---------------------------------------------------------------- */
 
@@ -1538,6 +1665,41 @@ body {
 
   .en-proof-cell {
     padding: 22px 22px 20px;
+  }
+
+  .en-article {
+    padding-top: 44px;
+  }
+
+  .en-article-head {
+    margin-bottom: 32px;
+  }
+
+  .en-article-head h1 {
+    max-width: none;
+  }
+
+  .en-article-body {
+    font-size: 16.5px;
+  }
+
+  .en-article-body h2 {
+    margin-top: 40px;
+  }
+
+  .en-article-portrait {
+    width: 180px;
+    height: 180px;
+    margin-inline: auto;
+  }
+
+  .en-article-close {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .en-article-close::before {
+    margin-bottom: 32px;
   }
 
   /* Stacked, the copy runs to five or six lines and a square that tall would

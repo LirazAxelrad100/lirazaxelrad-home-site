@@ -1,0 +1,61 @@
+---
+/*
+ * An English inner page in the one-pager's design: /en/pm, /en/meditation and
+ * the rest of the menu items.
+ *
+ * ⚠️ Her copy is UNCHANGED. "same text, adapt design to this new one", her
+ * instruction 2026-12-20. The .md files were not touched; everything here is
+ * presentation. If a line reads badly, that is hers to rewrite in the .md.
+ *
+ * This replaced `MenuItemContent.astro`, the legacy cream renderer, which was
+ * deleted with it: nothing else used it. The rest of the legacy design is
+ * still needed by /en/contact, /en/writing/* and booking-review. See CLAUDE.md.
+ *
+ * The two promotions below are the same ones the Hebrew reading card makes,
+ * for the same reason: so that what she types in the .md comes out as the
+ * design draws it. They are deliberately a copy rather than a shared helper,
+ * because Hebrew's version also handles bleeding figures and this one must
+ * not. See the note on duplication in CLAUDE.md.
+ */
+import { marked } from "marked";
+
+interface Props {
+  title: string;
+  eyebrow: string;
+  paragraphs: string[];
+  /** Her portrait, where the photo is the content. Round, after the text. */
+  image?: string;
+}
+
+const { title, eyebrow, paragraphs, image } = Astro.props;
+
+/**
+ * A paragraph that is nothing but bold text is one of her subtitles and
+ * becomes an <h2>. A paragraph that merely *starts* bold is left alone.
+ *
+ * ⚠️ This is what makes "**Now**" and "**Mentoring**" in pm.md read as
+ * headings rather than a bold line in the middle of the prose. The legacy
+ * design rendered them as bold paragraphs, which is why that page had no
+ * visible structure at all.
+ */
+function render(paragraph: string): string {
+  return (marked.parse(paragraph) as string)
+    .trim()
+    .replace(/^<p><strong>([^<]+)<\/strong><\/p>$/, "<h2>$1</h2>");
+}
+---
+
+<article class="en-article">
+  <header class="en-article-head">
+    <p class="en-eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+  </header>
+  <div class="en-article-body">
+    {paragraphs.map((paragraph) => <Fragment set:html={render(paragraph)} />)}
+    {
+      image && (
+        <img class="en-article-portrait" src={image} alt={title} width="240" height="240" loading="lazy" />
+      )
+    }
+  </div>
+</article>

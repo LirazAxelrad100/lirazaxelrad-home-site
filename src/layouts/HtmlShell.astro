@@ -61,11 +61,16 @@ interface Props {
    * Which palette block in global.css this page uses.
    *
    * Hebrew pages take the default (warm paper + navy). English is mid-move:
-   * the redesigned one-pager at /en passes "en2026" for off-white and clay,
-   * and the English pages still on the old design fall back to "legacy".
-   * ⚠️ Delete "legacy", its block in global.css and the English-only
-   * BaseLayout / Header / Footer / MenuItemContent / ContactContent together
-   * once no page needs it.
+   * the one-pager at /en and every menu item page under /en pass "en2026" for
+   * the cool off-white and navy, and what is left of the old design falls back
+   * to "legacy".
+   *
+   * ⚠️ Three pages still need "legacy": /en/contact, /en/writing/* and
+   * booking-review.astro. The first two are slated for deletion with 308
+   * redirects; booking-review is her own approve/decline screen and is not.
+   * Delete "legacy", its block in global.css and the English-only BaseLayout /
+   * Header / Footer / ContactContent together, and only once booking-review
+   * has somewhere else to live.
    */
   palette?: "en2026" | "legacy";
 }

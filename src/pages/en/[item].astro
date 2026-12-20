@@ -1,8 +1,24 @@
 ---
+/*
+ * Every English menu item page: /en/about, /en/pm, /en/meditation,
+ * /en/migration, /en/berlin. In the one-pager's design since 2026-12-20.
+ *
+ * ⚠️ `getStaticPaths` deliberately does NOT filter on `unlisted`. Migration
+ * and Berlin are off the English menu but their pages still build and still
+ * return 200, which is the whole point of `unlisted` rather than deleting the
+ * .md: the copy survives and no link already shared breaks.
+ *
+ * ⚠️ /en/about and /en/writing are slated for deletion with 308 redirects once
+ * the one-pager is live, her call 2026-12-20. Until then about renders here
+ * like any other item.
+ */
 import { getCollection } from "astro:content";
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import MenuItemContent from "../../components/pages/MenuItemContent.astro";
+import HtmlShell from "../../layouts/HtmlShell.astro";
+import EnNav from "../../components/en/EnNav.astro";
+import EnArticle from "../../components/en/EnArticle.astro";
+import EnFooter from "../../components/en/EnFooter.astro";
 import { en } from "../../data/site.en";
+import { enHome } from "../../data/en-home";
 import { splitParagraphs } from "../../lib/menu";
 import { toDescription } from "../../lib/seo";
 
@@ -22,11 +38,50 @@ const alternateHref = SHARED_IDS.includes(entry.id) ? `/${entry.id}` : "/";
 const description = toDescription(paragraphs[0] ?? "", en.description);
 ---
 
-<BaseLayout
-  site={en}
-  title={`${entry.data.title} — ${en.name}`}
+<HtmlShell
+  lang={en.locale}
+  dir={en.dir}
+  title={`${entry.data.title}: ${en.name}`}
   description={description}
   alternateHref={alternateHref}
+  palette="en2026"
 >
-  <MenuItemContent title={entry.data.title} paragraphs={paragraphs} image={entry.data.image} />
-</BaseLayout>
+  <div class="en-home">
+    {/*
+      The one-pager's own bar, pointed back at it. `base` turns its fragment
+      links into real ones; without it every item in the bar would point at a
+      section of a page the reader is not on.
+    */}
+    <EnNav
+      name={en.name}
+      nav={enHome.nav}
+      navCtaLabel={enHome.navCtaLabel}
+      navCtaHref={enHome.navCtaHref}
+      mirrorHref={en.footer.mirrorHref}
+      mirrorLabel={en.footer.mirrorLabel}
+      base="/en"
+    />
+
+    <EnArticle
+      title={entry.data.title}
+      eyebrow={entry.data.eyebrow}
+      paragraphs={paragraphs}
+      image={entry.data.image}
+    />
+
+    {/*
+      ⚠️ One button and no new words. Her instruction was "same text", so this
+      closing strip reuses the hero's own label rather than inventing a line
+      for it. If she wants a sentence here it goes in `en-home.ts`, not here.
+
+      ⚠️ NOT a dark band. Contact is the one dark band on the one-pager and
+      that is deliberate; repeating it at the foot of every inner page would
+      spend the only strong move the design has.
+    */}
+    <section class="en-article-close">
+      <a class="en-btn" href="/en#contact">{enHome.hero.ctaLabel}</a>
+    </section>
+
+    <EnFooter footer={en.footer} />
+  </div>
+</HtmlShell>

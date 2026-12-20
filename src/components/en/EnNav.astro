@@ -10,6 +10,15 @@
  *
  * ⚠️ Baseline alignment, as in the Hebrew nav: `align-items: baseline` with
  * the button pulled back to centre. See global.css.
+ *
+ * ⚠️ `base` is what lets an inner page share this bar. The one-pager's links
+ * are bare fragments (`#about`), which on /en/pm would point at sections that
+ * are not on the page; an inner page passes base="/en" and every link becomes
+ * "/en#about", so the bar sends the reader home to the right place. The name
+ * follows the same rule: "#top" on the one-pager, "/en" elsewhere.
+ *
+ * ⚠️ Leave `base` out and the output is byte-identical to what the one-pager
+ * had before this prop existed. Do not "simplify" it into always prefixing.
  */
 import type { EnHomeContent } from "../../data/types";
 
@@ -20,16 +29,26 @@ interface Props {
   navCtaHref: string;
   mirrorHref: string;
   mirrorLabel: string;
+  /** "/en" on an inner page; omitted on the one-pager itself. */
+  base?: string;
 }
 
-const { name, nav, navCtaLabel, navCtaHref, mirrorHref, mirrorLabel } = Astro.props;
+const {
+  name,
+  nav,
+  navCtaLabel,
+  navCtaHref,
+  mirrorHref,
+  mirrorLabel,
+  base = "",
+} = Astro.props;
 ---
 
 <header class="en-bar">
-  <a class="en-bar-name" href="#top">{name}</a>
+  <a class="en-bar-name" href={base || "#top"}>{name}</a>
   <nav class="en-bar-nav" aria-label="Sections">
-    {nav.map((link) => <a href={link.href}>{link.label}</a>)}
+    {nav.map((link) => <a href={`${base}${link.href}`}>{link.label}</a>)}
     <a href={mirrorHref} lang="he" dir="rtl">{mirrorLabel}</a>
   </nav>
-  <a class="en-bar-cta" href={navCtaHref}>{navCtaLabel}</a>
+  <a class="en-bar-cta" href={`${base}${navCtaHref}`}>{navCtaLabel}</a>
 </header>
