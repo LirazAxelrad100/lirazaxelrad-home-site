@@ -162,7 +162,7 @@ export const enHome: EnHomeContent = {
        * English reader cannot tell from her name whether she is in Tel Aviv,
        * London or Berlin.
        */
-      eyebrow: "For companies and teams, in Berlin or online",
+      eyebrow: "For companies and teams, Berlin or online",
       offers: [
         {
           mark: "talk",
