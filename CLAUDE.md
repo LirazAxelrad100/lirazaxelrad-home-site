@@ -109,7 +109,15 @@ Hebrew pages use `SiteLayout`, `ReadingCard`, `SiteNav`, `SiteFooter`, `ContactC
 - ⚠️ **`vercel.json` is schema-validated and rejects any key it doesn't know, including `"comment"`.** A build failed on exactly that, which meant the preloads never shipped either. Only `source`, `headers`, `has`, `missing` in a headers rule. **Reasoning goes here, not in the JSON.**
 - To re-measure: a `PerformanceObserver` on `layout-shift` with `buffered: true`, plus `performance.getEntriesByType('resource')` for woff2 start/end against FCP. The shift only shows if a font finishes *after* first paint. `heebo-math` / `heebo-symbols` are still fetched cold and deliberately not preloaded.
 
-⚠️ **`_jsxDEV is not a function` = a stale Vite dep cache**, not a bug in the component that rendered blank. A dev server left running across hours of edits does this. Fix: stop it, `rm -rf node_modules/.vite`, start again. Also check for multiple stray `astro dev` processes.
+⚠️ **FIXED 2026-12-20 — `optimizeDeps.include` in `astro.config.mjs` is what keeps the booking picker and the message form alive in dev.** It is not a performance tweak; do not remove it as one.
+
+The symptom was the two React islands on `/en` rendering blank, the calendar and the form side by side, both gone. It showed up twice under different error messages, **`_jsxDEV is not a function`** and **`Cannot read properties of null (reading 'useState')`**, and they are the same fault: **React loaded twice.** Vite serves pre-bundled dependencies with a cache-busting `?v=<hash>` and re-runs its optimizer whenever it discovers a dependency it had not bundled yet. Adding or deleting a page changes what gets crawled, so it re-runs, the hash changes, and an open tab keeps asking for the old one. React's own module and the copy inside react-dom then come from different generations, the shared internals are null, and every hook throws.
+
+⚠️ **Diagnose it by the hash, not the message.** In the page console:
+`[...new Set(performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/deps\/react/.test(n)).map(n=>(n.match(/\?v=([a-f0-9]+)/)||[])[1]))]`
+One hash is healthy; **two means React is loaded twice**. Astro's dev toolbar legitimately carries a hash of its own, so filter to `react`. `node_modules/.vite/deps/_metadata.json` holds the server's current `browserHash`: if an open tab is on an older one, that tab is stale.
+
+Naming the whole React chain in `optimizeDeps.include` (`react`, `react-dom`, `react-dom/client`, both jsx runtimes **and `@astrojs/react/client.js`**, which is what hydrates each island) bundles them all at startup, so there is nothing left to discover and the optimizer does not re-run. Verified by adding and deleting a React page against an open tab: `browserHash` unchanged, one React hash, 15 slots and 5 form fields throughout. ⚠️ **Anything new that pulls in another React package goes in that list too.** If it somehow happens again: stop the dev server, `rm -rf node_modules/.vite`, start it, and **reload the page** rather than trusting hot reload, since a stale tab is half the problem. Also check for stray `astro dev` processes.
 
 ## SEO, redirects and old URLs
 

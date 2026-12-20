@@ -109,5 +109,46 @@ export default defineConfig({
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
+
+    /*
+     * ⚠️ This list is what stops the dev server breaking the booking picker
+     * and the message form mid-session. It is not a performance tweak.
+     *
+     * The failure looked like two different bugs and was one: first
+     * "_jsxDEV is not a function", later "Cannot read properties of null
+     * (reading 'useState')". Both are React being loaded TWICE. Vite serves
+     * pre-bundled dependencies with a cache-busting `?v=<hash>` and re-runs
+     * its optimizer whenever it discovers a dependency it had not bundled
+     * yet. Adding or deleting a page changes what gets crawled, so the
+     * optimizer re-runs, the hash changes, and a tab that is already open
+     * keeps asking for the old one. React's own module and the copy inside
+     * react-dom then come from different generations, the shared internals
+     * are null, and every hook throws. The components render blank: on /en
+     * that is the calendar and the form, side by side, both gone.
+     *
+     * Naming every one of them here means they are all bundled at startup,
+     * so there is nothing left to discover and the optimizer does not re-run.
+     *
+     * ⚠️ `@astrojs/react/client.js` belongs in this list as much as React
+     * does. It is the file that hydrates each island, so if it is bundled in
+     * a different generation from React the result is the same crash.
+     *
+     * ⚠️ Keep this in step with the islands. Anything new that pulls in
+     * another React package (a date picker, a form library) goes here too.
+     *
+     * If it ever happens anyway: stop the dev server, `rm -rf
+     * node_modules/.vite`, start it again, and reload the page rather than
+     * relying on hot reload, since a stale tab is half the problem.
+     */
+    optimizeDeps: {
+      include: [
+        "react",
+        "react-dom",
+        "react-dom/client",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "@astrojs/react/client.js",
+      ],
+    },
   },
 });
