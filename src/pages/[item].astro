@@ -6,7 +6,16 @@ import { he } from "../data/site.he";
 import { splitBodyAndPanels } from "../lib/panels";
 import { toDescription } from "../lib/seo";
 
-const SHARED_IDS = ["about", "pm", "meditation", "migration", "berlin"];
+/*
+ * The Hebrew items that still have an English page of their own. ⚠️ "about"
+ * came OUT 2026-12-20: /en/about was deleted and now redirects to /en.
+ *
+ * ⚠️ Anything not in this list gets NO hreflang, not "/en". hreflang names a
+ * pair, and /en is already the Hebrew homepage's twin; a second Hebrew page
+ * claiming it is not a pair, it is a contradiction. This used to fall back to
+ * "/en", so /updates (which has no English version at all) claimed it too.
+ */
+const SHARED_IDS = ["pm", "meditation", "migration", "berlin"];
 
 export async function getStaticPaths() {
   const entries = await getCollection("menuHe");
@@ -15,7 +24,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { blocks: paragraphs, panels } = splitBodyAndPanels(entry.body ?? "");
-const alternateHref = SHARED_IDS.includes(entry.id) ? `/en/${entry.id}` : "/en";
+const alternateHref = SHARED_IDS.includes(entry.id) ? `/en/${entry.id}` : null;
 // Each item gets its own meta description from its opening paragraph.
 const description = toDescription(paragraphs[0] ?? "", he.description);
 ---

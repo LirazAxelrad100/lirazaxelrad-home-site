@@ -15,6 +15,31 @@ export default defineConfig({
     "/about-me": "/about",
     "/mbsr": "/meditation",
 
+    /*
+     * The English pages the one-pager replaced, removed 2026-12-20. All were
+     * indexed, so they redirect rather than 404: a deleted page that 404s
+     * throws away whatever standing it had.
+     *
+     * ⚠️ /en/contact goes to the ANCHOR, not to /en. The one-pager carries
+     * booking and the message form in its own section, and anyone following
+     * an old contact link wants that section, not the top of the page.
+     *
+     * ⚠️ /en/writing was SIX urls, not one: the index, her two English posts
+     * and two tag pages. Every one of them is listed here. The posts
+     * themselves are NOT deleted from the repo, only unpublished, so the
+     * section can come back without rewriting anything: see
+     * src/content/writing/en/.
+     *
+     * There is no English page these map to, so they all land on /en.
+     */
+    "/en/contact": "/en#contact",
+    "/en/about": "/en",
+    "/en/writing": "/en",
+    "/en/writing/post-1": "/en",
+    "/en/writing/post-2": "/en",
+    "/en/writing/tag/product-management": "/en",
+    "/en/writing/tag/linkedin": "/en",
+
     // The old site's mindfulness offering pages.
     "/my-mindfulness-offering": "/meditation",
     "/my-mindfulness-offering/mindfulness-and-product-managment": "/meditation",

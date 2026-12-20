@@ -5,11 +5,19 @@ import { he } from "../data/site.he";
 import { toDescription } from "../lib/seo";
 ---
 
+{/*
+  ⚠️ alternateHref is null, not "/en". /en/contact was removed 2026-12-20 and
+  the one-pager's contact section is a fragment, which hreflang cannot
+  address. Claiming /en here would give Google two Hebrew pages (this one and
+  the homepage) both naming /en as their English twin, which is not a pair.
+
+  ⚠️ A JSX comment, not an HTML one: `<!-- -->` would be emitted into the page.
+*/}
 <SiteLayout
   site={he}
   title={`${he.contact.title} — ${he.name}`}
   description={toDescription(he.contact.intro, he.description)}
-  alternateHref="/en/contact"
+  alternateHref={null}
   invitation={false}
 >
   <ContactCard site={he} />

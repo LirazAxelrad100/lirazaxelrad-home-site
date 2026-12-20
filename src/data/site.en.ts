@@ -64,7 +64,7 @@ export const en: SiteDataWithWriting = {
   footer: {
     email: "hello@lirazaxelrad.com",
     contactLabel: "Contact",
-    contactHref: "/en/contact",
+    contactHref: "/en#contact",
     socials: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/lirazaxelrad/", icon: "linkedin" },
       { label: "Instagram", href: "https://www.instagram.com/lirazax/", icon: "instagram" },

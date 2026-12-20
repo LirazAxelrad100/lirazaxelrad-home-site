@@ -1,13 +1,11 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { allTags } from "../lib/writing";
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site?.href ?? "https://lirazaxelrad.com/").replace(/\/$/, "");
 
   const menuHe = await getCollection("menuHe");
   const menuEn = await getCollection("menuEn");
-  const writingEn = await getCollection("writingEn");
   const writingHe = await getCollection("writingHe");
 
   const heRoutes = [
@@ -17,12 +15,16 @@ export const GET: APIRoute = async ({ site }) => {
     ...writingHe.map((post) => `/posts/${post.id}`),
     "/contact",
   ];
+  /*
+   * ⚠️ English is the one-pager plus the item pages, and nothing else. The
+   * English blog and /en/contact were removed 2026-12-20; they redirect to
+   * /en, so listing them here would be asking Google to crawl a redirect.
+   * The `writingEn` collection still holds her two English posts, deliberately
+   * unpublished rather than deleted.
+   */
   const enRoutes = [
     "/en",
     ...menuEn.filter((entry) => !entry.data.unlisted).map((entry) => entry.data.href),
-    "/en/contact",
-    ...writingEn.map((post) => `/en/writing/${post.id}`),
-    ...allTags(writingEn).map(({ slug }) => `/en/writing/tag/${slug}`),
   ];
 
   const urls = [...new Set([...heRoutes, ...enRoutes])];

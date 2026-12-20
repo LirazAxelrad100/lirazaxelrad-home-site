@@ -7,7 +7,7 @@ ctaLabel: "More on practicing"
 href: "/en/meditation"
 ---
 
-I invite you - individuals and groups, workplaces, organizations and friends - to practice with me. Before I tell you why practice at all, and why specifically with me, there is one thing I want to make sure doesn’t get lost: **this is an [invitation](/en/contact) to practice together.**
+I invite you - individuals and groups, workplaces, organizations and friends - to practice with me. Before I tell you why practice at all, and why specifically with me, there is one thing I want to make sure doesn’t get lost: **this is an [invitation](/en#contact) to practice together.**
 
 I have been practicing meditation for many years. Which means that I have been practicing Buddhism for many years, but that is a more complicated statement for me. Buddhism is also a religion, and my relationship with religion is complicated. Meditation is a practice. A method. Something one does. 
 
@@ -35,8 +35,8 @@ I offer individuals and groups a framework, guidance and support to begin practi
 
 **Individuals**
 
-If you want to practice meditation but don’t know how to start, or how to continue, [get in touch](/en/contact). We’ll talk and find a framework that supports you in bringing practice into your life, into your everyday life, into the flow of things, into something you do regularly, like brushing your teeth.
+If you want to practice meditation but don’t know how to start, or how to continue, [get in touch](/en#contact). We’ll talk and find a framework that supports you in bringing practice into your life, into your everyday life, into the flow of things, into something you do regularly, like brushing your teeth.
 
 **Groups + work places**
 
-You can [invite me](/en/contact) to give a talk, or to lead weekly practice sessions. In your offices or online. Half an hour or an hour.
+You can [invite me](/en#contact) to give a talk, or to lead weekly practice sessions. In your offices or online. Half an hour or an hour.

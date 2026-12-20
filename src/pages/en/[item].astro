@@ -1,16 +1,15 @@
 ---
 /*
- * Every English menu item page: /en/about, /en/pm, /en/meditation,
- * /en/migration, /en/berlin. In the one-pager's design since 2026-12-20.
+ * Every English menu item page: /en/pm, /en/meditation, /en/migration,
+ * /en/berlin. In the one-pager's design since 2026-12-20.
  *
  * ⚠️ `getStaticPaths` deliberately does NOT filter on `unlisted`. Migration
  * and Berlin are off the English menu but their pages still build and still
  * return 200, which is the whole point of `unlisted` rather than deleting the
  * .md: the copy survives and no link already shared breaks.
  *
- * ⚠️ /en/about and /en/writing are slated for deletion with 308 redirects once
- * the one-pager is live, her call 2026-12-20. Until then about renders here
- * like any other item.
+ * ⚠️ /en/about is GONE, 2026-12-20: about.md was deleted from menu/en and the
+ * URL now 308s to /en. The one-pager carries About in its own section.
  */
 import { getCollection } from "astro:content";
 import HtmlShell from "../../layouts/HtmlShell.astro";
@@ -22,7 +21,10 @@ import { enHome } from "../../data/en-home";
 import { splitParagraphs } from "../../lib/menu";
 import { toDescription } from "../../lib/seo";
 
-const SHARED_IDS = ["about", "pm", "meditation", "migration", "berlin"];
+/* The items that have a Hebrew page too. ⚠️ "about" is gone from the English
+   side entirely; this list is the English half of the same pair as the one in
+   src/pages/[item].astro and the two must stay in step. */
+const SHARED_IDS = ["pm", "meditation", "migration", "berlin"];
 
 export async function getStaticPaths() {
   const entries = await getCollection("menuEn");
@@ -33,7 +35,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const paragraphs = splitParagraphs(entry.body ?? "");
-const alternateHref = SHARED_IDS.includes(entry.id) ? `/${entry.id}` : "/";
+const alternateHref = SHARED_IDS.includes(entry.id) ? `/${entry.id}` : null;
 // Each item gets its own meta description from its opening paragraph.
 const description = toDescription(paragraphs[0] ?? "", en.description);
 ---
