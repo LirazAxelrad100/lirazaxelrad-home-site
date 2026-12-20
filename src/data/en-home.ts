@@ -153,7 +153,16 @@ export const enHome: EnHomeContent = {
   offers: {
     companies: {
       id: "companies",
-      eyebrow: "For companies and teams",
+      /*
+       * ⚠️ The "in Berlin or online" half is LOGISTICS, not a label, and it is
+       * here by her instruction 2026-12-20. It used to be a line of its own
+       * under both ladders (`offers.availability`, now deleted), which put it
+       * nowhere near the thing it qualifies. A company deciding on an
+       * eight-week course needs to know she can be in their room, and an
+       * English reader cannot tell from her name whether she is in Tel Aviv,
+       * London or Berlin.
+       */
+      eyebrow: "For companies and teams, in Berlin or online",
       offers: [
         {
           mark: "talk",
@@ -199,14 +208,6 @@ export const enHome: EnHomeContent = {
         },
       ],
     },
-    /*
-     * Berlin is logistics, not biography, which is why it is here and not in
-     * About: a company deciding on an eight-week course needs to know she can
-     * be in their room, and an English reader cannot tell from her name
-     * whether she is in Tel Aviv, London or Berlin. Her wording to write; the
-     * shape is "in Berlin, or online".
-     */
-    availability: "In Berlin, in your own offices, or online.",
   },
 
   contactSection: {

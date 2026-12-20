@@ -1271,12 +1271,6 @@ body {
 }
 
 /* Where she can be. Logistics, which is why it is here and not in About. */
-.en-offers-availability {
-  margin-top: 30px;
-  font-size: 14.5px;
-  color: var(--color-text-muted);
-}
-
 /* ---------------------------------------------------------------- *
  * Contact: the calendar and the message form, side by side
  *

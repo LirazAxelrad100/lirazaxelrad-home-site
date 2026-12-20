@@ -318,7 +318,6 @@ export interface EnHomeContent {
     companies: EnOfferGroup;
     individuals: EnOfferGroup;
     /** Where she can be. Logistics, which is why it is not in About. */
-    availability: string;
   };
   contactSection: {
     eyebrow: string;
