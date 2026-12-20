@@ -1,4 +1,22 @@
 {
+  // The copy files are code, but what is inside them is prose, and the
+  // defaults treat a 300-character sentence as one unreadable line running
+  // off the right edge. Her words, 2026-12-20: "each box in the offering is
+  // a one long line in vs code".
+  "[typescript]": {
+    "editor.wordWrap": "on",
+    "editor.lineHeight": 24,
+    // A long string is a paragraph here, so wrap it where a reader would.
+    "editor.wordWrapColumn": 100,
+    "editor.minimap.enabled": false,
+    // Stops autocomplete interrupting a sentence inside a string.
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    }
+  },
+
   // Settings for editing the Hebrew content files. VS Code has no
   // right-to-left mode, so these reduce the friction rather than remove it.
   "[markdown]": {
