@@ -21,7 +21,7 @@ Right now I am not working. By choice. Throughout my career I took multiple peri
 
 I offer one-on-one mentoring for Product Managers.
 
-Over the years I've also mentored Product Managers through [Product League](https://productleague.com/) and [Give & Tech](https://giveandtech.org.il/), primarily women. TThe results have been great: many of my mentees have changed jobs, moved into more senior roles, or simply grown more confident and effective in their work.
+Over the years I've also mentored Product Managers through [Product League](https://productleague.com/) and [Give & Tech](https://giveandtech.org.il/), primarily women. The results have been great: many of my mentees have changed jobs, moved into more senior roles, or simply grown more confident and effective in their work.
 
 I can help with things like:
 

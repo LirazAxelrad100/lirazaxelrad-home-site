@@ -15,7 +15,7 @@ I have teachers, Steve and Rosemary Weitzman, who, before every retreat, ask par
 
 I answer no. 
 
-I define myself as someone who practices Buddhism. Definitions, of self and of others, are, as anyone who has practiced Buddhism for ten minutes knows, a very reliable source of dukkha (dukkha — suffering, pain, dissatisfaction).
+I define myself as someone who practices Buddhism. Definitions, of self and of others, are, as anyone who has practiced Buddhism for ten minutes knows, a very reliable source of dukkha (dukkha: suffering, pain, dissatisfaction).
 
 In the early 2000s, I arrived in India, where I began practicing without knowing, without telling myself that what I was doing was practicing. Ten years later, following a broken heart and a major collapse of my life plans, I began practicing knowingly and consciously, acknowledging that this was what I was doing. I went on my first Vipassana retreat in April 2011. It was a week-long insight meditation retreat.
 
@@ -34,7 +34,7 @@ I offer individuals and groups a framework, guidance and support to begin practi
 
 **Individuals**
 
-If you want to practice meditation but don’t know how to start, or how to continue, [get in touch](/en/contact). We’ll talk and find a framework that supports you in bringing practice into your life — into your everyday life, into the flow of things, into something you do regularly, like brushing your teeth.
+If you want to practice meditation but don’t know how to start, or how to continue, [get in touch](/en/contact). We’ll talk and find a framework that supports you in bringing practice into your life, into your everyday life, into the flow of things, into something you do regularly, like brushing your teeth.
 
 **Groups + work places**
 
