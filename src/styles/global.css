@@ -730,23 +730,40 @@ body {
 .en-btn {
   background: var(--color-accent);
   color: var(--color-bg);
+  /*
+   * ⚠️ The border is the same colour as the fill and is there only so this
+   * button is exactly as tall as the outlined .en-btn-plain beside it. Without
+   * it the outlined one stands 2px taller, which shows the moment they stack
+   * at phone width.
+   */
+  border: 1px solid var(--color-accent);
   padding: 13px 22px;
 }
 
 .en-btn:hover {
   background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
   color: var(--color-bg);
 }
 
+/*
+ * ⚠️ An outlined button, not an underlined word. It was text with a 1px
+ * hairline under it, sitting beside the solid navy button, and her verdict was
+ * that it "does not look like a button". A hairline in --color-border is two
+ * shades off the ground, so next to a filled rectangle it read as a footnote.
+ *
+ * Square and the same height as .en-btn: the two are one pair, one filled and
+ * one outlined, which is the whole button vocabulary of this page.
+ */
 .en-btn-plain {
-  color: var(--color-text-primary);
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 3px;
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  padding: 13px 22px;
 }
 
 .en-btn-plain:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-text-primary);
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 /* ---------------------------------------------------------------- *
@@ -958,13 +975,36 @@ body {
   gap: 24px;
 }
 
+/*
+ * ⚠️ A FULL MIRROR of the offer ladders below, not a repeat: there the filled
+ * white card with the solid cap is on the LEFT and the bare column with the
+ * faded cap is on the RIGHT; here it is the other way round. Her call,
+ * 2026-12-20, in three steps: "i liked it more when the rules were not the
+ * same", then "mirroring i mean", then the fill should mirror too.
+ *
+ * ⚠️ The fill and the solid cap stay on the SAME box. They are one signal.
+ * Splitting them, a white fill under a faded bar, would have the two marks
+ * pointing at different boxes.
+ *
+ * ⚠️ Both boxes were filled with --color-panel before this, and that is why
+ * the section looked weak: the panel is one step off the page ground, so a
+ * box of it on the ground barely reads as a box at all. White against the
+ * ground is a real layer; bare against the ground is a real absence. Two
+ * faint panels were neither.
+ */
 .en-proof-cell {
   padding: 26px 28px 24px;
-  background: var(--color-panel);
-  border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-accent);
+  background: transparent;
+  border-top: 3px solid
+    color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
   display: flex;
   flex-direction: column;
+}
+
+.en-proof-cell:last-child {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
 }
 
 .en-proof-cell h3 {
@@ -1043,6 +1083,12 @@ body {
    * one offers are a lesser class of thing. It is defined by its edge.
    */
   background: transparent;
+  /*
+   * ⚠️ A SOFTER cap than the main column's, and it stays that way. Making both
+   * full-strength was tried and she preferred this: "i liked it more when the
+   * rules were not the same". The pair of bars, one solid and one faded, is
+   * the hierarchy, and the credential boxes under About now echo it.
+   */
   border-top: 3px solid
     color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
 }
