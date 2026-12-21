@@ -129,6 +129,16 @@
 
   /* The side gutter every band on the page uses. */
   --en-pad: 44px;
+  /*
+   * ⚠️ The one-pager's content width. Every band runs edge to edge (several
+   * carry their own background and must), so this is applied as a padding
+   * formula, never a max-width: see .en-band. Above ~1270px the gutters grow
+   * and the columns stop. Below it, nothing changes.
+   *
+   * Slightly wider than .en-article's 1120px on purpose: that is one reading
+   * column, these are two.
+   */
+  --en-measure: 1180px;
 }
 
 @theme inline {
@@ -804,8 +814,22 @@ body {
  * The band for the person who manages a team
  * ---------------------------------------------------------------- */
 
+/*
+ * ⚠️ The padding formula is what keeps this section together on a big screen,
+ * and it is not a tidy-up. The panel must run edge to edge, but its two
+ * columns stretch with it while the text inside them is capped (56ch below),
+ * so above about 1270px the leftover width piled up as dead space at the far
+ * right and Liraz read the section as "one side too empty, the other too
+ * full" (2026-12-21). Centring the CONTENT while the background still spans
+ * the viewport is what fixes it; a max-width on this element would shrink the
+ * panel itself and leave the page ground showing down both sides.
+ *
+ * ⚠️ 1180px is the content width, so the gutter grows instead of the columns.
+ * Below ~1270px the max() falls back to --en-pad and nothing changes.
+ */
 .en-band {
-  padding: 66px var(--en-pad);
+  padding-block: 66px;
+  padding-inline: max(var(--en-pad), calc((100% - var(--en-measure)) / 2));
   background: var(--color-panel);
   border-bottom: 1px solid var(--color-border);
   display: grid;
@@ -820,9 +844,14 @@ body {
  * out: it sat beside the paragraph about a team going quiet, so the joke
  * landed on the person reading it. ⚠️ Do not re-propose it for this slot.)
  */
+/*
+ * ⚠️ No max-width here on purpose. There was a 23ch cap and it never applied:
+ * ".en-band p" below is one point more specific and won, so the line has
+ * always taken the 56ch cap. Removed rather than fixed, because the column is
+ * what should measure this line now that the content width is capped above.
+ */
 .en-band-quote {
   font-size: clamp(23px, 2.6vw, 30px);
-  max-width: 23ch;
   margin: 0;
 }
 
@@ -862,7 +891,14 @@ body {
    * below with no gap at all. Every other band on this page is padded on both
    * sides of its content.
    */
-  padding: 80px var(--en-pad) 56px;
+  padding-block: 80px 56px;
+  /*
+   * ⚠️ This is NOT the 800px cap she refused ("half screen is empty"). That
+   * one narrowed the PROSE alone and left the credentials row below it full
+   * width, so the column read as a mistake. This moves the whole section in
+   * together, prose and credentials, so their edges still line up.
+   */
+  padding-inline: max(var(--en-pad), calc((100% - var(--en-measure)) / 2));
 }
 
 /*
@@ -1143,7 +1179,8 @@ body {
  * ---------------------------------------------------------------- */
 
 .en-offers {
-  padding: 72px var(--en-pad);
+  padding-block: 72px;
+  padding-inline: max(var(--en-pad), calc((100% - var(--en-measure)) / 2));
   background: var(--color-panel);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -1281,7 +1318,8 @@ body {
  * ---------------------------------------------------------------- */
 
 .en-contact {
-  padding: 76px var(--en-pad);
+  padding-block: 76px;
+  padding-inline: max(var(--en-pad), calc((100% - var(--en-measure)) / 2));
   /*
    * ⚠️ The one dark band on the page, and it closes it. Her call 2026-12-20,
    * from a live switcher with five grounds on the real page.
