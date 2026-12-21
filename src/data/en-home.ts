@@ -137,7 +137,7 @@ export const enHome: EnHomeContent = {
      * the paragraph that carried it. Replaced "Your team won't have to explain
      * their week to me.", which addressed a manager and no longer fit.
      */
-    pull: "It does not have to be this way. We can learn to notice it early. We can train ourselves to respond better. Smarter. Kinder to ourselves.",
+    pull: "It does not have to be this way. We can learn to notice stress early. We can train ourselves to respond better. Smarter. Kinder to ourselves.",
   },
 
   /*
