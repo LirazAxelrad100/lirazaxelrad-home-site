@@ -170,13 +170,13 @@ export const enHome: EnHomeContent = {
     credentials: [
       {
         title: "Twenty years in product",
-        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix and others. Nobody will have to explain a reorg, a slipped deadline or a bad quarter to me.",
+        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and being pushed back, giving and receiving feedback. I've walked it before.",
         linkLabel: "More on my product management career",
         href: "/en/pm",
       },
       {
-        title: "Fifteen years of practice",
-        body: "Buddhist insight practice since 2011, retreats, three years living in India, and a certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. You will be taught by someone who still does this daily, not from a curriculum.",
+        title: "Practice since 2011",
+        body: "Insight meditation and mindfulness, with more than 1,500 hours of silent retreat practice, including a three month personal retreat. A certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. I still sit every day. I teach from experience, not just curriculum.",
         linkLabel: "More on my meditation practice",
         href: "/en/meditation",
       },
