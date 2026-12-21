@@ -88,14 +88,34 @@ export const enHome: EnHomeContent = {
   },
 
   /*
-   * The only section that picks a side: it is flagged for the person who
-   * signs. The shop-window photograph sits straight after it on purpose,
-   * wooden soldiers against the paragraph about people going quiet.
+   * ⚠️ This section no longer announces an audience. It was flagged "If you
+   * manage a team" until 2026-12-21, when she changed it to "The problem": a
+   * label naming a reader is a sign on a door saying "not for you", and most
+   * readers obey one. The prose still speaks to whoever manages people, and
+   * "your best people" tells them so inside four words, without fencing
+   * anyone else out.
+   *
+   * The shop-window photograph sits straight after it on purpose, wooden
+   * soldiers against the paragraph about people going quiet.
    */
   band: {
-    eyebrow: "If you manage a team",
+    eyebrow: "The problem",
+    /*
+     * ⚠️ Hers, 2026-12-21. Replaced "Your best people don't tell you they're
+     * running out. They just get quieter."
+     *
+     * ⚠️ It is IMPERSONAL on purpose, her call: "the best", not "your best",
+     * and no "you" anywhere in it. The section turns to address the reader
+     * two paragraphs later ("your team"), which is deliberate, a wide shot
+     * before the camera turns. ⚠️ Do not "fix" the quote to match the prose
+     * below it, and do not re-propose "tell you": the second person was taken
+     * out of this sentence deliberately.
+     *
+     * ⚠️ "Running out", not "burning out", her call the same day. Burnout
+     * faintly accuses the manager reading it; see docs/english-repositioning.md.
+     */
     quote:
-      "Your best people don't tell you they're running out. They just get quieter.",
+      "The best people don't say they are running out. They keep coming, but stop showing up.",
     paragraphs: [
       "Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.",
       "This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.",
