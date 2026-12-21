@@ -704,10 +704,27 @@ body {
   margin: 0 auto;
 }
 
-/* The hand-set breaks are a DESKTOP decision; a phone wraps on its own. */
+/*
+ * The hand-set breaks are a DESKTOP decision; a phone wraps on its own.
+ * ⚠️ EXCEPT the last one, which stays at every width: it is the boundary
+ * between the headline's two sentences, and since the headline carries no
+ * full stops (her rule 2026-12-21) that break is the only thing separating
+ * them. Hidden, the line read "is showing up Every day, as new" at every
+ * width from about 400px to 860px. Hiding only the first break costs a phone
+ * nothing, because it wraps there anyway.
+ */
 @media (max-width: 860px) {
-  .wide-break {
+  .en-hero h1 .wide-break:not(:last-of-type) {
     display: none;
+  }
+
+  /*
+   * With the first break gone the first sentence wraps on its own and left
+   * "up" alone on a line at around 620px. Balance spreads it evenly instead.
+   * It only applies here: above 860px the hand-set breaks decide everything.
+   */
+  .en-hero h1 {
+    text-wrap: balance;
   }
 }
 

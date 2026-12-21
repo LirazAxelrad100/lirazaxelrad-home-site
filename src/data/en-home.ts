@@ -13,6 +13,16 @@ import type {
  *
  * ⚠️ No dashes in copy, in either language. A full stop, a comma or a colon
  * instead; ranges are "20 to 200", never "20-200".
+ *
+ * ⚠️ NO TERMINAL FULL STOP on anything a reader sees as a line rather than a
+ * paragraph: headings, the hero, captions, the band quote, the pull quote,
+ * card bodies and the booking and form messages all end bare. Her rule
+ * 2026-12-21: "i kind of like lines ending without dots when possible and not
+ * viewed as a mistake". Full stops BETWEEN sentences inside one string stay,
+ * because dropping those would run the sentences together.
+ * Two deliberate exceptions, both of which WOULD read as a mistake: the two
+ * long problem paragraphs below, which are real running prose, and the seo
+ * description, which is not on the page at all but in a Google result.
  */
 
 export const enHome: EnHomeContent = {
@@ -52,10 +62,10 @@ export const enHome: EnHomeContent = {
      * wraps naturally. ⚠️ Keep a space either side of each "|".
      */
     headline:
-      "A big part of a long career | is showing up. | Every day, as new.",
+      "A big part of a long career | is showing up | Every day, as new",
     promise:
-      "How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.",
-    promiseSecond: "And that is something we can learn.",
+      "How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us",
+    promiseSecond: "And that is something we can learn",
     ctaLabel: "Book a free 30-minute call",
     ctaHref: "#contact",
     secondaryLabel: "Training",
@@ -82,7 +92,7 @@ export const enHome: EnHomeContent = {
       src: "/assets/en/shop-window.webp",
       alt: "A row of wooden nutcracker soldiers standing to attention in a shop window",
       caption:
-        "A shop window on my street. Everyone standing to attention, nobody breathing.",
+        "A shop window on my street. Everyone standing to attention, nobody breathing",
       width: 2480,
       height: 1153,
     },
@@ -90,7 +100,7 @@ export const enHome: EnHomeContent = {
       src: "/assets/en/saris.webp",
       alt: "Women in bright saris dancing in the street, passers-by watching",
       caption:
-        "Christmas morning, Berlin. Not everyone is having the same week you are.",
+        "Christmas morning, Berlin. Not everyone is having the same week you are",
       width: 2480,
       height: 1153,
     },
@@ -123,7 +133,7 @@ export const enHome: EnHomeContent = {
      * faintly accuses the manager reading it; see docs/english-repositioning.md.
      */
     quote:
-      "The best of us don't say we are running out. We keep coming, but stop showing up.",
+      "The best of us don't say we are running out. We keep coming, but stop showing up",
     /*
      * ⚠️ Hers, 2026-12-21, dictated almost whole. Only obvious typos were
      * corrected; the rhythm, the sentence fragments and the list are hers and
@@ -146,7 +156,7 @@ export const enHome: EnHomeContent = {
      * the paragraph that carried it. Replaced "Your team won't have to explain
      * their week to me.", which addressed a manager and no longer fit.
      */
-    pull: "It does not have to be this way. We can learn to notice stress early. We can train ourselves to respond better. Smarter. Kinder to ourselves.",
+    pull: "It does not have to be this way. We can learn to notice stress early. We can train ourselves to respond better. Smarter. Kinder to ourselves",
   },
 
   /*
@@ -156,7 +166,7 @@ export const enHome: EnHomeContent = {
    */
   about: {
     eyebrow: "About me",
-    heading: "I needed this myself, first.",
+    heading: "I needed this myself, first",
     portrait: "/assets/about-liraz.jpeg",
     portraitAlt: "Liraz Axelrad",
     /*
@@ -166,17 +176,17 @@ export const enHome: EnHomeContent = {
      * industry before she has decided whether that is who she sells to.
      * Do not re-propose "I know the cost of a long career in tech".
      */
-    credentialsLead: "I know what that costs. I've done it longer than most.",
+    credentialsLead: "I know what that costs. I've done it longer than most",
     credentials: [
       {
         title: "Twenty years in product",
-        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and being pushed back, giving and receiving feedback. I've walked it before.",
+        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and being pushed back, giving and receiving feedback. I've walked it before",
         linkLabel: "More on my product management career",
         href: "/en/pm",
       },
       {
         title: "Practice since 2011",
-        body: "Insight meditation and mindfulness, with more than 1,500 hours of silent retreat practice, including a three month personal retreat. A certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. I still sit every day. I teach from experience, not just curriculum.",
+        body: "Insight meditation and mindfulness, with more than 1,500 hours of silent retreat practice, including a three month personal retreat. A certified MBSR teacher, trained with the Institute for Mindfulness-Based Approaches. I still sit every day. I teach from experience, not just curriculum",
         linkLabel: "More on my meditation practice",
         href: "/en/meditation",
       },
@@ -213,19 +223,19 @@ export const enHome: EnHomeContent = {
         {
           mark: "talk",
           title: "A talk",
-          body: "Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor.",
+          body: "Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor",
           note: "One session · 20 to 200 people",
         },
         {
           mark: "mbsr",
           title: "Eight-week MBSR",
-          body: "The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load.",
+          body: "The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load",
           note: "8 weeks · up to 20",
         },
         {
           mark: "weekly",
           title: "Guided sessions",
-          body: "A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one.",
+          body: "A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one",
           note: "Weekly · 30 to 60 minutes",
         },
       ],
@@ -237,19 +247,19 @@ export const enHome: EnHomeContent = {
         {
           mark: "starting",
           title: "Starting, or keeping going",
-          body: "If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one.",
+          body: "If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one",
           note: "1:1 · ongoing or a few sessions",
         },
         {
           mark: "mentoring",
           title: "PM mentoring",
-          body: "Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next.",
+          body: "Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next",
           note: "1:1 · Product League and Give & Tech alumni",
         },
         {
           mark: "reading",
           title: "Reading and practice group",
-          body: "If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta.",
+          body: "If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta",
           note: "Small group · by invitation",
         },
       ],
@@ -258,7 +268,7 @@ export const enHome: EnHomeContent = {
 
   contactSection: {
     eyebrow: "Get in touch",
-    heading: "Let's talk. Pick a time slot that suits you or send me a message.",
+    heading: "Let's talk. Pick a time slot that suits you or send me a message",
   },
 };
 
@@ -278,9 +288,9 @@ export const enHomeBooking: BookingContent = {
   intro: "",
   loading: "Loading available times…",
   noSlots:
-    "No open times just now. Send me a message instead and we'll find one.",
+    "No open times just now. Send me a message instead and we'll find one",
   pickTime: "Choose a time",
-  timeZoneNote: "Times shown in your local time ({zone}).",
+  timeZoneNote: "Times shown in your local time ({zone})",
   changeSlot: "Change time",
   name: "Name",
   namePlaceholder: "Your name",
@@ -293,8 +303,8 @@ export const enHomeBooking: BookingContent = {
   sending: "Sending…",
   successTitle: "Request sent",
   successBody:
-    "I'll confirm by email shortly. Nothing is booked until you hear from me, so please don't put it in your calendar just yet.",
-  errorMessage: "That didn't send. Please try again, or use the message form.",
+    "I'll confirm by email shortly. Nothing is booked until you hear from me, so please don't put it in your calendar just yet",
+  errorMessage: "That didn't send. Please try again, or use the message form",
   moreDates: "More dates",
 };
 
@@ -318,9 +328,9 @@ export const enHomeContact: ContactPageContent = {
     message: "Message",
     messagePlaceholder: "Tell me a bit…",
     submit: "Send",
-    successMessage: "Thank you. Your message was sent.",
+    successMessage: "Thank you. Your message was sent",
     errorMessage:
-      "Something went wrong. Please try again, or email me directly.",
+      "Something went wrong. Please try again, or email me directly",
   },
   directEmailLabel: "hello@lirazaxelrad.com",
 };
