@@ -43,13 +43,22 @@ export const enHome: EnHomeContent = {
    */
   hero: {
     eyebrow: "An invitation for people with stressful jobs",
-    headline: "A big part of a long career is showing up. Every day, as new.",
+    /*
+     * ⚠️ The "|" are hand-set line breaks for desktop, her call 2026-12-21.
+     * Left to wrap on its own the line broke after "long", splitting "a long
+     * career" in half; at 56px the first sentence needs ~1450px and the page
+     * gives it 1352, so three lines are forced and only a hand-set break can
+     * put them in sensible places. Below 860px the breaks are hidden and it
+     * wraps naturally. ⚠️ Keep a space either side of each "|".
+     */
+    headline:
+      "A big part of a long career | is showing up. | Every day, as new.",
     promise:
       "How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us.",
     promiseSecond: "And that is something we can learn.",
     ctaLabel: "Book a free 30-minute call",
     ctaHref: "#contact",
-    secondaryLabel: "What this looks like",
+    secondaryLabel: "Training",
     secondaryHref: "#companies",
   },
 

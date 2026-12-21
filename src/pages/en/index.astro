@@ -66,7 +66,14 @@ const ladders = [offers.companies, offers.individuals];
     */}
     <section class="en-hero" id="top">
       <p class="en-eyebrow">{hero.eyebrow}</p>
-      <h1>{hero.headline}</h1>
+      <h1>
+        {hero.headline.split("|").map((line, i) => (
+          <>
+            {i > 0 && <br class="wide-break" />}
+            {i > 0 ? " " : ""}{line.trim()}
+          </>
+        ))}
+      </h1>
       <p class="en-hero-promise">
         {hero.promise}<br /><span>{hero.promiseSecond}</span>
       </p>
@@ -85,14 +92,10 @@ const ladders = [offers.companies, offers.individuals];
       against the sentence beside it.)
     */}
     <section class="en-band">
-      <div>
-        <p class="en-eyebrow">{band.eyebrow}</p>
-        <p class="en-band-quote">{band.quote}</p>
-      </div>
-      <div>
-        {band.paragraphs.map((text) => <p>{text}</p>)}
-        <p class="en-band-pull">{band.pull}</p>
-      </div>
+      <p class="en-eyebrow">{band.eyebrow}</p>
+      <h2 class="en-band-lead">{band.quote}</h2>
+      {band.paragraphs.map((text) => <p>{text}</p>)}
+      <p class="en-band-pull">{band.pull}</p>
     </section>
 
     <WidePhoto photo={photos.shopWindow} />

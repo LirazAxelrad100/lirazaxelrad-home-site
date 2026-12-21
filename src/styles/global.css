@@ -692,10 +692,23 @@ body {
   text-align: center;
 }
 
+/*
+ * ⚠️ No max-width: the breaks are hand-set in the copy now (see en-home.ts).
+ * A 17ch cap used to force the wrap and it broke after "long", cutting
+ * "a long career" in two. Her rule, stated about the band and it applies
+ * here: a cap can only break where the words run out, which is nowhere
+ * meaningful.
+ */
 .en-hero h1 {
   font-size: clamp(34px, 4.4vw, 56px);
-  max-width: 17ch;
   margin: 0 auto;
+}
+
+/* The hand-set breaks are a DESKTOP decision; a phone wraps on its own. */
+@media (max-width: 860px) {
+  .wide-break {
+    display: none;
+  }
 }
 
 .en-hero .en-eyebrow::before {
@@ -713,6 +726,29 @@ body {
 .en-hero-promise span {
   display: inline-block;
   margin-top: 12px;
+}
+
+/*
+ * ⚠️ THE TURN LINES. One treatment for all three, her call 2026-12-21: the
+ * hero's "And that is something we can learn", the problem section's "It does
+ * not have to be this way..." and About's "I know what that costs...". They
+ * do the same job in three places and each had grown its own look (16.5px
+ * light, 16.5px semi-bold with a navy rule, 25px light). Her words: "it's the
+ * only place we use this type... streamline this".
+ *
+ * ⚠️ No rule or bar on these. A navy left rule was the other candidate and
+ * lost for one reason: the hero is CENTRED, and a left border on centred text
+ * reads as broken. Whatever marks these has to work both ways.
+ *
+ * ⚠️ Size and weight only, plus the dark ink against the muted text around
+ * them. Add a mark here and all three need it.
+ */
+.en-hero-promise span,
+.en-band-pull,
+.en-proof-lead {
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 300;
+  line-height: 1.35;
   color: var(--color-text-primary);
 }
 
@@ -832,10 +868,6 @@ body {
   padding-inline: max(var(--en-pad), calc((100% - var(--en-measure)) / 2));
   background: var(--color-panel);
   border-bottom: 1px solid var(--color-border);
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  gap: 52px;
-  align-items: start;
 }
 
 /*
@@ -845,20 +877,58 @@ body {
  * landed on the person reading it. ⚠️ Do not re-propose it for this slot.)
  */
 /*
- * ⚠️ No max-width here on purpose. There was a 23ch cap and it never applied:
- * ".en-band p" below is one point more specific and won, so the line has
- * always taken the 56ch cap. Removed rather than fixed, because the column is
- * what should measure this line now that the content width is capped above.
+ * ⚠️ This is a normal section heading now and it must stay on the SAME scale
+ * as .en-about h2 and .en-contact h2. It used to be a 30px line in a 40%
+ * side column: the only 30px on the page, and the only section heading not
+ * running full width above its own content. Liraz read the page as a whole
+ * screen and caught both (2026-12-21): "we already have many fonts and sizes
+ * and colors... i want some consistency".
+ *
+ * ⚠️ The empty left column it leaves behind was the real complaint, not the
+ * column ratio. Changing the ratio would only have moved the gap. The column
+ * was built to hold a PHOTOGRAPH, which was removed in December; the line
+ * inherited a slot made for something else and nobody re-asked.
+ *
+ * ⚠️ It is also the page's missing <h2>. The section had no heading in the
+ * document outline at all.
  */
-.en-band-quote {
-  font-size: clamp(23px, 2.6vw, 30px);
-  margin: 0;
+/*
+ * ⚠️ The selector is ".en-band h2", NOT ".en-band-lead". `.en-home h2` above
+ * zeroes the margin and is one point more specific, so the class alone lost
+ * and the heading sat flush on the paragraphs. `.en-about h2` and
+ * `.en-contact h2` are written this way for the same reason.
+ *
+ * ⚠️ NO max-width, her call 2026-12-21. A 46ch cap was tried so the line ran
+ * two lines instead of one; it broke after "but", mid-clause, and she refused
+ * it: "there is not logic in breaking it to two". A cap can only break where
+ * the words happen to run out, which is nowhere meaningful. It runs as one
+ * line on a full desktop and wraps naturally below that.
+ */
+.en-band h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  margin: 0 0 32px;
 }
 
-/* Capped, so a 1440px screen doesn't give the paragraphs a 90-character line. */
-.en-band p {
-  max-width: 56ch;
-}
+/*
+ * ⚠️ ONE column, her call 2026-12-21: "one line please no columns in this
+ * section... not for the text or the last line". A two-column version was
+ * built first, because a 56ch measure under a full-width heading leaves the
+ * right side open. She looked at it and refused: her two paragraphs are
+ * different lengths, so the short column left a hole in the bottom right and
+ * the gap had only moved, not gone. ⚠️ Do not re-propose columns here.
+ *
+ * Stacked and measured, the open right side reads as a margin rather than as
+ * a hole, which is how .en-article has always behaved.
+ */
+
+/*
+ * ⚠️ NO measure here, her call 2026-12-21. There was a 56ch cap, which left
+ * the paragraphs in a narrow column down the left while the heading ran the
+ * full width, and that mismatch is what she kept seeing as empty space. The
+ * whole section now runs one width: heading, paragraphs and closing line all
+ * span the content box. ⚠️ Do not reintroduce a cap here, and do not split it
+ * into columns; both were tried this evening and both were refused.
+ */
 
 .en-band p + p {
   margin-top: 16px;
@@ -866,9 +936,6 @@ body {
 
 .en-band-pull {
   margin-top: 26px;
-  padding-left: 18px;
-  border-left: 2px solid var(--color-accent);
-  font-weight: 400;
 }
 
 /* ---------------------------------------------------------------- *
@@ -980,7 +1047,6 @@ body {
  * on a phone, which is unavoidable.
  */
 .en-proof-lead {
-  font-size: clamp(20px, 2.2vw, 25px);
   margin: 0 0 34px;
 }
 
@@ -1673,7 +1739,6 @@ body {
     padding: 72px var(--en-pad) 64px;
   }
 
-  .en-band,
   .en-contact-grid {
     grid-template-columns: 1fr;
     gap: 28px;
