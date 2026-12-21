@@ -19,7 +19,10 @@ import type {
  * card bodies and the booking and form messages all end bare. Her rule
  * 2026-12-21: "i kind of like lines ending without dots when possible and not
  * viewed as a mistake". Full stops BETWEEN sentences inside one string stay,
- * because dropping those would run the sentences together.
+ * because dropping those would run the sentences together. ⚠️ That includes
+ * the one after "showing up" in the headline, even though a hand-set break
+ * follows it on a wide screen: it closes the first of two sentences, and
+ * below 860px, where the breaks are hidden, it is all that divides them.
  * Two deliberate exceptions, both of which WOULD read as a mistake: the two
  * long problem paragraphs below, which are real running prose, and the seo
  * description, which is not on the page at all but in a Google result.
@@ -62,7 +65,7 @@ export const enHome: EnHomeContent = {
      * wraps naturally. ⚠️ Keep a space either side of each "|".
      */
     headline:
-      "A big part of a long career | is showing up | Every day, as new",
+      "A big part of a long career | is showing up. | Every day, as new",
     promise:
       "How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us",
     promiseSecond: "And that is something we can learn",
