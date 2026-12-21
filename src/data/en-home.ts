@@ -104,23 +104,40 @@ export const enHome: EnHomeContent = {
      * ⚠️ Hers, 2026-12-21. Replaced "Your best people don't tell you they're
      * running out. They just get quieter."
      *
-     * ⚠️ It is IMPERSONAL on purpose, her call: "the best", not "your best",
-     * and no "you" anywhere in it. The section turns to address the reader
-     * two paragraphs later ("your team"), which is deliberate, a wide shot
-     * before the camera turns. ⚠️ Do not "fix" the quote to match the prose
-     * below it, and do not re-propose "tell you": the second person was taken
-     * out of this sentence deliberately.
+     * ⚠️ "The best of us", hers 2026-12-21, and the whole section is now one
+     * voice: no "you" anywhere, and she is inside the group rather than
+     * grading it. It went "Your best people" to "The best people" to this.
+     * ⚠️ Do not re-propose "tell you" or "your best people": the second
+     * person was taken out of this sentence deliberately, twice.
      *
      * ⚠️ "Running out", not "burning out", her call the same day. Burnout
      * faintly accuses the manager reading it; see docs/english-repositioning.md.
      */
     quote:
-      "The best people don't say they are running out. They keep coming, but stop showing up.",
+      "The best of us don't say we are running out. We keep coming, but stop showing up.",
+    /*
+     * ⚠️ Hers, 2026-12-21, dictated almost whole. Only obvious typos were
+     * corrected; the rhythm, the sentence fragments and the list are hers and
+     * are the point. Do not join the fragments into sentences.
+     *
+     * ⚠️ These paragraphs speak as "us" and "we", not to a manager about his
+     * team. That is a change of audience for this section, made through the
+     * copy rather than decided in advance, and it has NOT been reconciled
+     * with the quote above (which observes other people) or the pull line
+     * below (which still addresses a manager). See the open question in
+     * docs/english-repositioning.md.
+     */
     paragraphs: [
-      "Pressure doesn't usually arrive as a crisis. It arrives as a slow narrowing: shorter patience, worse decisions, the same meeting three times because nobody is really in the room.",
-      "This isn't a perk and it isn't a day off. It's a trainable skill, keeping your judgment when the pressure doesn't let up, and the people it works for are the ones building something to a deadline. Which is to say, your team.",
+      "Stress does not fall on us one day out of the sky. It creeps on us slowly. It builds on the small stuff. The commute to work. Standing in line waiting for the coffee machine to be available. Fixing the presentation yet again. Writing the KPIs. Selling them to the boss, and the boss's boss. Navigating our own and other people's egos. Not getting acknowledgment when we think we should. Feeling misunderstood, unappreciated.",
+      "And then, suddenly, as if out of the blue, it's there: not wanting to go to work. Dreading the end of the weekend. Feeling tired all the time. Counting days until the next vacation. Scrolling the LinkedIn jobs section. Looking for a way out.",
     ],
-    pull: "Your team won't have to explain their week to me.",
+    /*
+     * ⚠️ Hers, 2026-12-21. This is the section's only turn: her two paragraphs
+     * are both problem, and the old "it's a trainable skill" sentence went with
+     * the paragraph that carried it. Replaced "Your team won't have to explain
+     * their week to me.", which addressed a manager and no longer fit.
+     */
+    pull: "It does not have to be this way. We can learn to notice it early. We can train ourselves to respond better. Smarter. Kinder to ourselves.",
   },
 
   /*
