@@ -43,6 +43,7 @@ export default defineConfig({
     // The old site's mindfulness offering pages.
     "/my-mindfulness-offering": "/meditation",
     "/my-mindfulness-offering/mindfulness-and-product-managment": "/meditation",
+    "/my-mindfulness-offering/mindfulness-for-curious-people": "/meditation",
 
     // The old blog index's pagination. The blog itself now lives on Substack,
     // so page 2 of it is the Substack archive.
@@ -51,10 +52,24 @@ export default defineConfig({
     // own site.
     "/page/2": "/posts",
     "/page/3": "/posts",
+    "/page/4": "/posts",
+    "/page/5": "/posts",
 
     // The old blog's mindfulness category archive.
     "/category/מיינדפולנס": "/meditation",
     "/category/%D7%9E%D7%99%D7%99%D7%A0%D7%93%D7%A4%D7%95%D7%9C%D7%A0%D7%A1": "/meditation",
+    // The same archive under its English slug, which the old site also served.
+    "/category/mindfulness": "/meditation",
+
+    // The old blog's tag archives. Only this one was ever indexed; listed
+    // twice, literal and percent-encoded, for the same reason as the category
+    // above (a client may send the escape lowercase, which the regex misses).
+    "/tag/סאטיפאטנה-סוטרה": "/meditation",
+    "/tag/%D7%A1%D7%90%D7%98%D7%99%D7%A4%D7%90%D7%98%D7%A0%D7%94-%D7%A1%D7%95%D7%98%D7%A8%D7%94": "/meditation",
+
+    // The old WordPress author archive. She is the only author, so it listed
+    // every post; /about is the page a reader landing there actually wants.
+    "/author/lirazaxelrad": "/about",
 
     // Every post moved to Substack keeping its slug, so the old
     // /YYYY/MM/DD/<slug>/ URL maps onto /p/<slug>. Regenerate with
