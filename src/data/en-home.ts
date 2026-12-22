@@ -66,6 +66,13 @@ export const enHome: EnHomeContent = {
    *
    * ⚠️ "An invitation" survived six rejected eyebrows (wellbeing, meditation,
    * support, practice, toolbox, calling). Do not re-propose them.
+   *
+   * ⚠️ The promise line was "in beneficial ways or in ways that are not" from
+   * the 2026-12-18 mockup until 2026-12-22, when she replaced the abstraction
+   * with "whether we increase it or reduce it". Two plain verbs, and it says
+   * stress reduction without the jargon. She offered it as "do we increase it
+   * or reduce it"; "whether" is the only word of it that is not hers, because
+   * a question between commas does not hold in that slot.
    */
   hero: {
     eyebrow: "An invitation for people with stressful jobs",
@@ -80,7 +87,7 @@ export const enHome: EnHomeContent = {
     headline:
       "A big part of a long career | is showing up. | Every day, as new",
     promise:
-      "How we meet the pressure in our lives, in beneficial ways or in ways that are not, is up to us",
+      "How we meet the pressure in our lives, whether we increase it or reduce it, is up to us",
     promiseSecond: "And that is something we can learn",
     ctaLabel: "Book a free 30-minute call",
     ctaHref: "#contact",
