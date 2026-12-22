@@ -75,7 +75,12 @@ const ladders = [offers.companies, offers.individuals];
         ))}
       </h1>
       <p class="en-hero-promise">
-        {hero.promise}<br /><span>{hero.promiseSecond}</span>
+        {hero.promise}{hero.promiseSecond && (
+          <>
+            <br />
+            <span>{hero.promiseSecond}</span>
+          </>
+        )}
       </p>
       <p class="en-acts">
         <a class="en-btn" href={hero.ctaHref}>{hero.ctaLabel}</a>

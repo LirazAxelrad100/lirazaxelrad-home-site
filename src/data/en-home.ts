@@ -87,8 +87,18 @@ export const enHome: EnHomeContent = {
     headline:
       "A big part of a long career | is showing up. | Every day, as new",
     promise:
-      "How we meet the pressure in our lives, whether we increase it or reduce it, is up to us",
-    promiseSecond: "And that is something we can learn",
+      "How we meet the pressure in our lives is up to us. Do we increase it, or reduce it? We can learn and train ourselves to respond wisely",
+    /*
+     * ⚠️ EMPTY, and the hero renders nothing for it. The second line used to
+     * be set apart at 25px in the dark ink, one of the three "turn lines".
+     * 2026-12-22: "no no no to many fonts!" Once the line grew from one beat
+     * to two sentences it was a second paragraph in a second treatment, and
+     * the hero was carrying five: eyebrow, headline, this, the turn line and
+     * the buttons. It is four now. ⚠️ The turn-line treatment itself is NOT
+     * dead: the problem band and About still use it, and it is still one
+     * treatment for both, which was her point on 2026-12-21.
+     */
+    promiseSecond: "",
     ctaLabel: "Book a free 30-minute call",
     ctaHref: "#contact",
     secondaryLabel: "Training",
