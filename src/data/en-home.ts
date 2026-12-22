@@ -265,7 +265,7 @@ export const enHome: EnHomeContent = {
     credentials: [
       {
         title: "Twenty years in product",
-        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and being pushed back, giving and receiving feedback. I've walked it before",
+        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and being pushed back, giving and receiving feedback",
         linkLabel: "More on my product management career",
         href: "/en/pm",
       },
@@ -367,8 +367,8 @@ export const enHome: EnHomeContent = {
         },
         {
           mark: "weekly",
-          title: "Guided sessions",
-          body: "A weekly session of silence practice. Meditation time that sits in the calendar like any other meeting. Not mandatory, for those who want it. Allowing and supporting starting the day with a full breath. Run inside three companies, with high participation levels",
+          title: "Guided meditation",
+          body: "A weekly session of silence practice. Meditation session that sits in the calendar like any other meeting. Not mandatory, for those who want it. Allowing and supporting starting the day with a deep breath. Run inside three companies, with good attendance",
           outcome: "An island of peace at work",
           note: "Weekly · 30 to 60 minutes",
         },
