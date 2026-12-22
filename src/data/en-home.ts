@@ -87,7 +87,7 @@ export const enHome: EnHomeContent = {
     headline:
       "A big part of a long career | is showing up. | Every day, as new",
     promise:
-      "How we meet the pressure in our lives is up to us. Do we increase it, or reduce it? We can learn and train ourselves to respond wisely",
+      "How we meet the pressure in our lives is up to us. | Do we increase it, or reduce it? | We can learn and train ourselves to respond wisely",
     /*
      * ⚠️ EMPTY, and the hero renders nothing for it. The second line used to
      * be set apart at 25px in the dark ink, one of the three "turn lines".

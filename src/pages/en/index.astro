@@ -74,13 +74,20 @@ const ladders = [offers.companies, offers.individuals];
           </>
         ))}
       </h1>
+      {/*
+        ⚠️ Same hand-set breaks as the headline above, and the same "|" and
+        .wide-break, so both switch off together below 860px. One line per
+        SENTENCE here: left to itself the line broke after "up to" and after
+        "We can", splitting a phrase in each case.
+        ⚠️ Keep a space either side of each "|".
+      */}
       <p class="en-hero-promise">
-        {hero.promise}{hero.promiseSecond && (
+        {hero.promise.split("|").map((line, i) => (
           <>
-            <br />
-            <span>{hero.promiseSecond}</span>
+            {i > 0 && <br class="wide-break" />}
+            {i > 0 ? " " : ""}{line.trim()}
           </>
-        )}
+        ))}
       </p>
       <p class="en-acts">
         <a class="en-btn" href={hero.ctaHref}>{hero.ctaLabel}</a>

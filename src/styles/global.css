@@ -724,13 +724,13 @@ body {
  * it". This is the effective one. Under a 56px headline a 16.5px muted line
  * reads as a caption and goes unread.
  *
- * ⚠️ The measure is narrower here than the old 50ch BECAUSE the type is
- * bigger: 50ch at this size runs the full width of the headline and the two
- * blocks merge into one grey mass.
+ * ⚠️ The measure only has to be wide enough for the longest HAND-SET line to
+ * stay on one line; the breaks do the shaping, not the wrapping. Below 860px
+ * they switch off and this is an ordinary measure again.
  */
 .en-hero-promise {
   margin: 30px auto 0;
-  max-width: 34ch;
+  max-width: 50ch;
   font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 300;
   line-height: 1.35;
