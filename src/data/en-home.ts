@@ -265,7 +265,7 @@ export const enHome: EnHomeContent = {
     credentials: [
       {
         title: "Twenty years in product",
-        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and getting pushed back, giving and receiving feedback, the lots",
+        body: "Hands-on PM at startups, hypergrowth and large companies: EasyPark, Taxfix, SoundCloud and others. Been fired, been promoted, managed people, led teams. Planning, grooming, arguing, convincing, pushing and getting pushed back, giving and receiving feedback, the lot",
         linkLabel: "More on my product management career",
         href: "/en/pm",
       },
