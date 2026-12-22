@@ -7,12 +7,22 @@ import type {
 /*
  * The English one-pager at /en. This is the file Liraz edits to change a word.
  *
- * ⚠️ Every string here is Claude's placeholder EXCEPT the About prose (which
- * lives in src/content/en-home/about.md and is hers, verbatim), the
- * credentials lead, the problem section and now ALL SIX OFFER BODIES AND
- * NOTES, which are hers verbatim from 2026-12-22. Only misspellings were
- * corrected there; the fragments, the lists and the rhythm are hers and are
- * the point. Do not polish them. She rewrites the rest herself.
+ * ⚠️ MOST OF THIS COPY IS HERS, and the list of what is not has got short.
+ * Still Claude's, as of 2026-12-22: the two PHOTO CAPTIONS and all three ALT
+ * texts, the offers section's own eyebrow and heading, the nav and button
+ * labels, the booking and form strings below, and the seo block. Everything
+ * else is hers and settled: the hero (headline, eyebrow and both promise
+ * lines, from the mockup she chose 2026-12-18, the headline reworked with her
+ * on the 21st), the About prose (in src/content/en-home/about.md, verbatim),
+ * the credentials lead and both credential boxes, the problem section, the
+ * contact heading, and all six offer titles, outcomes, bodies and notes.
+ *
+ * ⚠️ Only misspellings were corrected in her text; the fragments, the lists
+ * and the rhythm are hers and are the point. Do not polish them.
+ *
+ * ⚠️ This file said for two days that the hero was placeholder, after she had
+ * already settled it. Check this list against the git history before trusting
+ * it, and correct it in the same commit as any copy change.
  *
  * ⚠️ No dashes in copy, in either language. A full stop, a comma or a colon
  * instead; ranges are "20 to 200", never "20-200".
@@ -249,7 +259,11 @@ export const enHome: EnHomeContent = {
     /*
      * ⚠️ The section heading, over both ladders, added 2026-12-22 when she
      * asked why this band had no title when every other one does. It is
-     * Claude's placeholder, like the hero: her words replace it in place.
+     * Claude's, not hers, and her words replace it in place. ⚠️ The HERO is
+     * not in that boat and this comment used to say it was: the hero is hers
+     * and settled. She did rule on the heading here, though, on the day it
+     * went in: it must stay on ONE line, which is why .en-offers h2 carries a
+     * 40ch measure rather than the 20ch to 24ch the other headings use.
      * The two column labels below are the second level and keep no rule of
      * their own, because each box's 3px cap already draws one.
      */
