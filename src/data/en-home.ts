@@ -78,14 +78,25 @@ export const enHome: EnHomeContent = {
     eyebrow: "An invitation for people with stressful jobs",
     /*
      * ⚠️ The "|" are hand-set line breaks for desktop, her call 2026-12-21.
-     * Left to wrap on its own the line broke after "long", splitting "a long
-     * career" in half; at 56px the first sentence needs ~1450px and the page
-     * gives it 1352, so three lines are forced and only a hand-set break can
-     * put them in sensible places. Below 860px the breaks are hidden and it
-     * wraps naturally. ⚠️ Keep a space either side of each "|".
+     * ⚠️ ONE LINE PER SENTENCE, and the promise below follows the same rule.
+     * That is the whole hero's shape, two blocks under one logic; before
+     * 2026-12-22 the headline broke mid-phrase and the promise broke per
+     * sentence, which is two logics stacked.
+     *
+     * ⚠️ It is ONE break now, not two: "A big part of a long career is
+     * showing up." sits on one line. ⚠️ That is what the 51px cap in
+     * .en-hero h1 is FOR. At the old 56px the sentence needs ~1450px and the
+     * page gives it 1352, so it wrapped and the headline took three lines,
+     * putting six big lines in the hero. Her call: "now it's six lines. i
+     * dont know....maybe A big part of a long career is showing up. in one
+     * line?" Raise the cap back to 56 and the hero goes back to six.
+     * Verified two lines at 880, 1000, 1150, 1280 and 1440.
+     *
+     * Below 860px the breaks are hidden and it wraps naturally.
+     * ⚠️ Keep a space either side of each "|".
      */
     headline:
-      "A big part of a long career | is showing up. | Every day, as new",
+      "A big part of a long career is showing up. | Every day, as new",
     promise:
       "How we meet the pressure in our lives is up to us. | Do we increase it, or reduce it? | We can learn and train ourselves to respond wisely",
     /*

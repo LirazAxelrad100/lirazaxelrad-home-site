@@ -700,7 +700,7 @@ body {
  * meaningful.
  */
 .en-hero h1 {
-  font-size: clamp(34px, 4.4vw, 56px);
+  font-size: clamp(34px, 4.4vw, 51px);
   margin: 0 auto;
 }
 
