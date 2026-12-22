@@ -841,6 +841,8 @@ body {
  * and the ones that were had been downscaled twice.
  */
 .en-wide {
+  /* The caption is absolutely positioned against this. */
+  position: relative;
   margin: 0;
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
@@ -853,15 +855,65 @@ body {
 }
 
 /*
- * ⚠️ What makes a snapshot read as amateur is being treated as decoration,
- * not the camera. The hairline above and below, one consistent crop and a dry
- * line underneath are what make these authored rather than stock.
+ * ⚠️ The caption sits OVER the photograph on a black bar. Her instruction
+ * 2026-12-22. It was fully opaque first and she then asked for "a little
+ * transparent", which is 0.78: enough that the picture carries on behind it
+ * instead of being cut off, not so little that it turns into the grey smear a
+ * gradient made of these pale, busy frames. ⚠️ It is a FLAT alpha, not a
+ * gradient. A gradient has a visible end; a flat bar has edges, and the edges
+ * are what make it read as a label rather than as damage to the photograph.
+ *
+ * ⚠️ It is a FULL-WIDTH bar at the FOOT of the photograph, the width of
+ * the picture itself, with the text centred in it. Her instruction
+ * 2026-12-22, after seeing a text-width box at the top. A box that hugs its
+ * text was offered and is not what she wants: the bar's own edges match the
+ * photograph's, so it reads as part of the frame rather than as a sticker on
+ * it, and at phone width a long caption no longer eats a third of the image.
+ *
+ * ⚠️ The text is the page ground, not pure white. On pure black, #fff
+ * glares; the off-white is the colour the rest of the page sits on, so the
+ * label belongs to this page rather than to the photograph.
+ *
+ * The previous version, a muted line UNDER the photograph, is in this
+ * commit's parent. It was changed because the photographs read as random, and
+ * a caption underneath describes while a caption on top labels.
  */
 .en-wide figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
   margin: 0;
-  padding: 10px var(--en-pad) 0;
+  padding: 8px var(--en-pad) 9px;
+  background: rgb(0 0 0 / 0.78);
+  color: var(--color-bg);
   font-size: 13px;
-  color: var(--color-text-muted);
+  line-height: 1.35;
+  text-align: center;
+}
+
+/*
+ * ⚠️ ON A PHONE THE BAR DROPS BELOW THE PHOTOGRAPH instead of sitting on
+ * it. Her instruction 2026-12-22. Over the image it is one line on a laptop
+ * and three at 375px, where it covered about 40% of the frame; the first
+ * photograph carries the long caption that explains why the pictures are
+ * here, and that one cannot be trimmed to fit without losing the reason.
+ *
+ * ⚠️ It is the SAME bar, moved, not a different treatment: full width,
+ * centred, flush under the image, so it still reads as part of the picture
+ * rather than as a line of page text.
+ *
+ * ⚠️ SOLID black here, not the 0.78 above. Transparency over a dark
+ * photograph reads as near-black; the same alpha over the pale page ground
+ * would come out dark grey and the two widths would not match.
+ *
+ * 640px is this site's phone breakpoint, the one the header already uses.
+ */
+@media (max-width: 640px) {
+  .en-wide figcaption {
+    position: static;
+    background: #000;
+  }
 }
 
 /* ---------------------------------------------------------------- *

@@ -8,9 +8,10 @@ import type {
  * The English one-pager at /en. This is the file Liraz edits to change a word.
  *
  * ⚠️ MOST OF THIS COPY IS HERS, and the list of what is not has got short.
- * Still Claude's, as of 2026-12-22: the two PHOTO CAPTIONS and all three ALT
- * texts, the offers section's own eyebrow and heading, the nav and button
- * labels, the booking and form strings below, and the seo block. Everything
+ * Still Claude's, as of 2026-12-22: the three ALT texts, the offers section's
+ * own eyebrow, the nav and button labels, the booking and form strings below,
+ * and the seo block. ⚠️ The three PHOTO CAPTIONS and the offers HEADING
+ * came over to her later the same day and are no longer on it. Everything
  * else is hers and settled: the hero (headline, eyebrow and both promise
  * lines, from the mockup she chose 2026-12-18, the headline reworked with her
  * on the 21st), the About prose (in src/content/en-home/about.md, verbatim),
@@ -121,30 +122,57 @@ export const enHome: EnHomeContent = {
    * another when adding: she lost the shop window that way once and asked for
    * both back, correctly.
    *
-   * ⚠️ The captions are Claude's placeholders, there to show where the dry
-   * lines go. Hers would be better. The alt text is for a reader who cannot
-   * see the picture and is a separate job from the caption.
+   * ⚠️ THE CAPTIONS ARE HERS NOW, and they are not three of a kind. The
+   * FIRST one carries the credit and the reason; the other two carry only a
+   * place. Her ruling 2026-12-22: the only reason to credit these at all is
+   * to explain why photographs are on this page, and a reader asks that at
+   * the first one. A credit in the footer, which was the other plan, answers
+   * the question in the one place nobody is asking it.
+   *
+   * ⚠️ So do NOT even them out. Making all three the same length was the
+   * earlier plan, on the grounds that a uniform set reads as deliberate.
+   * Hers is better: the first caption teaches the reader how to read the two
+   * after it, which is what lets those two be one word.
+   *
+   * ⚠️ Only two misspellings were corrected in her line ("colore", and
+   * "in this page" for "on"). The rhythm and the aside about liking to take
+   * pictures are hers and are the point.
+   *
+   * ⚠️ The captions sit OVER the photograph now, in a part-transparent
+   * black bar across its foot, so a long one costs image. See `.en-wide
+   * figcaption` in global.css before lengthening any of these.
+   *
+   * The alt text is for a reader who cannot see the picture and is a separate
+   * job from the caption. ⚠️ Do not let the two say the same thing: the
+   * caption said what the alt already said for a day, and that is what made
+   * the photographs read as random to her.
    */
   photos: {
     doves: {
       src: "/assets/en/doves.webp",
       alt: "Birds over a Berlin park, a man walking away down a path that forks out of the picture",
+      caption:
+        "Berlin, a photo taken by me, like all photos on this page. I like taking pictures and I wanted some color between the words",
       width: 2480,
       height: 1306,
     },
     shopWindow: {
       src: "/assets/en/shop-window.webp",
       alt: "A row of wooden nutcracker soldiers standing to attention in a shop window",
-      caption:
-        "A shop window on my street. Everyone standing to attention, nobody breathing",
+      caption: "Berlin",
       width: 2480,
       height: 1153,
     },
+    /*
+     * ⚠️ Tel Aviv, not Berlin, and summer, not Christmas. This caption read
+     * "Christmas morning, Berlin" for two days, which Claude invented under a
+     * real photograph of hers; she corrected it. Never write a fact under a
+     * picture she took without asking her what it is.
+     */
     saris: {
       src: "/assets/en/saris.webp",
       alt: "Women in bright saris dancing in the street, passers-by watching",
-      caption:
-        "Christmas morning, Berlin. Not everyone is having the same week you are",
+      caption: "Tel Aviv",
       width: 2480,
       height: 1153,
     },
@@ -296,7 +324,7 @@ export const enHome: EnHomeContent = {
      * their own, because each box's 3px cap already draws one.
      */
     eyebrow: "What I offer",
-    heading: "For companies, teams or individuals",
+    heading: "For companies, groups, teams and individuals",
     companies: {
       id: "companies",
       /*
