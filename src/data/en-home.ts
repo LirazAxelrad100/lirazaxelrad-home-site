@@ -221,24 +221,40 @@ export const enHome: EnHomeContent = {
    * text, one line at the end = one line at the end. all aligned please."
    *
    * What that means in practice, and it is narrow:
-   *   - every TITLE fits on one line,
-   *   - every BODY is 251 to 256 characters, so all six wrap to the same
+   *   - `title` and `outcome` are printed as ONE heading, "title: outcome",
+   *     so it is the PAIR that must fit: 43 characters or under keeps it on
+   *     one line at every width,
+   *   - every BODY is 251 to 267 characters, so all six wrap to the same
    *     number of lines at every width,
-   *   - every NOTE is at most 47 characters, so it is one line even in the
-   *     narrowest two-column layout.
+   *   - every NOTE is one line in the narrowest two-column layout.
    *
    * ⚠️ The band is that tight because the column width changes with the
    * window: the body measure runs from 283px at 901px (just above the 900px
    * stacking breakpoint) to 468px from 1280px up, so the same six strings have
    * to break identically at 7, 6, 5 and 4 lines in turn. One word more or less
    * puts one item a line out, which is exactly what she keeps catching.
-   * Verified at 901, 960, 1024, 1100, 1180, 1280, 1366 and 1440.
+   * Verified at 901, 1024 and 1440.
+   *
+   * ⚠️ ONE narrow band, around 1180, is deliberately left uneven: four of the
+   * six headings are over 43 characters and wrap there. Trimming them to fix
+   * it was offered and refused, hers and mine alike ("why trim?"), because a
+   * window width between a small laptop and a full one is not worth shortening
+   * good words for. Do not quietly "fix" this.
    *
    * ⚠️ So if you edit ONE of these six strings you must re-check all six.
    * Count characters first; the fastest check in the browser is to compare
    * offsetHeight / lineHeight for each .en-offer-title, -body and -note.
    */
   offers: {
+    /*
+     * ⚠️ The section heading, over both ladders, added 2026-12-22 when she
+     * asked why this band had no title when every other one does. It is
+     * Claude's placeholder, like the hero: her words replace it in place.
+     * The two column labels below are the second level and keep no rule of
+     * their own, because each box's 3px cap already draws one.
+     */
+    eyebrow: "What I offer",
+    heading: "For companies, teams or individuals",
     companies: {
       id: "companies",
       /*
@@ -256,18 +272,21 @@ export const enHome: EnHomeContent = {
           mark: "talk",
           title: "A talk",
           body: "An interactive talk about stress and how better to deal with it, including examples, a short practice and time for questions and answers. Topics vary and cover everything from modern stress reduction techniques to how the Buddha perceived those topics",
-          note: "One session · 45, 60, 90 min · 20 to 200 people",
+          outcome: "Learning what else is possible for us",
+          note: "One time session · 45, 60, 90 min · 20 to 200 people",
         },
         {
           mark: "mbsr",
-          title: "Eight-week MBSR",
-          body: "The standard MBSR course (Mindfulness-Based Stress Reduction), an evidence-based programme with practical exercises to move us from automatic reaction to wise responding, in work and life. Online or in your office (if in Berlin). No need to sit on the floor",
+          title: "MBSR",
+          body: "The standard eight-week MBSR course, an evidence-based programme with practical exercises to move us from automatic reaction to wise responding, with whatever we meet in work and life. Online or in your office (if in Berlin). No need to sit on the floor",
+          outcome: "Mindfulness-Based Stress Reduction",
           note: "8 weeks · up to 20",
         },
         {
           mark: "weekly",
           title: "Guided sessions",
-          body: "A weekly session of silence practice. Meditation time that sits in the calendar like any other meeting. Not mandatory, for those who want it. Allowing and supporting starting the day with a full breath. Run inside three companies, with beneficial results",
+          body: "A weekly session of silence practice. Meditation time that sits in the calendar like any other meeting. Not mandatory, for those who want it. Allowing and supporting starting the day with a full breath. Run inside three companies, with high participation levels",
+          outcome: "An island of peace at work",
           note: "Weekly · 30 to 60 minutes",
         },
       ],
@@ -278,20 +297,23 @@ export const enHome: EnHomeContent = {
       offers: [
         {
           mark: "starting",
-          title: "Starting, or going deeper",
+          title: "Starting, going deeper",
           body: "One on one session to support creating a daily meditation habit, or, if it exists already, to go deeper. For those who want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your life, not the ideal version but the real one",
+          outcome: "Improving your day to day",
           note: "1:1 · ongoing or a few sessions",
         },
         {
           mark: "mentoring",
           title: "PM mentoring",
           body: "Strategy, discovery, KPIs, roadmaps, stakeholders, a difficult manager, a dysfunctional team. Feeling not heard, being pulled in contradicting directions, too much to do, where did the time fly? Or somewhere to think out loud and work out what to do next",
+          outcome: "Become a better product manager",
           note: "1:1 · four or five sessions · every two weeks",
         },
         {
           mark: "reading",
-          title: "Reading and practice group",
+          title: "Reading group",
           body: "For those who want to go deeper into the Buddha's teaching: reading, reflecting and practicing with the original Pali Canon sutras. Why do we feel bad? How can we feel better? What are the 4 Noble Truths or the Eightfold Path and why do they matter to me?",
+          outcome: "Experience the Buddha's teaching",
           note: "Small group · Online · 7 weeks · topics vary",
         },
       ],

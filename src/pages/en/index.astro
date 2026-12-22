@@ -153,6 +153,8 @@ const ladders = [offers.companies, offers.individuals];
       not survive an edit; this does.
     */}
     <section class="en-offers">
+      <p class="en-eyebrow">{offers.eyebrow}</p>
+      <h2 class="en-offers-heading">{offers.heading}</h2>
       <div class="en-offers-cols">
         {
           ladders.map((group, i) => (
@@ -164,7 +166,18 @@ const ladders = [offers.companies, offers.individuals];
                 {group.offers.map((offer) => (
                   <li>
                     <OfferMark mark={offer.mark} />
-                    <span class="en-offer-title">{offer.title}</span>
+                    {/*
+                      ⚠️ The outcome is part of the TITLE, after a colon, not a
+                      line of its own. It had its own line under the body for
+                      part of 2026-12-22, in navy at weight 500, and she moved
+                      it up here: the second half then reads as a subtitle
+                      saying what the thing IS, which is this page's voice,
+                      rather than a promise sitting under a paragraph that has
+                      just made the same one. It also costs no extra treatment.
+                      The old standalone line, and the faint "What changes"
+                      label she rejected with it, are in this commit's parent.
+                    */}
+                    <span class="en-offer-title">{offer.title}: {offer.outcome}</span>
                     <span class="en-offer-body">{offer.body}</span>
                     <span class="en-offer-note">{offer.note}</span>
                   </li>

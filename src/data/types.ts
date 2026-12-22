@@ -251,6 +251,14 @@ export interface EnOffer {
   title: string;
   /** The offer in a sentence or two. */
   body: string;
+  /**
+   * The second half of the heading, after the colon: what the thing is, or
+   * what it gives. ⚠️ It is NOT rendered on its own; the page prints
+   * `title: outcome` as one heading, so `title` and this together are what
+   * must fit, not either alone. Keep the pair at 43 characters or under and
+   * it stays on one line at every width.
+   */
+  outcome: string;
   /** The small print: shape, length, who it is for. */
   note: string;
 }
@@ -315,6 +323,11 @@ export interface EnHomeContent {
     credentials: EnCredential[];
   };
   offers: {
+    /* ⚠️ The section's own eyebrow and heading, over BOTH ladders. Every other
+       section on the page has this pair; the offers had only the two column
+       labels until 2026-12-22, when she noticed it was the odd one out. */
+    eyebrow: string;
+    heading: string;
     companies: EnOfferGroup;
     individuals: EnOfferGroup;
     /** Where she can be. Logistics, which is why it is not in About. */

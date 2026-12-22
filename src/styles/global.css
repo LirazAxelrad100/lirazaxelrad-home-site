@@ -1253,6 +1253,33 @@ body {
 }
 
 /*
+ * The section's own eyebrow and heading, over both ladders. ⚠️ Only THIS
+ * eyebrow keeps the short clay rule; the two column labels below drop it,
+ * because each box's 3px cap already draws one and three rules in a row would
+ * read as three sections rather than one with two parts.
+ */
+.en-offers > .en-eyebrow {
+  margin-bottom: 16px;
+}
+
+/*
+ * Matched to `.en-about h2` and `.en-contact h2`: one heading size on the page.
+ * ⚠️ The selector must be `.en-offers h2`, not the class on its own. The reset
+ * `.en-home h1, .en-home h2, .en-home h3` sets `margin: 0` at the same
+ * specificity as those two, which only lose to it because they come later in
+ * this file. A bare `.en-offers-heading` is one step weaker and silently lost
+ * its bottom margin, which put the heading's descenders on the boxes' caps.
+ */
+.en-offers h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  /* ⚠️ Wide enough for "For companies, teams or individuals" to stay on ONE
+     line, her instruction 2026-12-22. The 20ch to 24ch measure the other
+     headings use broke it in two. */
+  max-width: 40ch;
+  margin: 0 0 38px;
+}
+
+/*
  * ⚠️ EQUAL columns, her instruction 2026-12-22: "i want each item to be in the
  * same size (all 6 items)". This reverses the earlier 1.5fr / 1fr, which said
  * companies matter more; the two boxes still differ in fill and in the weight
@@ -1361,6 +1388,9 @@ body {
 
 .en-offer-title {
   display: block;
+  /* TRIAL: the title now carries the outcome and runs to two lines, so it
+     needs its own leading rather than the inherited body one. */
+  line-height: 1.25;
   font-size: 20px;
   font-weight: 400;
 }
@@ -1370,12 +1400,14 @@ body {
   grid-column: 2;
 }
 
+
 .en-offer-body {
   display: block;
   font-size: 15px;
   color: var(--color-text-muted);
   margin-top: 7px;
 }
+
 
 .en-offer-note {
   display: block;
