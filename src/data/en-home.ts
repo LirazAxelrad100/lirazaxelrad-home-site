@@ -8,8 +8,11 @@ import type {
  * The English one-pager at /en. This is the file Liraz edits to change a word.
  *
  * ⚠️ Every string here is Claude's placeholder EXCEPT the About prose (which
- * lives in src/content/en-home/about.md and is hers, verbatim) and the
- * credentials lead below. She rewrites the rest herself; do not polish it.
+ * lives in src/content/en-home/about.md and is hers, verbatim), the
+ * credentials lead, the problem section and now ALL SIX OFFER BODIES AND
+ * NOTES, which are hers verbatim from 2026-12-22. Only misspellings were
+ * corrected there; the fragments, the lists and the rhythm are hers and are
+ * the point. Do not polish them. She rewrites the rest herself.
  *
  * ⚠️ No dashes in copy, in either language. A full stop, a comma or a colon
  * instead; ranges are "20 to 200", never "20-200".
@@ -197,17 +200,43 @@ export const enHome: EnHomeContent = {
   },
 
   /*
-   * Two ladders, not one. ⚠️ The companies box is wider and white; the
-   * individuals column has no card of its own, because two matching white
-   * boxes claimed the two audiences matter to her equally and they do not.
-   * Companies are the business. (Her call after seeing both live; do not
-   * "restore" the equal pair, and do not tint the second column either.)
+   * Two ladders, not one. ⚠️ The companies box is white and the individuals
+   * column has no card of its own, because two matching white boxes claimed
+   * the two audiences matter to her equally and they do not. Companies are
+   * the business. (Her call after seeing both live; do not tint the second
+   * column either.) ⚠️ The box WIDTHS are now equal, her instruction
+   * 2026-12-22 that all six items be one size, so fill and cap weight are the
+   * only thing carrying the hierarchy. See the note in global.css.
    *
    * ⚠️ MBSR is a companies offer only. "Or join an open course" was tried and
    * is dead: "if i offer it to private people i will add it then."
    *
    * ⚠️ No numbers on the offers. 01 to 06 across two side-by-side boxes reads
    * as one sequence when it is two separate ladders; a drawn mark marks each.
+   *
+   * ⚠️⚠️ ALL SIX ITEMS MUST BE THE SAME SIZE, and that is a rule about the
+   * TEXT, not about the CSS. Her ruling 2026-12-22, after the grid was made to
+   * force it and she rejected that on sight: "the way to make the box align is
+   * to edit the text not all this visual tricks", then "title = title, text =
+   * text, one line at the end = one line at the end. all aligned please."
+   *
+   * What that means in practice, and it is narrow:
+   *   - every TITLE fits on one line,
+   *   - every BODY is 251 to 256 characters, so all six wrap to the same
+   *     number of lines at every width,
+   *   - every NOTE is at most 47 characters, so it is one line even in the
+   *     narrowest two-column layout.
+   *
+   * ⚠️ The band is that tight because the column width changes with the
+   * window: the body measure runs from 283px at 901px (just above the 900px
+   * stacking breakpoint) to 468px from 1280px up, so the same six strings have
+   * to break identically at 7, 6, 5 and 4 lines in turn. One word more or less
+   * puts one item a line out, which is exactly what she keeps catching.
+   * Verified at 901, 960, 1024, 1100, 1180, 1280, 1366 and 1440.
+   *
+   * ⚠️ So if you edit ONE of these six strings you must re-check all six.
+   * Count characters first; the fastest check in the browser is to compare
+   * offsetHeight / lineHeight for each .en-offer-title, -body and -note.
    */
   offers: {
     companies: {
@@ -226,19 +255,19 @@ export const enHome: EnHomeContent = {
         {
           mark: "talk",
           title: "A talk",
-          body: "Forty-five minutes on what attention actually is, why it goes first under pressure, and what to do about it. No incense, no jargon, no asking anyone to sit on the floor",
-          note: "One session · 20 to 200 people",
+          body: "An interactive talk about stress and how better to deal with it, including examples, a short practice and time for questions and answers. Topics vary and cover everything from modern stress reduction techniques to how the Buddha perceived those topics",
+          note: "One session · 45, 60, 90 min · 20 to 200 people",
         },
         {
           mark: "mbsr",
           title: "Eight-week MBSR",
-          body: "The standard, evidence-based programme. Your people get a weekly group session and a short daily practice to do on their own time, and by week eight, a different relationship with load",
+          body: "The standard MBSR course (Mindfulness-Based Stress Reduction), an evidence-based programme with practical exercises to move us from automatic reaction to wise responding, in work and life. Online or in your office (if in Berlin). No need to sit on the floor",
           note: "8 weeks · up to 20",
         },
         {
           mark: "weekly",
           title: "Guided sessions",
-          body: "A weekly half-hour of guided practice that sits in the calendar like any other meeting. Run inside three companies so far, through their busy quarters. This is the version that survives one",
+          body: "A weekly session of silence practice. Meditation time that sits in the calendar like any other meeting. Not mandatory, for those who want it. Allowing and supporting starting the day with a full breath. Run inside three companies, with beneficial results",
           note: "Weekly · 30 to 60 minutes",
         },
       ],
@@ -249,21 +278,21 @@ export const enHome: EnHomeContent = {
       offers: [
         {
           mark: "starting",
-          title: "Starting, or keeping going",
-          body: "If you want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your actual life, not an ideal one",
+          title: "Starting, or going deeper",
+          body: "One on one session to support creating a daily meditation habit, or, if it exists already, to go deeper. For those who want to practice but don't know how to begin, or how to continue, we'll find a framework that fits your life, not the ideal version but the real one",
           note: "1:1 · ongoing or a few sessions",
         },
         {
           mark: "mentoring",
           title: "PM mentoring",
-          body: "Strategy, discovery, roadmaps, stakeholders, a difficult manager, or simply somewhere to think out loud and work out what to do next",
-          note: "1:1 · Product League and Give & Tech alumni",
+          body: "Strategy, discovery, KPIs, roadmaps, stakeholders, a difficult manager, a dysfunctional team. Feeling not heard, being pulled in contradicting directions, too much to do, where did the time fly? Or somewhere to think out loud and work out what to do next",
+          note: "1:1 · four or five sessions · every two weeks",
         },
         {
           mark: "reading",
           title: "Reading and practice group",
-          body: "If you already practice and want company and a text, a small group works slowly through the Satipaṭṭhāna Sutta",
-          note: "Small group · by invitation",
+          body: "For those who want to go deeper into the Buddha's teaching: reading, reflecting and practicing with the original Pali Canon sutras. Why do we feel bad? How can we feel better? What are the 4 Noble Truths or the Eightfold Path and why do they matter to me?",
+          note: "Small group · Online · 7 weeks · topics vary",
         },
       ],
     },

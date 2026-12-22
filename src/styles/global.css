@@ -1253,14 +1253,24 @@ body {
 }
 
 /*
- * ⚠️ 1.5fr and 1fr, NOT equal. Two matching white boxes claimed the two
- * audiences matter to her equally and they do not: companies are the business.
- * Her call after seeing both live at design/english-2026/offers-switch.html.
- * An earlier session settled on equal, so do not "restore" it.
+ * ⚠️ EQUAL columns, her instruction 2026-12-22: "i want each item to be in the
+ * same size (all 6 items)". This reverses the earlier 1.5fr / 1fr, which said
+ * companies matter more; the two boxes still differ in fill and in the weight
+ * of their cap, so the hierarchy is carried by those and not by size. Do not
+ * reinstate the unequal widths or the smaller type in the right-hand column
+ * without asking her.
+ *
+ * ⚠️ The rows are `auto`, NOT `1fr`, and the six items are the same size
+ * because the six TEXTS are the same length, not because the CSS forces them.
+ * Forcing them with `repeat(3, 1fr)` was tried the same day and she rejected
+ * it on sight: the slack has to go somewhere, and wherever it went it read as
+ * a hole. Her ruling: "the way to make the box align is to edit the text not
+ * all this visual tricks". So if a body grows by a line, cut a line somewhere,
+ * do not reach for the grid.
  */
 .en-offers-cols {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 28px;
   /* One row per child of a column: the eyebrow, then one per offer. */
   grid-template-rows: auto auto auto auto;
@@ -1322,6 +1332,16 @@ body {
   border-top: 1px solid var(--color-border);
   display: grid;
   grid-template-columns: 26px 1fr;
+  /*
+   * ⚠️ `align-content: start` is a correctness fix, not a nudge. The default
+   * is `stretch`: whenever subgrid gives this item more height than its text
+   * needs (the other column's text in the same row being longer), the slack
+   * is shared out BETWEEN the title, the body and the small print, so the gap
+   * under the title differs left and right. She caught that at once,
+   * 2026-12-22. With this, the three sit at a fixed distance whatever the
+   * neighbour does.
+   */
+  align-content: start;
   gap: 0 14px;
 }
 
@@ -1364,16 +1384,6 @@ body {
   margin-top: 11px;
 }
 
-/* The narrower column is quieter in type as well as in fill. */
-.en-offers-col:not(.en-offers-col-main) .en-offer-title {
-  font-size: 17px;
-}
-
-.en-offers-col:not(.en-offers-col-main) .en-offer-body {
-  font-size: 14.5px;
-}
-
-/* Where she can be. Logistics, which is why it is here and not in About. */
 /* ---------------------------------------------------------------- *
  * Contact: the calendar and the message form, side by side
  *
