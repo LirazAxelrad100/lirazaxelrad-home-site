@@ -8,10 +8,13 @@ import type {
  * The English one-pager at /en. This is the file Liraz edits to change a word.
  *
  * ⚠️ MOST OF THIS COPY IS HERS, and the list of what is not has got short.
- * Still Claude's, as of 2026-12-22: the three ALT texts, the offers section's
- * own eyebrow, the nav and button labels, the booking and form strings below,
- * and the seo block. ⚠️ The three PHOTO CAPTIONS and the offers HEADING
- * came over to her later the same day and are no longer on it. Everything
+ * Still Claude's, as of 2026-12-22: the offers section's own eyebrow, the nav
+ * and button labels, and the booking and form strings below. ⚠️ The three
+ * PHOTO CAPTIONS and the offers HEADING came over to her later the same day.
+ * ⚠️ The three ALT texts are still Claude's words but she has READ AND
+ * APPROVED them, so they are no longer placeholder. ⚠️ The SEO block is
+ * half and half: the title is hers, the description was drafted here from her
+ * longer one and she chose it. Everything
  * else is hers and settled: the hero (headline, eyebrow and both promise
  * lines, from the mockup she chose 2026-12-18, the headline reworked with her
  * on the 21st), the About prose (in src/content/en-home/about.md, verbatim),
@@ -27,6 +30,16 @@ import type {
  *
  * ⚠️ No dashes in copy, in either language. A full stop, a comma or a colon
  * instead; ranges are "20 to 200", never "20-200".
+ *
+ * ⚠️ THE SEO TITLE AND DESCRIPTION ARE LENGTH-BOUND, and both are near the
+ * edge: 55 characters against Google's ~60 for the title, 153 against ~155
+ * for the description. Add a word to either and the end stops being shown.
+ * The description also feeds the card when a link is shared on Facebook,
+ * which is her only channel. ⚠️ "stressful jobs" in it is deliberately the
+ * hero eyebrow's own phrase, so someone arriving from a search reads the
+ * same words at the top of the page they clicked. ⚠️ The title uses a
+ * COLON, not the hyphen she first typed: her no-dashes rule, and the title
+ * pattern settled 2026-12-20 when every page title dropped its em-dash.
  *
  * ⚠️ NO TERMINAL FULL STOP on anything a reader sees as a line rather than a
  * paragraph: headings, the hero, captions, the band quote, the pull quote,
@@ -44,9 +57,9 @@ import type {
 
 export const enHome: EnHomeContent = {
   seo: {
-    title: "Liraz Axelrad: meditation for people with stressful jobs",
+    title: "Liraz Axelrad: MBSR, mindfulness and meditation teacher",
     description:
-      "Mindfulness and meditation taught inside companies, by someone who spent twenty years shipping product. Talks, the eight-week MBSR course and weekly guided sessions, in Berlin or online.",
+      "MBSR, mindfulness and meditation for stressful jobs. Companies, groups and individuals, taught by someone with twenty years in product. Berlin or online.",
   },
   nav: [
     { label: "About", href: "#about" },
@@ -171,7 +184,7 @@ export const enHome: EnHomeContent = {
      */
     saris: {
       src: "/assets/en/saris.webp",
-      alt: "Women in bright saris dancing in the street, passers-by watching",
+      alt: "Women in bright saris dancing on a seafront promenade, passers-by watching",
       caption: "Tel Aviv",
       width: 2480,
       height: 1153,
