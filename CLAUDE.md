@@ -166,7 +166,7 @@ Naming the whole React chain in `optimizeDeps.include` (`react`, `react-dom`, `r
 - ⚠️ **`BOOKING_SECRET` differs between `.env` and Vercel.** That is fine, and it's why a locally-signed confirm link is refused by the live site.
 - ⚠️ **A stale `astro dev` is the first suspect when a new env var "doesn't work"** — Astro reads `.env` only at startup. Diagnose with `ps -o lstart= -p $(lsof -ti:3000)` against `stat -f %Sm .env`.
 - **Function region is `fra1` (Frankfurt)**, matching the Redis database and her readers. ⚠️ **Hobby allows exactly one region and Save stays greyed out while two are ticked** — untick `iad1` first. Dashboard setting, not `vercel.json`.
-- ⚠️ **Vercel's Hobby plan is non-commercial only** and her site sells mentoring and takes bookings. Flagged to her 2026-12-03; no decision. Vercel Pro ($20/mo) fixes it.
+- ⚠️ **Vercel's Hobby plan is non-commercial only** and her site sells mentoring and takes bookings. Vercel Pro ($20/mo) fixes it. ⚠️ **DECIDED 2026-12-22: not now, and do not raise it again unless something changes.** Her reasoning, and it is sound: booking has been live on the Hebrew site for months, so the English launch adds no exposure she does not already have, and at her traffic it is not worth $240 a year. **What would change it**: traffic growing enough to matter, or a mail from Vercel. Raise it then, not before.
 
 ## Booking — live since 2026-09-07
 
