@@ -186,6 +186,82 @@ const preloadFonts =
         }
       } catch (e) {}
     </script>
+
+    {/*
+      Her own visits, kept out of all three analytics layers.
+
+      The site is static, so every visitor is served the same HTML and the
+      same three scripts. Filtering her out can therefore only happen here,
+      in the browser, before any of them has sent anything — and one flag in
+      localStorage does all three.
+
+      It is set by VISITING A URL, not by typing in a console, because the
+      device that matters most is her phone:
+
+        /?nocount=1   stop counting this browser
+        /?nocount=0   count it again
+
+      ⚠️ Per browser, not per person. It has to be done once on each one she
+      reads the site with, and again after she clears site data. A bar across
+      the foot of the page confirms which way it went, because on a phone
+      there is no console to check it in.
+
+      Each layer is switched off the way its own authors intended:
+        - Vercel reads `window.webAnalyticsBeforeSend` as its beforeSend hook
+          (see @vercel/analytics/dist/astro/index.astro) and a null return
+          drops the event. ⚠️ It must exist before <Analytics /> in the body
+          runs, which is the whole reason this script sits in the head.
+        - Umami's own script checks localStorage `umami.disabled` before every
+          send. ⚠️ ANY value there is truthy, "0" included, so counting again
+          means REMOVING the key — never setting it to 0.
+        - The post reader counter is ours, and reads `window.laNoCount`.
+
+      ⚠️ This is a privacy switch, not a secret, and it does not need to be
+      one: the only thing anyone can do with it is leave their own visits out.
+    */}
+    <script is:inline>
+      (function () {
+        try {
+          var KEY = "la-nocount";
+          var asked = new URLSearchParams(location.search).get("nocount");
+
+          if (asked === "1") localStorage.setItem(KEY, "1");
+          if (asked === "0") localStorage.removeItem(KEY);
+
+          var off = localStorage.getItem(KEY) === "1";
+
+          if (off) {
+            window.webAnalyticsBeforeSend = function () {
+              return null;
+            };
+            localStorage.setItem("umami.disabled", "1");
+          } else {
+            localStorage.removeItem("umami.disabled");
+          }
+
+          window.laNoCount = off;
+
+          /* Only ever shown on the visit that flipped the switch. */
+          if (asked === "1" || asked === "0") {
+            document.addEventListener("DOMContentLoaded", function () {
+              var bar = document.createElement("div");
+              bar.dir = "ltr";
+              bar.textContent = off
+                ? "Analytics OFF on this browser"
+                : "Analytics ON again on this browser";
+              bar.setAttribute(
+                "style",
+                "position:fixed;inset:auto 0 0 0;z-index:9999;" +
+                  "background:#1F3A5C;color:#fff;" +
+                  "font:500 13px/1 ui-sans-serif,system-ui,sans-serif;" +
+                  "letter-spacing:.02em;text-align:center;padding:12px 16px"
+              );
+              document.body.appendChild(bar);
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="min-h-full antialiased">
     <slot />

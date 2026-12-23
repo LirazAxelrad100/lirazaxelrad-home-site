@@ -108,6 +108,19 @@ function render(paragraph: string): string {
     var el = document.querySelector("[data-readers]");
     if (!el) return;
 
+    /*
+     * Her own reads don't count. The flag is set in HtmlShell's head script
+     * by visiting /?nocount=1 once per browser.
+     *
+     * The same request both records and reports, so skipping it means no
+     * number is shown on her browser either. That is the right way round:
+     * `node scripts/post-counts.mjs` prints every post's real totals, and
+     * inventing a read-only mode would mean a second code path through the
+     * one endpoint purely so one person can see a number she can already
+     * read in a terminal.
+     */
+    if (window.laNoCount) return;
+
     fetch("/api/hit", {
       method: "POST",
       headers: { "content-type": "application/json" },
