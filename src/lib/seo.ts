@@ -105,7 +105,7 @@ export function blogSchema(site: SiteDataWithWriting, origin: string, url: strin
   return {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: `${site.writing.title} — ${site.name}`,
+    name: `${site.writing.title}: ${site.name}`,
     inLanguage: site.locale,
     url,
     author: { "@type": "Person", "@id": `${origin}/#liraz`, name: site.name },

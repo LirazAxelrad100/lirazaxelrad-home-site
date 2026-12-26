@@ -23,7 +23,7 @@ const messages = {
       ].join("\n"),
     declinedSubject: "About your call request",
     declinedBody: [
-      "Thank you for asking to talk — unfortunately that time does not work after all.",
+      "Thank you for asking to talk. Unfortunately that time does not work after all.",
       "",
       "Please pick another slot, or reply to this email and we will find a time together.",
       "",
@@ -46,7 +46,7 @@ const messages = {
       ].join("\n"),
     declinedSubject: "לגבי בקשת השיחה שלך",
     declinedBody: [
-      "תודה על הפנייה — לצערי המועד הזה בכל זאת לא מסתדר.",
+      "תודה על הפנייה. לצערי המועד הזה בכל זאת לא מסתדר.",
       "",
       "אפשר לבחור מועד אחר, או להשיב למייל הזה ונמצא יחד זמן שמתאים.",
       "",

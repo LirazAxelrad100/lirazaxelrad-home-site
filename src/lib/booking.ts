@@ -236,7 +236,7 @@ export function buildIcs(
   uid = `${randomUUID()}@lirazaxelrad.com`,
 ) {
   const end = request.start + config.durationMinutes * 60_000;
-  const summary = `${config.organizerName} & ${request.name} — intro call`;
+  const summary = `${config.organizerName} & ${request.name}: intro call`;
   const description = [
     `Topic: ${request.topic || "—"}`,
     `Email: ${request.email}`,

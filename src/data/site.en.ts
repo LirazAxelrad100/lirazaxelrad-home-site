@@ -10,7 +10,7 @@ export const en: SiteDataWithWriting = {
   dir: "ltr",
   name: "Liraz Axelrad",
   tagline: "Product Management, Meditation: Mentoring & Teaching",
-  description: "Liraz Axelrad — product management, meditation, and life in Berlin",
+  description: "Liraz Axelrad: product management, meditation, and life in Berlin",
   homeHref: "/en",
   writing: {
     title: "Posts",
@@ -39,7 +39,7 @@ export const en: SiteDataWithWriting = {
     sending: "Sending…",
     successTitle: "Request sent",
     successBody:
-      "I will confirm by email shortly. Nothing is booked until you hear from me — so please don't put it in your calendar just yet.",
+      "I will confirm by email shortly. Nothing is booked until you hear from me, so please don't put it in your calendar just yet.",
     errorMessage: "That didn't send. Please try again, or use the message tab.",
   },
   contact: {

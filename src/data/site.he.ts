@@ -11,7 +11,7 @@ export const he: SiteData = {
   dir: "rtl",
   name: "לירז אקסלרד",
   tagline: "ניהול מוצר, מדיטציה, הגירה: ליווי ותמיכה",
-  description: "לירז אקסלרד — ניהול מוצר, מדיטציה וחיים בברלין",
+  description: "לירז אקסלרד: ניהול מוצר, מדיטציה וחיים בברלין",
   homeHref: "/",
   // The nav bar's own labels: one word each, not the long comma-lists the menu
   // items carry, and in reading order rather than their `order` — content
@@ -135,7 +135,7 @@ export const he: SiteData = {
     sending: "שולח…",
     successTitle: "הבקשה נשלחה",
     successBody:
-      "אאשר במייל בקרוב. עד שתקבלו ממני אישור הפגישה עדיין לא נקבעה — אז עוד לא כדאי להכניס אותה ליומן.",
+      "אאשר במייל בקרוב. עד שתקבלו ממני אישור הפגישה עדיין לא נקבעה, אז עוד לא כדאי להכניס אותה ליומן.",
     errorMessage: "השליחה לא הצליחה. אפשר לנסות שוב, או לעבור ללשונית ההודעה.",
   },
   contact: {
