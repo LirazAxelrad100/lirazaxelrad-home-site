@@ -63,7 +63,7 @@ Two **independent** language versions, not translations: Hebrew (RTL) at `/`, En
 
 ⚠️ **Inner pages share `EnNav` via a `base` prop.** The one-pager's links are bare fragments (`#about`); an inner page passes `base="/en"` so they become `/en#about`. Leave `base` out and the one-pager's output is unchanged. ⚠️ **A paragraph that is nothing but bold becomes an `<h2>`** in `EnArticle.astro`, the same promotion the Hebrew reading card makes. That is what gives `pm.md` its "Now" / "Mentoring" / "Also relevant, AI" sections; the legacy design rendered them as bold paragraphs and the page had no structure at all. ⚠️ **The title measure sits on the `h1`, not the header around it** — `ch` is read against the element's own font-size, and 20ch on the header meant 20 characters of the 16px body font, breaking the PM title over five lines.
 
-⚠️ **Page titles are `Title: Liraz Axelrad`, not an em-dash.** Changed 2026-12-20; a browser tab and a search result are places a reader sees.
+⚠️ **Page titles are `Title: Liraz Axelrad`, not an em-dash.** Changed 2026-12-20; a browser tab and a search result are places a reader sees. ⚠️ **Hebrew only caught up 2026-12-26** — the 2026-12-20 change touched `en/[item].astro` alone, so all 56 Hebrew pages kept the em-dash for six days. The suffix is built in SIX places (`[item]`, `404`, `contact`, `posts/[slug]`, `posts/index`, `newsletter/confirm`), not one, and `og:title` and `twitter:title` take the same prop. **Her ruling when it was raised: a tab counts as text, a hyphen in a URL slug does not.**
 
 Sitemap is **60 URLs**; the Hebrew archive is **48 posts**. (It was 66 before the three English pages went, 2026-12-20: seven URLs out, one post in.)
 
