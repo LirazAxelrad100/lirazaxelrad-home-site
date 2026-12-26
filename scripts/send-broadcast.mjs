@@ -5,6 +5,14 @@
  *   node scripts/send-broadcast.mjs            # the newest post
  *   node scripts/send-broadcast.mjs <slug>     # a specific one
  *   node scripts/send-broadcast.mjs --dry-run  # print it, touch nothing
+ *   node scripts/send-broadcast.mjs --test <address>   # one real mail, to that
+ *                                                      # address ONLY
+ *
+ * --test sends a single ordinary email, not a broadcast: the segment is never
+ * touched, so there is no way for it to reach the list. It is the only way to
+ * see the mail in a real client before the list sees it. Resend fills
+ * {{{RESEND_UNSUBSCRIBE_URL}}} in broadcasts only, so in a test that
+ * placeholder is swapped for the homepage and the footer line says so.
  *
  * It never sends. Resend's dashboard is where the draft is read and sent by
  * hand — an automated send of a post that was just published is exactly the
@@ -98,6 +106,16 @@ function plain(markdown) {
     .trim();
 }
 
+/*
+ * A link she wrote as `/posts/...` works on the site, where the browser knows
+ * what site it is on, and is DEAD in a mail client, which does not. So every
+ * root-relative href gets the domain put in front of it on the way into the
+ * mail. Links that already carry a scheme, and mailto:, are left alone.
+ */
+function absoluteLinks(html) {
+  return html.replace(/href="\/([^"]*)"/g, (_, rest) => `href="${SITE}/${rest}"`);
+}
+
 function esc(value) {
   return String(value)
     .replace(/&/g, "&amp;")
@@ -136,7 +154,7 @@ function build(post) {
   const bodyHtml = paragraphs
     .map(
       (p) =>
-        `      <p style="margin:0 0 18px;font-size:16px;line-height:1.8;color:#3b4653">${marked.parseInline(p)}</p>`,
+        `      <p style="margin:0 0 18px;font-size:16px;line-height:1.8;color:#3b4653">${absoluteLinks(marked.parseInline(p))}</p>`,
     )
     .join("\n");
 
@@ -202,7 +220,24 @@ async function main() {
 
   const args = process.argv.slice(2);
   const dryRun = args.includes("--dry-run");
-  const slug = args.find((arg) => !arg.startsWith("--"));
+
+  /* --test <address>, or --test=<address>. */
+  const testIndex = args.findIndex((arg) => arg === "--test" || arg.startsWith("--test="));
+  const testTo =
+    testIndex === -1
+      ? null
+      : args[testIndex].includes("=")
+        ? args[testIndex].slice(args[testIndex].indexOf("=") + 1)
+        : args[testIndex + 1];
+  if (testIndex !== -1 && (!testTo || !testTo.includes("@"))) {
+    console.error("--test needs one email address: --test you@example.com");
+    process.exit(1);
+  }
+
+  const positional = args.filter(
+    (arg, i) => !arg.startsWith("--") && !(testIndex !== -1 && i === testIndex + 1),
+  );
+  const slug = positional[0];
 
   const post = slug ? readPost(slug) : allPosts()[0];
   const mail = build(post);
@@ -225,6 +260,41 @@ async function main() {
   }
 
   const resend = new Resend(apiKey);
+
+  if (testTo) {
+    /*
+     * One ordinary email to one address. `broadcasts` and `segmentId` are not
+     * used at all here, so this cannot reach the list however it fails.
+     */
+    const note =
+      "זהו מייל בדיקה שנשלח לכתובת אחת בלבד. בדיוור האמיתי כאן יופיע קישור להסרה מרשימת התפוצה.";
+    const { data, error } = await resend.emails.send({
+      from: FROM,
+      to: [testTo],
+      replyTo: REPLY_TO,
+      subject: mail.subject,
+      html: mail.html.replace(
+        /<a href="\{\{\{RESEND_UNSUBSCRIBE_URL\}\}\}"[^>]*>[^<]*<\/a>/,
+        esc(note),
+      ),
+      text: mail.text.replace(
+        "להסרה מרשימת התפוצה: {{{RESEND_UNSUBSCRIBE_URL}}}",
+        note,
+      ),
+    });
+
+    if (error) {
+      console.error("Resend refused to send the test:", error);
+      process.exit(1);
+    }
+
+    console.log(`Test mail sent to ${testTo} and to nobody else (id ${data.id}).`);
+    console.log(`  subject:         ${mail.subject}`);
+    console.log(`  link in the mail: ${mail.link}`);
+    console.log("\nThe list was not touched: no broadcast was created.");
+    return;
+  }
+
   // No scheduledAt and no send: this leaves a draft.
   const { data, error } = await resend.broadcasts.create({
     name: `${post.data.title} (${post.slug})`,

@@ -51,6 +51,19 @@ const signupIndex = Math.min(2, paragraphs.length - 1);
 function render(paragraph: string): string {
   const html = (marked.parse(paragraph) as string).trim();
   return html
+    /*
+     * A line written directly under an image, with no blank line between them,
+     * is its caption. Markdown has no caption syntax, so marked hands us one
+     * paragraph holding the image, a newline and the text; this turns that into
+     * a real <figure> + <figcaption>. Written this way rather than as raw HTML
+     * because `<figcaption>` would put angle brackets hard against Hebrew, which
+     * is the VS Code cursor problem that moved every subtitle to `## כותרת`.
+     * A blank line between image and text keeps them separate, as before.
+     */
+    .replace(
+      /^<p>(<img\b[^>]*>)\n([\s\S]+)<\/p>$/,
+      "<figure>$1<figcaption>$2</figcaption></figure>",
+    )
     .replace(/^<p>(<img\b[^>]*>)<\/p>$/, "<figure>$1</figure>")
     .replace(/^<p><strong>([^<]+)<\/strong><\/p>$/, "<h2>$1</h2>");
 }
