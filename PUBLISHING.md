@@ -48,6 +48,16 @@ Put them in `public/assets/posts/<slug>/` and refer to them like this:
 The first photo in that folder is usually the cover. `.webp` keeps them small;
 a phone photo straight off the camera is often 3MB, which is slow to load.
 
+**To put a caption under a photo**, write it on the very next line, with no
+blank line between:
+
+```
+![](/assets/posts/walking-in-november/01.webp)
+ברלין, דצמבר 2026
+```
+
+Leave a blank line between them and it becomes an ordinary paragraph instead.
+
 ---
 
 ## 2. Look at it before anyone else does
@@ -99,6 +109,22 @@ the rest on the site. It prints a link ending in `resend.com/broadcasts/...`.
 
 Open that link, read the mail, and **you** press Send. The script never sends
 anything by itself.
+
+**Before you press Send, mail it to yourself.** On that same Resend page there
+is a **Test email** button at the top right. It sends you one copy, and that is
+the last chance to catch something. Do this after step 3, never before: the
+cover photo and the link are both fetched from the live site, so in a mail made
+before the push they come out blank and broken.
+
+You can also send yourself a copy from the terminal, which does not create a
+draft or touch the list at all:
+
+```bash
+node scripts/send-broadcast.mjs --test your@email.com
+```
+
+Same warning applies: run it before the push and the photo and the link are
+dead.
 
 To draft an older post instead of the newest:
 
