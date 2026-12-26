@@ -236,6 +236,12 @@ Vercel's own dashboard, Umami for the reading, and a counter of our own for the 
 
 ✅ **She switched both her devices off 2026-12-23**, desktop Chrome and her phone, so from that date the three layers are visitors only. Desktop is Chrome and almost nothing else, which is why one browser there was enough.
 
+✅ **Claude's own browser pane is switched off too, 2026-12-26.** Every deploy check made from a session lands on the live site like any visitor, and that is real pollution on the day a post ships. `https://lirazaxelrad.com/?nocount=1` once in the pane sets `la-nocount` and all three layers go quiet; verified by `localStorage['umami.disabled'] === "1"` and `typeof window.webAnalyticsBeforeSend === "function"` on a plain URL afterwards. ⚠️ **The pane keeps its own storage, so re-do it if it is ever cleared**, and the key is **`la-nocount`**, not `nocount`.
+
+⚠️ **Do not overstate that pollution when it is NOT switched off.** Umami counts VISITORS, deduplicated per day, so a session's many checks are **one visitor, not many views**. Said wrongly on 2026-12-26 ("partly my own deploy checks") about a post sitting at 40 visitors, where the true share was 1. **Check whether the number is visitors or views before blaming a session for it.**
+
+⚠️ **Facebook's post "clicks" is NOT link clicks and will always beat Umami.** 43 against 26 on `end-of-2026`, which is the expected shape, not a fault: Facebook counts photo expansions and "see more" in the same figure, and that post is a photograph with the link in the first comment. **The comparable number is Umami's Facebook referrals.**
+
 ⚠️ **The gap she knows about and left open: Facebook's and Instagram's in-app browsers.** Tapping her own link inside either app opens a browser with its own storage, where the flag is not set, so those visits are still counted. Those two apps are her only channel, so she does it often. Fixing it means opening the switch link once inside each app; it was offered 2026-12-23 and she did not take it up, judging it a handful of views a month. **Do not describe her as fully excluded.**
 
 ⚠️ **Read the `/en` numbers from 2026-12-24 onward, not from the launch.** Her own live checks on the 22nd and 23rd are in them, including the phone review, and they cannot be taken out retroactively. The week of building before that never reached Umami at all, because it was on `localhost` and `data-domains` already blocked it. So the pollution is **two days, not a week** — say that if the English launch figures ever look surprisingly strong.
