@@ -16,6 +16,13 @@ export default defineConfig({
     "/mbsr": "/meditation",
 
     /*
+     * WordPress served the blog's feed at /feed, and a feed reader that was
+     * subscribed then has been quietly fetching a 404 ever since. Pointing it
+     * at the real feed brings those readers back without them doing anything.
+     */
+    "/feed": "/rss.xml",
+
+    /*
      * The English pages the one-pager replaced, removed 2026-12-20. All were
      * indexed, so they redirect rather than 404: a deleted page that 404s
      * throws away whatever standing it had.

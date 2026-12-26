@@ -141,6 +141,16 @@ const preloadFonts =
     <meta name="author" content="Liraz Axelrad" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalHref} />
+    {/*
+      The blog is Hebrew, so only the Hebrew pages advertise the feed. An
+      English page pointing at a Hebrew feed would be offering its reader
+      something they cannot read.
+    */}
+    {
+      lang === "he" && (
+        <link rel="alternate" type="application/rss+xml" href={absolute("/rss.xml").href} />
+      )
+    }
     {
       alternateUrl && (
         <>
